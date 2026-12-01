@@ -1,0 +1,29 @@
+{
+  "name": "@ossuary/kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "svelte": "./src/index.ts",
+  "exports": {
+    ".": {
+      "svelte": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "check": "svelte-check --tsconfig ./tsconfig.json"
+  },
+  "dependencies": {
+    "@ossuary/core": "workspace:*",
+    "@ossuary/transport": "workspace:*",
+    "barcode-detector": "3.2.4",
+    "svelte-idb": "0.1.6",
+    "valibot": "1.5.0"
+  },
+  "peerDependencies": {
+    "svelte": "^5.57.3"
+  },
+  "devDependencies": {
+    "svelte": "^5.57.3"
+  }
+}

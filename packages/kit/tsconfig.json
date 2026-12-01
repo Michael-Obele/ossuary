@@ -1,0 +1,6 @@
+{
+  "extends": "../../tsconfig.json",
+  // barcode-detector's ponyfill types reference emscripten types that are not installed.
+  "compilerOptions": { "skipLibCheck": true },
+  "include": ["src"]
+}
