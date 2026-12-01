@@ -1,0 +1,6 @@
+[build]
+command = "bun run --filter tally build"
+publish = "apps/tally/build"
+
+[build.environment]
+BUN_VERSION = "1.4.5"
