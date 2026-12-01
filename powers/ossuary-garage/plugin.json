@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ossuary-garage",
+  "version": "0.1.0",
+  "description": "Test an offline-first sync engine by simulating devices, partitions, duplicate and dropped packets, and asserting convergence.",
+  "author": { "name": "Michael Obele", "url": "https://github.com/Michael-Obele" },
+  "keywords": ["sync", "partition", "converge", "offline-first", "crdt", "last-writer-wins", "packet loss", "ossuary", "garage"],
+  "homepage": "https://github.com/Michael-Obele/ossuary",
+  "repository": "https://github.com/Michael-Obele/ossuary",
+  "license": "MIT"
+}
