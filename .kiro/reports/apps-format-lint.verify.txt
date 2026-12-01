@@ -1,0 +1,45 @@
+verify --fast: builds and e2e are skipped
+running wire-freeze
+running format
+running lint
+running types
+running unit tests
+
+--- format failed, last 60 lines of output:
+Checking formatting...
+[warn] .kiro/reports/round0-plan-review.md
+[warn] .kiro/reports/task-6-2-6-3.md
+[warn] .kiro/reports/task-6-4.md
+[warn] .kiro/reports/task-6-6.md
+[warn] .kiro/specs/garage-and-lab/design.md
+[warn] .kiro/specs/release-finish/design.md
+[warn] .kiro/specs/sync-core/design.md
+[warn] .kiro/specs/tally-app/design.md
+[warn] .kiro/specs/transport-and-kit/design.md
+[warn] .kiro/specs/visits-app/design.md
+[warn] docs/architecture.md
+[warn] docs/data-model.md
+[warn] docs/protocol.md
+[warn] docs/threat-model.md
+[warn] docs/ux.md
+[warn] Code style issues found in 15 files. Run Prettier with --write to fix.
+
+--- lint failed, last 60 lines of output:
+
+/home/node/Documents/GitHub/ossuary/scripts/copy-specs.test.ts
+  68:51  error  This assertion is unnecessary since it does not change the type of the expression  @typescript-eslint/no-unnecessary-type-assertion
+  75:45  error  This assertion is unnecessary since it does not change the type of the expression  @typescript-eslint/no-unnecessary-type-assertion
+
+✖ 2 problems (2 errors, 0 warnings)
+  2 errors and 0 warnings potentially fixable with the `--fix` option.
+
+step          result  seconds
+wire-freeze   skip       0.00
+format        fail       5.84
+lint          fail      26.08
+types         pass      40.33
+unit tests    pass       1.93
+build:visits  skip       0.00
+build:tally   skip       0.00
+e2e           skip       0.00
+exit 1

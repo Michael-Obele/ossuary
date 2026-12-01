@@ -1,0 +1,47 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "properties-on-save",
+      "description": "Run core and transport tests at a low property run count whenever their source is saved.",
+      "trigger": "PostFileSave",
+      "matcher": "packages/(core|transport)/src/.*\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "FC_NUM_RUNS=50 bun test packages/core packages/transport --bail 2>&1 | tail -30"
+      },
+      "timeout": 120
+    },
+    {
+      "name": "freeze-wire-constants",
+      "description": "Block edits to the frozen wire constants unless .kiro/unfreeze exists.",
+      "trigger": "PreToolUse",
+      "matcher": "write",
+      "action": {
+        "type": "command",
+        "command": ".kiro/hooks/scripts/freeze-wire.sh"
+      },
+      "timeout": 10
+    },
+    {
+      "name": "green-before-stop",
+      "description": "Keep the agent working while the fast verify fails. Gives up after three tries.",
+      "trigger": "Stop",
+      "action": {
+        "type": "command",
+        "command": ".kiro/hooks/scripts/green-before-stop.sh"
+      },
+      "timeout": 600
+    },
+    {
+      "name": "resume-from-progress",
+      "description": "Print the progress file at session start so a fresh context resumes in place.",
+      "trigger": "SessionStart",
+      "action": {
+        "type": "command",
+        "command": "cat .kiro/progress.md 2>/dev/null || echo 'No progress file yet. Read plan/README.md and start at M0 in plan/milestones.md.'"
+      },
+      "timeout": 10
+    }
+  ]
+}

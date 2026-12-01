@@ -1,0 +1,41 @@
+# Implementation Plan
+
+Agents: `sync-engineer` for 1 to 3 and 6; `ui-builder` for 4 and 5. Milestone M6.
+
+- [x] 1. Simulation in core
+  - [x] 1.1 `packages/core/src/sim.ts`: `seededRandom`, `SimNetwork` (queues, drop, duplicate, reorder, partition, heal, counters), `SimCluster` (replicas, write, remove, exchange, settle, digest, converged). Export from the package index.
+    - _Requirements: 1.1, 1.2, 1.3, 1.4, 2.1, 2.2, 2.3, 2.4_
+  - [x] 1.2 Property tests: replay, convergence under chaos, partition blocks, counters.
+    - **Property 1; Property 2; Property 3; Property 4**
+    - **Validates: Requirements 1.2, 1.4, 2.1 to 2.4**
+- [ ] 2. Garage server
+  - [x] 2.1 `tools/garage` package (`@ossuary/garage`), `src/server.ts` with `tmcp`, Valibot adapter, stdio transport and the `instructions` string.
+    - _Requirements: 3.1, 3.7_
+  - [x] 2.2 Tools `cluster`, `chaos`, `sync` with action enums and plain error messages.
+    - _Requirements: 3.2, 3.3, 3.4, 3.5, 3.6_
+  - [x] 2.3 `scripts/check-list.ts` (tools/list over stdio) and a handler-level scenario test; property test for tool input safety.
+    - **Property 5**
+    - **Validates: Requirements 3.6, 3.7**
+  - [ ] 2.4 In `.kiro/settings/mcp.json` change `"disabled": true` to `false` for `garage`. Ask Kiro to reload MCP servers (or note in the progress file that a restart is needed) and call `sync assert_converged` through the real MCP connection once. Save the scenario and result to `.kiro/evidence.md`. If the MCP connection does not load, record that and use the handler-level test as the evidence; do not claim a live call.
+    - _Requirements: 5.3_
+- [ ] 3. Power and skill
+  - [x] 3.1 Confirm `powers/ossuary-garage/` has `plugin.json`, `mcp.json`, `skills/offline-first-sync/SKILL.md` and that `.kiro/skills/offline-first-sync/SKILL.md` matches. Validate `plugin.json` has every required field.
+    - _Requirements: 5.1, 5.2_
+  - [ ] 3.2 Write `HUMAN NEEDED: install power (checklist H6)` in `.kiro/progress.md`, then continue with other work.
+- [x] 4. Network Weather
+  - [x] 4.1 `NetworkWeather.svelte`: two device panels (each listing the first 8 records of the host collections with a count), the packet strip, sliders, cut-link toggle, add-record buttons, seed field, Run, Reset, digests and status.
+    - _Requirements: 4.1, 4.2, 4.4_
+  - [x] 4.2 Packet tiles and animation with reduced-motion fallback to counters.
+    - _Requirements: 4.3, 4.6_
+  - [x] 4.3 Confirm in the browser run that at drop 40 and link restored both devices agree.
+    - _Requirements: 4.5_
+- [x] 5. Lab routes
+  - [x] 5.1 `/lab` in Visits and in Tally: near-black theme, monospace labels, `NetworkWeather` with the app's collections and demo generator, repo link.
+    - _Requirements: 4.7_
+- [x] 6. Soak (cut-line item)
+  - [x] 6.1 `scripts/soak.ts` and the `soak` script in the root `package.json`; run it once at 5000 runs and record the time and result.
+    - _Requirements: 6.1_
+  - [x] 6.2 If `kiro-cli` is on the PATH and logged in, run the headless command from Requirement 6.2 once; otherwise write `HUMAN NEEDED: optional CLI soak` and record that it was skipped.
+    - _Requirements: 6.2_
+- [x] 7. Gate
+  - [x] 7.1 `bun test`, `svelte-check`, Prettier, ESLint, builds; evidence entries; progress file; suggested commit message; mark M6 done.

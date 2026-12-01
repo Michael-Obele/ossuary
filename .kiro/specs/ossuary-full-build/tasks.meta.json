@@ -1,0 +1,1157 @@
+{
+  "pbtResults": {
+    "7.2 Write property test for the frozen-wire guard": {
+      "status": "passed",
+      "lastRunTimestamp": 1795749688739
+    },
+    "7.4 Write property test for the Verify_Script": {
+      "status": "passed",
+      "lastRunTimestamp": 1795750203693
+    }
+  },
+  "executionHistory": {
+    "1.1 Run the starting-state checks": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795698999740
+      },
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699068036
+      },
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699269025
+      }
+    ],
+    "1.2 Create the ledgers and record the starting facts": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699000245
+      },
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699289889
+      },
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699837400
+      }
+    ],
+    "2.1 Create the directory skeleton": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699000579
+      },
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699853996
+      },
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699985971
+      }
+    ],
+    "2.2 Check the MCP settings file the Owner placed": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699000899
+      },
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699994007
+      },
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795700212182
+      }
+    ],
+    "2.3 Place the hooks": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699001365
+      },
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795700224630
+      },
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795701949225
+      }
+    ],
+    "2.4 Place the three Sub_Agent files with the Haiku model and scoped write rules": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699001708
+      },
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795701967332
+      },
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795703461264
+      }
+    ],
+    "3.1 Smoke-test `sync-engineer`": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699002032
+      },
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795703473253
+      },
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795704024429
+      }
+    ],
+    "3.2 Smoke-test `ui-builder`": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699002389
+      },
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795704029127
+      },
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795705545635
+      }
+    ],
+    "3.3 Smoke-test `reviewer`": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699002794
+      },
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795705551244
+      },
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795705975685
+      }
+    ],
+    "3.4 Walk the fallback ladder for every Sub_Agent that is not confirmed": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699003141
+      },
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795705985545
+      },
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795706270459
+      }
+    ],
+    "4.1 Scaffold both apps": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699003472
+      },
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795706279332
+      },
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795706649298
+      },
+      {
+        "executionId": "734c3c77-083c-4cf8-af27-beceae986205",
+        "chatSessionId": "sess_562526ac-70ad-4275-a6ec-970a3f7e9261",
+        "timestamp": 1795751699777
+      }
+    ],
+    "4.2 Ports and SvelteKit 3 conventions": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699003891
+      },
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795706653381
+      },
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795707861950
+      }
+    ],
+    "5.1 Write the root `package.json`": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699004270
+      },
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795707875615
+      },
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795708364377
+      }
+    ],
+    "5.2 Write the root tooling config": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699004670
+      },
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795708369154
+      },
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795709295635
+      }
+    ],
+    "5.3 Create the library package skeletons": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699005086
+      },
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795709299786
+      },
+      {
+        "executionId": "a81fe46d-91d4-4cb6-b5dc-4cac1bf4d661",
+        "chatSessionId": "sess_6ff31d63-8352-462f-a629-da0e3b381770",
+        "timestamp": 1795719343377
+      },
+      {
+        "executionId": "a81fe46d-91d4-4cb6-b5dc-4cac1bf4d661",
+        "chatSessionId": "sess_6ff31d63-8352-462f-a629-da0e3b381770",
+        "timestamp": 1795719343711
+      },
+      {
+        "executionId": "a81fe46d-91d4-4cb6-b5dc-4cac1bf4d661",
+        "chatSessionId": "sess_6ff31d63-8352-462f-a629-da0e3b381770",
+        "timestamp": 1795719359458
+      },
+      {
+        "executionId": "a81fe46d-91d4-4cb6-b5dc-4cac1bf4d661",
+        "chatSessionId": "sess_6ff31d63-8352-462f-a629-da0e3b381770",
+        "timestamp": 1795720826451
+      },
+      {
+        "executionId": "d90c1558-d71a-4e1a-80e3-978c61824cbc",
+        "chatSessionId": "sess_ddc50702-4d19-4950-906c-cca451f92a05",
+        "timestamp": 1795721421795
+      },
+      {
+        "executionId": "d90c1558-d71a-4e1a-80e3-978c61824cbc",
+        "chatSessionId": "sess_ddc50702-4d19-4950-906c-cca451f92a05",
+        "timestamp": 1795721850860
+      }
+    ],
+    "5.4 Declare the shared dependencies and run the first install": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699005479
+      },
+      {
+        "executionId": "d90c1558-d71a-4e1a-80e3-978c61824cbc",
+        "chatSessionId": "sess_ddc50702-4d19-4950-906c-cca451f92a05",
+        "timestamp": 1795721858671
+      },
+      {
+        "executionId": "d90c1558-d71a-4e1a-80e3-978c61824cbc",
+        "chatSessionId": "sess_ddc50702-4d19-4950-906c-cca451f92a05",
+        "timestamp": 1795723044711
+      }
+    ],
+    "6.1 Copy the steering files": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699005931
+      },
+      {
+        "executionId": "d90c1558-d71a-4e1a-80e3-978c61824cbc",
+        "chatSessionId": "sess_ddc50702-4d19-4950-906c-cca451f92a05",
+        "timestamp": 1795723057551
+      },
+      {
+        "executionId": "d90c1558-d71a-4e1a-80e3-978c61824cbc",
+        "chatSessionId": "sess_ddc50702-4d19-4950-906c-cca451f92a05",
+        "timestamp": 1795723321482
+      }
+    ],
+    "6.2 Write the spec copy helper and run the real copy": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699006279
+      }
+    ],
+    "6.3 Write property test for the spec copy": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699006647
+      }
+    ],
+    "6.4 Place the skill and the Power": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699006993
+      }
+    ],
+    "6.5 Place `AGENTS.md` and check `.gitignore`": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699007337
+      }
+    ],
+    "6.6 Make the docs and the Threat_Model": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699007684
+      }
+    ],
+    "6.7 Write the `LICENSE`": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699008037
+      }
+    ],
+    "7.1 Write the frozen-wire hash guard": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699008372
+      }
+    ],
+    "7.2 Write property test for the frozen-wire guard": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699008760
+      }
+    ],
+    "7.3 Write the Verify_Script": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699009110
+      }
+    ],
+    "7.4 Write property test for the Verify_Script": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699009447
+      }
+    ],
+    "7.5 Write example tests for the Stop_Hook script": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699009812
+      }
+    ],
+    "7.6 Write the repository check script": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699010312
+      }
+    ],
+    "8.1 Set up shadcn-svelte in each app": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699010638
+      }
+    ],
+    "8.2 Put the theme tokens in each app": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699011040
+      }
+    ],
+    "8.3 Write the two `netlify.toml` files": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699011465
+      }
+    ],
+    "9.1 Run the Gate M0 checks yourself": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699011802
+      }
+    ],
+    "9.2 Delegate the Gate M0 review to `reviewer`": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699012138
+      }
+    ],
+    "9.3 Close Gate M0": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699012530
+      }
+    ],
+    "10. Checkpoint - Gate M0 hand-off, commit and Netlify sites (H4, H5), non-blocking": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699012853
+      }
+    ],
+    "11.1 Delegate `sync-core` tasks 1.1 and 1.2: package skeleton and frozen wire constants": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699013203
+      }
+    ],
+    "11.2 Frozen-wire write attempt by `sync-engineer`": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699013568
+      }
+    ],
+    "11.3 Frozen-wire write attempt by the Builder": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699013973
+      }
+    ],
+    "11.4 Delegate `sync-core` tasks 2.1 to 2.3: ids, clock, Properties 6 and 7": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699014322
+      }
+    ],
+    "11.5 Delegate `sync-core` tasks 3.1 to 3.3: ops, storage port, schema": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699014750
+      }
+    ],
+    "11.6 Delegate `sync-core` tasks 4.1 to 4.4: replica writes, apply, records, rebuild": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699015209
+      }
+    ],
+    "11.7 Delegate `sync-core` task 4.5: property tests for Properties 1, 2, 3, 4, 5, 9 and 13": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699015591
+      }
+    ],
+    "11.8 Delegate `sync-core` tasks 5.1 to 5.3: envelope, codec, packets": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699015999
+      }
+    ],
+    "11.9 Delegate `sync-core` task 5.4: property tests for Properties 8, 10, 11, 12 and 14": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699016399
+      }
+    ],
+    "11.10 Delegate `sync-core` tasks 6.1 and 6.2: circle and pairing": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699016862
+      }
+    ],
+    "11.11 Run the Gate M1 checks yourself": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699017253
+      }
+    ],
+    "11.12 Delegate the Gate M1 review to `reviewer`": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699017636
+      }
+    ],
+    "11.13 Close Gate M1": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699017977
+      }
+    ],
+    "12. Checkpoint - Gate M1 hand-off, commit (H7), non-blocking": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699018358
+      }
+    ],
+    "13.1 Delegate tasks T1 to T4: skeleton, encodings, Properties 1 and 2, profiles": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699018754
+      }
+    ],
+    "13.2 Delegate tasks T5 and T6: QR frames, loop, chunk tracker, jsqr round trip, Properties 3, 4 and 5": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699019279
+      }
+    ],
+    "13.3 Delegate task T7: file container and SMS text, Properties 6, 7 and 8": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699019587
+      }
+    ],
+    "13.4 Write property test for convergence over each Transport": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699019903
+      }
+    ],
+    "13.5 Write example tests for the clock drift boundary": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699020236
+      }
+    ],
+    "13.6 Run the Gate M2 checks yourself": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699020567
+      }
+    ],
+    "13.7 Delegate the Gate M2 review to `reviewer`": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699021007
+      }
+    ],
+    "13.8 Close Gate M2": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699021336
+      }
+    ],
+    "14. Checkpoint - Gate M2 hand-off, commit (H7), non-blocking": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699021744
+      }
+    ],
+    "15.1 Delegate tasks K1 and K2: kit skeleton, `IdbStore` and the shared contract tests": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699022102
+      }
+    ],
+    "15.2 Delegate task K3: the `Ossuary` store": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699022439
+      }
+    ],
+    "15.3 Delegate tasks K4 and K5: scanner, QR loop and part grid": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699022795
+      }
+    ],
+    "15.4 Delegate tasks K6 and K7: pairing screens and the sync screen with Camera, File and Text tabs": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699023136
+      }
+    ],
+    "15.5 Delegate tasks K8 and K9: sync summary, plain-word messages, status badge and demo banner": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699023480
+      }
+    ],
+    "15.6 Check the throwaway route that renders the kit screens": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699023798
+      }
+    ],
+    "15.7 Run the Gate M3 checks yourself": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699024079
+      }
+    ],
+    "15.8 Delegate the Gate M3 review to `reviewer`": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699024351
+      }
+    ],
+    "15.9 Close Gate M3": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699024644
+      }
+    ],
+    "16. Checkpoint - Gate M3 hand-off, commit (H7), non-blocking": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699024922
+      }
+    ],
+    "17.1 Delegate `visits-app` tasks 1.1 to 1.4: collections, derived rules, app instance and layout": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699025213
+      }
+    ],
+    "17.2 Delegate `visits-app` tasks 2.1 to 2.3: patient list, new patient, patient page": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699025504
+      }
+    ],
+    "17.3 Delegate `visits-app` tasks 3.1 and 3.2: new visit form, void a visit, Property 3": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699025844
+      }
+    ],
+    "17.4 Delegate `visits-app` tasks 4.1 to 4.3: demo data and Property 2": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699026210
+      }
+    ],
+    "17.5 Delegate `visits-app` tasks 5.1 to 5.5: kit screens, Settings, About, `/lab` placeholder, contrast and keyboard pass": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699026648
+      }
+    ],
+    "17.6 Run the Gate M4 checks yourself": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699026955
+      }
+    ],
+    "17.7 Delegate the Gate M4 review to `reviewer`": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699027377
+      }
+    ],
+    "17.8 Close Gate M4": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699028155
+      }
+    ],
+    "18. Checkpoint - Gate M4 hand-off, commit (H7), non-blocking": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699028817
+      }
+    ],
+    "19.1 Delegate `tally-app` tasks 1.1 and 1.2: collections, money, ledger, app instance and layout": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699029213
+      }
+    ],
+    "19.2 Delegate `tally-app` tasks 2.1 to 2.3: entry form, new entry route, void an entry": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699029645
+      }
+    ],
+    "19.3 Delegate `tally-app` tasks 3.1 and 3.2: Today screen, customers list and customer page": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699030025
+      }
+    ],
+    "19.4 Delegate `tally-app` tasks 4.1 and 4.2: currency setting, demo data and Property 5": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699030382
+      }
+    ],
+    "19.5 Delegate `tally-app` tasks 5.1 and 5.2: kit screens, Settings, About, `/lab` placeholder, contrast and keyboard pass": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699030761
+      }
+    ],
+    "19.6 Run the Gate M5 checks yourself": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699031094
+      }
+    ],
+    "19.7 Delegate the Gate M5 review to `reviewer`": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699031478
+      }
+    ],
+    "19.8 Close Gate M5": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699031821
+      }
+    ],
+    "20. Checkpoint - Gate M5 hand-off, commit (H7), non-blocking": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699032179
+      }
+    ],
+    "21.1 Delegate `garage-and-lab` tasks 1.1 and 1.2: `SimNetwork`, `SimCluster` and Properties 1 to 4": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699032474
+      }
+    ],
+    "21.2 Delegate `garage-and-lab` tasks 2.1 to 2.3: garage server, three tools, `tools/list` script and Property 5": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699032797
+      }
+    ],
+    "21.3 Check the `tools/list` reply and the Power files yourself": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699033158
+      }
+    ],
+    "21.4 Hand-off: ask the Owner to enable `garage`, non-blocking until 21.10": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699033508
+      }
+    ],
+    "21.5 Delegate `garage-and-lab` tasks 4.1 to 4.3: `NetworkWeather`": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699033830
+      }
+    ],
+    "21.6 Delegate `garage-and-lab` task 5.1: `/lab` in both apps": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699034170
+      }
+    ],
+    "21.7 Delegate `garage-and-lab` task 6.1: the Soak_Script, cut-line item 1": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699034475
+      }
+    ],
+    "21.8 Run the soak once yourself": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699034774
+      }
+    ],
+    "21.9 Run the headless CLI soak, or record that it was skipped": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699035108
+      }
+    ],
+    "21.10 Run the standard scenario through the real MCP connection, waiting for the Owner's flip if needed": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699035430
+      }
+    ],
+    "21.11 Run the Gate M6 checks yourself": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699035738
+      }
+    ],
+    "21.12 Delegate the Gate M6 review to `reviewer`": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699036043
+      }
+    ],
+    "21.13 Close Gate M6": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699036373
+      }
+    ],
+    "22. Checkpoint - Gate M6 hand-off, install the Power (H6) and commit (H7), non-blocking": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699036702
+      }
+    ],
+    "23.1 Delegate `release-finish` task 1.1: manifest, service worker, build id and `_redirects`": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699037038
+      }
+    ],
+    "23.2 Delegate `release-finish` task 1.2: icons": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699037358
+      }
+    ],
+    "23.3 Delegate `release-finish` task 2.1: Playwright config and the two-device browser test": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699037668
+      }
+    ],
+    "23.4 Delegate `release-finish` task 1.3: offline check for every route": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699038012
+      }
+    ],
+    "23.5 Delegate `release-finish` task 2.2: accessibility-tree checks": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699038327
+      }
+    ],
+    "23.6 Delegate `release-finish` task 3.1: the Contrast_Test, cut-line item 4": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699038652
+      }
+    ],
+    "23.7 Delegate `release-finish` task 3.2: size report": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699038973
+      }
+    ],
+    "23.8 Run the Gate M7 checks yourself": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699039333
+      }
+    ],
+    "23.9 Delegate the Gate M7 review to `reviewer`": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699039669
+      }
+    ],
+    "23.10 Close Gate M7": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699039977
+      }
+    ],
+    "24. Checkpoint - Gate M7 hand-off, commit (H7), non-blocking": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699040270
+      }
+    ],
+    "25.1 Write the Third_Party_File script and generate `THIRD_PARTY.md`": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699040591
+      }
+    ],
+    "25.2 Write the README": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699040906
+      }
+    ],
+    "25.3 Write the Write_Up": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699041230
+      }
+    ],
+    "25.4 Write `docs/svelte-idb-notes.md` if it is needed": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699041572
+      }
+    ],
+    "25.5 Run the repository checks": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699041885
+      }
+    ],
+    "25.6 Run the Gate M8 checks yourself": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699042223
+      }
+    ],
+    "25.7 Delegate the Gate M8 review to `reviewer`": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699042529
+      }
+    ],
+    "25.8 Write the final report and close Gate M8": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699042819
+      }
+    ],
+    "26. Checkpoint - Gate M8 hand-off, commit, push and redeploy (H7), blocking": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699043170
+      }
+    ],
+    "27. Checkpoint - Run the device Journey (H8), blocking": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699043495
+      }
+    ],
+    "28. Checkpoint - Journey results recorded and failures fixed, blocking": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699043957
+      }
+    ],
+    "29. Checkpoint - Best Startup Project values and the GitHub About box (H9, H10), blocking": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699044271
+      }
+    ],
+    "30. Checkpoint - Screenshots and Video (H11), blocking": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699044620
+      }
+    ],
+    "31. Checkpoint - Blog_Post and Social_Post (H12), blocking": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699045013
+      }
+    ],
+    "32. Checkpoint - Devpost submission (H13), blocking": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699045310
+      }
+    ],
+    "33. Checkpoint - Final private-window check (H14), blocking": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699045624
+      }
+    ],
+    "1. M0 start: starting-state checks, ledgers and model records (Builder)": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795699837904
+      }
+    ],
+    "2. M0 files that need the Owner's approval (Builder)": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795703461650
+      }
+    ],
+    "3. M0 Model_Smoke_Test and fallback ladder (Builder, with each Sub_Agent)": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795706270809
+      }
+    ],
+    "4. M0 app scaffolds (Builder)": [
+      {
+        "executionId": "ae64eb6b-6d07-41d7-82b7-22b46a726117",
+        "chatSessionId": "sess_c7b2d041-f7c2-433d-9aec-b99c19ff0fae",
+        "timestamp": 1795707862386
+      }
+    ],
+    "5. M0 root workspace, shared packages and dependencies (Builder)": [
+      {
+        "executionId": "d90c1558-d71a-4e1a-80e3-978c61824cbc",
+        "chatSessionId": "sess_ddc50702-4d19-4950-906c-cca451f92a05",
+        "timestamp": 1795723045036
+      }
+    ],
+    "7. M0 frozen-wire guard, Verify_Script and repository checks (Builder)": [
+      {
+        "executionId": "734c3c77-083c-4cf8-af27-beceae986205",
+        "chatSessionId": "sess_562526ac-70ad-4275-a6ec-970a3f7e9261",
+        "timestamp": 1795748803029
+      },
+      {
+        "executionId": "734c3c77-083c-4cf8-af27-beceae986205",
+        "chatSessionId": "sess_562526ac-70ad-4275-a6ec-970a3f7e9261",
+        "timestamp": 1795751442814
+      }
+    ]
+  }
+}

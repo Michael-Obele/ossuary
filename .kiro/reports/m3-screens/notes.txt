@@ -1,0 +1,32 @@
+01-pair-idle: No circle yet | Pair in person. Anyone who photographs this code can join your circle. | Start a circle | Join a circle | Name of the circle | Name for this device |  Start this circle
+
+01b-pair-join-tab: No circle yet | Pair in person. Anyone who photographs this code can join your circle. | Start a circle | Join a circle | Scan the pairing code on the other device, or paste its link. | The camera is blocked. Allow it in the browser settings, or use one of the options below. | Try the camera again | Paste the code text |  Use this text | Or pick a picture of the code
+
+02-pair-circle-ready: Mushin Clinic · 1 device · Never synced | Mushin Clinic | Let another device scan this code to join. | Pair in person. Anyone who photographs this code can join your circle. | Join link | Devices in this circle | Amina phone This device | Last change: Just now | Leave circle | This deletes every record on this device. Other devices keep their copy. To confirm, type the circle name: Mushin Clinic | Circle name |  Leave circle
+
+03-join-handler: No circle yet | Join a circle | You are joining Mushin Clinic. | Pair in person. Anyone who photographs this code can join your circle. | Name for this device |  Join this circle
+
+03b-join-done: Mushin Clinic · 1 device · Never synced | Join a circle | This device is already in the circle "Mushin Clinic". You can only be in one circle. To join another, leave this one first on the circle page.
+
+04-device-list: Mushin Clinic · 2 devices · Never synced | Devices in this circle | Amina phone This device | Last change: Just now | Bayo phone | Last change: Just now
+
+05a-sync-idle: Mushin Clinic · 1 device · Never synced | Share records | Bring two devices up to date. One asks, the other answers. | Ask for updates | Answer a request
+
+05-sync-camera-ask: Mushin Clinic · 1 device · Never synced | Ask for updates | Camera | File | Text | Show this to the other device. Then bring in its answer. | Sending part 1 of 1 | Turn the screen brightness up | Scan the answer | Cancel
+
+07-sync-file-tab: Mushin Clinic · 1 device · Never synced | Ask for updates | Camera | File | Text | Show this to the other device. Then bring in its answer. | Save one file and send it to the other device. It holds 1 part. | Save the file | ossuary-mushin-clinic-request-20261127-0709.ossuary | Bring in the answer | Cancel
+
+08-sync-text-tab: Mushin Clinic · 1 device · Never synced | Ask for updates | Camera | File | Text | Show this to the other device. Then bring in its answer. | Send each part as a text message to the other device. In all it costs 1 text message. | Part 1 of 1: 1 text message | OSS1.TwEBAdSk5FTyvWjNocZ7aaEPiG3rEP3drM8Lr5-aIjw-zmVKlzj5l2oNR4O87YyH0RbaiaZ6Zk9mqjsggO-iKu-qLndu35wO. | Open Messages | Copy | Bring in the answer | Cancel
+
+response parts: 6
+
+06a-sync-camera-scanning-before-part: Mushin Clinic · 1 device · Never synced | Get the answer | Camera | File | Text | Bring in every part of the answer. | The camera is blocked. Allow it in the browser settings, or use one of the options below. | Try the camera again | Paste the code text |  Use this text | Or pick a picture of the code | Cancel
+
+06-sync-camera-answer-part-grid: Mushin Clinic · 2 devices · Never synced | Get the answer | Camera | File | Text | Bring in every part of the answer. | The camera is blocked. Allow it in the browser settings, or use one of the options below. | Try the camera again | Paste the code text |  Use this text | Or pick a picture of the code | ✓ | 2 | 3 | 4 | 5 | 6 | Got 1 of 6. Keep the camera on the code. | Cancel
+
+09-sync-summary: Mushin Clinic · 2 devices · Last synced just now | All done | Added 182 changes. | device details: 2 added | patient: 180 added | Do the other direction | Back to start
+
+10-sync-failure: Mushin Clinic · 1 device · Never synced | That did not work | This code is from a different circle. Nothing was changed. Check you are syncing with a device in your own circle. | Start over
+
+ERRORS:
+[01] Failed to load resource: the server responded with a status of 404 (Not Found)

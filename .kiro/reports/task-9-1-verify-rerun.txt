@@ -1,0 +1,20 @@
+$ bun scripts/verify.ts
+verify: full pipeline
+running wire-freeze
+running format
+running lint
+running types
+running unit tests
+running build:visits
+running build:tally
+running e2e
+
+step          result  seconds
+wire-freeze   skip       0.00
+format        pass       2.29
+lint          pass      21.86
+types         pass      51.59
+unit tests    pass       3.99
+build:visits  pass       8.18
+build:tally   pass      10.14
+e2e           skip       0.00

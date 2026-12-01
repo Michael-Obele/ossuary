@@ -1,0 +1,101 @@
+$ bun scripts/verify.ts
+verify: full pipeline
+running wire-freeze
+running format
+running lint
+running types
+running unit tests
+running build:visits
+running build:tally
+running e2e
+
+--- format failed, last 60 lines of output:
+[warn] apps/tally/src/lib/components/ui/progress/index.ts
+[warn] apps/tally/src/lib/components/ui/progress/progress.svelte
+[warn] apps/tally/src/lib/components/ui/separator/index.ts
+[warn] apps/tally/src/lib/components/ui/separator/separator.svelte
+[warn] apps/tally/src/lib/components/ui/sonner/index.ts
+[warn] apps/tally/src/lib/components/ui/sonner/sonner.svelte
+[warn] apps/tally/src/lib/components/ui/switch/index.ts
+[warn] apps/tally/src/lib/components/ui/switch/switch.svelte
+[warn] apps/tally/src/lib/components/ui/tabs/index.ts
+[warn] apps/tally/src/lib/components/ui/tabs/tabs-content.svelte
+[warn] apps/tally/src/lib/components/ui/tabs/tabs-list.svelte
+[warn] apps/tally/src/lib/components/ui/tabs/tabs-trigger.svelte
+[warn] apps/tally/src/lib/components/ui/tabs/tabs.svelte
+[warn] apps/tally/src/lib/components/ui/textarea/index.ts
+[warn] apps/tally/src/lib/components/ui/textarea/textarea.svelte
+[warn] apps/visits/src/lib/components/ui/badge/badge.svelte
+[warn] apps/visits/src/lib/components/ui/badge/index.ts
+[warn] apps/visits/src/lib/components/ui/button/button.svelte
+[warn] apps/visits/src/lib/components/ui/button/index.ts
+[warn] apps/visits/src/lib/components/ui/card/card-action.svelte
+[warn] apps/visits/src/lib/components/ui/card/card-content.svelte
+[warn] apps/visits/src/lib/components/ui/card/card-description.svelte
+[warn] apps/visits/src/lib/components/ui/card/card-footer.svelte
+[warn] apps/visits/src/lib/components/ui/card/card-header.svelte
+[warn] apps/visits/src/lib/components/ui/card/card-title.svelte
+[warn] apps/visits/src/lib/components/ui/card/card.svelte
+[warn] apps/visits/src/lib/components/ui/card/index.ts
+[warn] apps/visits/src/lib/components/ui/checkbox/checkbox.svelte
+[warn] apps/visits/src/lib/components/ui/checkbox/index.ts
+[warn] apps/visits/src/lib/components/ui/dialog/dialog-close.svelte
+[warn] apps/visits/src/lib/components/ui/dialog/dialog-content.svelte
+[warn] apps/visits/src/lib/components/ui/dialog/dialog-description.svelte
+[warn] apps/visits/src/lib/components/ui/dialog/dialog-footer.svelte
+[warn] apps/visits/src/lib/components/ui/dialog/dialog-header.svelte
+[warn] apps/visits/src/lib/components/ui/dialog/dialog-overlay.svelte
+[warn] apps/visits/src/lib/components/ui/dialog/dialog-portal.svelte
+[warn] apps/visits/src/lib/components/ui/dialog/dialog-title.svelte
+[warn] apps/visits/src/lib/components/ui/dialog/dialog-trigger.svelte
+[warn] apps/visits/src/lib/components/ui/dialog/dialog.svelte
+[warn] apps/visits/src/lib/components/ui/dialog/index.ts
+[warn] apps/visits/src/lib/components/ui/input/index.ts
+[warn] apps/visits/src/lib/components/ui/input/input.svelte
+[warn] apps/visits/src/lib/components/ui/label/index.ts
+[warn] apps/visits/src/lib/components/ui/label/label.svelte
+[warn] apps/visits/src/lib/components/ui/progress/index.ts
+[warn] apps/visits/src/lib/components/ui/progress/progress.svelte
+[warn] apps/visits/src/lib/components/ui/separator/index.ts
+[warn] apps/visits/src/lib/components/ui/separator/separator.svelte
+[warn] apps/visits/src/lib/components/ui/sonner/index.ts
+[warn] apps/visits/src/lib/components/ui/sonner/sonner.svelte
+[warn] apps/visits/src/lib/components/ui/switch/index.ts
+[warn] apps/visits/src/lib/components/ui/switch/switch.svelte
+[warn] apps/visits/src/lib/components/ui/tabs/index.ts
+[warn] apps/visits/src/lib/components/ui/tabs/tabs-content.svelte
+[warn] apps/visits/src/lib/components/ui/tabs/tabs-list.svelte
+[warn] apps/visits/src/lib/components/ui/tabs/tabs-trigger.svelte
+[warn] apps/visits/src/lib/components/ui/tabs/tabs.svelte
+[warn] apps/visits/src/lib/components/ui/textarea/index.ts
+[warn] apps/visits/src/lib/components/ui/textarea/textarea.svelte
+[warn] Code style issues found in 88 files. Run Prettier with --write to fix.
+
+--- lint failed, last 60 lines of output:
+
+/home/node/Documents/GitHub/ossuary/apps/tally/src/lib/components/ui/button/button.svelte
+  63:3  error  Unexpected href link without resolve()  svelte/no-navigation-without-resolve
+
+/home/node/Documents/GitHub/ossuary/apps/tally/src/lib/components/ui/input/input.svelte
+  14:3  error  Unsafe object destructuring of a property with an `any` value  @typescript-eslint/no-unsafe-assignment
+  14:3  error  Unsafe assignment of an `any` value                            @typescript-eslint/no-unsafe-assignment
+
+/home/node/Documents/GitHub/ossuary/apps/visits/src/lib/components/ui/button/button.svelte
+  63:3  error  Unexpected href link without resolve()  svelte/no-navigation-without-resolve
+
+/home/node/Documents/GitHub/ossuary/apps/visits/src/lib/components/ui/input/input.svelte
+  14:3  error  Unsafe object destructuring of a property with an `any` value  @typescript-eslint/no-unsafe-assignment
+  14:3  error  Unsafe assignment of an `any` value                            @typescript-eslint/no-unsafe-assignment
+
+✖ 6 problems (6 errors, 0 warnings)
+
+step          result  seconds
+wire-freeze   skip       0.00
+format        fail       5.73
+lint          fail      47.67
+types         pass      81.07
+unit tests    pass       3.67
+build:visits  pass      11.67
+build:tally   pass      10.71
+e2e           skip       0.00
+error: script "verify" exited with code 1

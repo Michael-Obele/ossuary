@@ -1,0 +1,55 @@
+# Implementation Plan
+
+Work in order. After each task run `bun test packages/core`. Property tests use `FC_NUM_RUNS` (default 200). Record shrunk counterexamples in `.kiro/evidence.md`. Agent: `sync-engineer`.
+
+- [x] 1. Package skeleton
+  - [x] 1.1 Create `packages/core` with `package.json` (name `@ossuary/core`, exports `./src/index.ts`), `src/index.ts` re-exporting every module, `test/` folder, `tsconfig.json` extending the root.
+    - _Requirements: 11.1_
+  - [x] 1.2 Write `src/wire.ts` with the frozen constants from `docs/protocol.md`. After this file exists the freeze hook protects it.
+    - _Requirements: 2.1, 7.1_
+- [x] 2. Ids and clock
+  - [x] 2.1 `ids.ts`: `newRecordKey`, `newDeviceId`, `newBundleId`, plus `b64u.ts` base64url helpers.
+    - _Requirements: 2.4_
+  - [x] 2.2 `hlc.ts`: `Clock`, `compareStamp`, persistence of state through a `load` and `save` callback, injected `now`.
+    - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5_
+  - [x] 2.3 Property test for clock monotonicity and the drift guard.
+    - **Property 6: Clock monotonicity**; **Property 7: Clock drift guard**
+    - **Validates: Requirements 1.1, 1.2, 1.3**
+- [x] 3. Ops and storage
+  - [x] 3.1 `ops.ts`: types, `opId`, `opJsonSize`, `validateOpShape` (collection and field name patterns, key alphabet, `$del` only).
+    - _Requirements: 2.1, 2.3, 2.5_
+  - [x] 3.2 `store.ts`: `StoragePort` and `MemoryStore` with the methods in `docs/architecture.md` section 3.
+    - _Requirements: 11.1, 11.2_
+  - [x] 3.3 `schema.ts`: `defineCollections` (fields, `required` names, `immutable` flag), `maxBytes` Valibot action (UTF-8 bytes).
+    - _Requirements: 2.2, 4.4, 4.5_
+- [x] 4. Replica
+  - [x] 4.1 `replica.ts` local writes: `write`, `writeRecord` (all or nothing), `remove`, `restore`, `OpTooLarge`, `SchemaError`, `ImmutableError`.
+    - _Requirements: 2.2, 4.1, 4.2, 4.3, 4.4, 4.5_
+  - [x] 4.2 `replica.ts` apply: log first, then merge; report with counts, drift devices, per-collection counts; never throws on input.
+    - _Requirements: 3.1, 3.2, 3.5, 5.1, 5.2, 5.3, 5.4, 5.5_
+  - [x] 4.3 `records(c)` materialisation with deletion rule; `versionVector()`, `opsSince(vv)` with gap handling.
+    - _Requirements: 3.4, 6.1, 6.2, 6.3, 6.4_
+  - [x] 4.4 `rebuild()` and the dirty marker; `digest()`.
+    - _Requirements: 11.3, 11.4, 12.1, 12.2, 12.3_
+  - [x] 4.5 Property tests: convergence, idempotence, order independence, last-writer-wins, deletion, gap safety, rebuild.
+    - **Property 1, 2, 3, 4, 5, 9, 13**
+    - **Validates: Requirements 3.1 to 3.5, 6.1, 6.2, 11.3**
+- [x] 5. Envelope, codec, packets
+  - [x] 5.1 `envelope.ts`: `seal`, `open`, typed errors; key import through WebCrypto; associated data bytes 0 to 7.
+    - _Requirements: 7.1, 7.2, 7.5_
+  - [x] 5.2 `codec.ts`: body encode and decode, conditional deflate-raw, `chunkOps` with budget search.
+    - _Requirements: 7.3, 8.1, 8.2, 8.4, 8.5_
+  - [x] 5.3 `packets.ts`: `makeRequest`, `makeResponse`, `readPacket`.
+    - _Requirements: 9.1, 9.2, 9.3, 9.4_
+  - [x] 5.4 Property tests: tamper detection, codec round trip, chunk independence and budget, delta completeness, bad input never throws (feed random bytes, random JSON, random strings).
+    - **Property 8, 10, 11, 12, 14**
+    - **Validates: Requirements 7.2, 7.4, 8.1, 8.3, 8.4, 9.4, 5.2, 9.3**
+- [x] 6. Circle and pairing
+  - [x] 6.1 `circle.ts`: `createCircle`, `pairingLink`, `parsePairingLink` (link, bare fragment, text containing a link).
+    - _Requirements: 10.1, 10.2, 10.3, 10.4_
+  - [x] 6.2 Example tests: a link round trip, wrong version, garbage, name over 24 bytes.
+    - _Requirements: 10.3, 10.4_
+- [ ] 7. Gate
+  - [x] 7.1 Run `bun test packages/core` at the default and at `FC_NUM_RUNS=1000`; run `bunx tsc --noEmit -p packages/core`; run Prettier and ESLint on the package.
+  - [x] 7.2 Append to `.kiro/evidence.md`: test count, properties passing, any counterexample found, run time.
+  - [ ] 7.3 Write the suggested commit message into `.kiro/progress.md` and mark M1 done.

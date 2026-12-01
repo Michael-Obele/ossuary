@@ -1,0 +1,47 @@
+# Implementation Plan
+
+Agent: `ui-builder`. Milestone M4. Run `bunx svelte-check` in `apps/visits` after each screen. Use `svelte-autofixer` on each non-trivial component.
+
+- [x] 1. Foundations
+  - [x] 1.1 `collections.ts`: schemas, required lists, immutability, `maxBytes` limits from `docs/data-model.md`.
+    - _Requirements: 2.6, 6.1_
+  - [x] 1.2 `rules.ts` and `rules.test.ts` with the properties for MUAC bands and the follow-up filter and search.
+    - **Property 1; Property 4; Property 5**
+    - **Validates: Requirements 1.2, 1.3, 2.2**
+  - [x] 1.3 `ossuary.ts` instance; `+layout.ts` with `ssr = false`; `+layout.svelte` with nav, banner, status badge, light and dark tokens.
+    - _Requirements: 4.3, 6.2_
+  - [x] 1.4 Add the shadcn components named in `milestones.md` M0 step 9 if not already present.
+- [x] 2. Patients
+  - [x] 2.1 Home list with search, Follow up filter, empty and loading states.
+    - _Requirements: 1.1, 1.2, 1.3, 1.4_
+  - [x] 2.2 `patients/new` form with field-level errors and age entry in years and months.
+    - _Requirements: 1.5_
+  - [x] 2.3 `patients/[id]` page: profile, editable fields with "Updated on another device" marker, visit history, not-found state.
+    - _Requirements: 1.6, 2.4_
+- [x] 3. Visits
+  - [x] 3.1 `visits/new` form: measurements, symptom toggles, notes counter, refer switch, live MUAC band and temperature flag.
+    - _Requirements: 2.1, 2.2, 2.3, 2.5_
+  - [x] 3.2 Void a visit with confirmation dialog; voided styling; immutability test.
+    - **Property 3**
+    - **Validates: Requirements 2.4, 2.6**
+- [x] 4. Demo data
+  - [x] 4.1 `demo.ts` generator with lazy faker locales; determinism and validity property tests.
+    - **Property 2**
+    - **Validates: Requirements 3.2**
+  - [x] 4.2 Load and remove demo data in Settings and the empty state; banner; remember demo keys in meta.
+    - _Requirements: 3.1, 3.3, 3.4_
+  - [x] 4.3 Check the size of the lazy faker chunk; if over 400 KB use the hand-written fallback list from `docs/data-model.md`; record the choice in `.kiro/evidence.md`.
+- [x] 5. Kit screens and finish
+  - [x] 5.1 Mount `/sync`, `/circle`, `/join` with Visits' collections; sync-without-circle message.
+    - _Requirements: 4.1, 4.2_
+  - [x] 5.2 Settings and About with every statement in Requirement 5.2; install help; `storage.persist()` result.
+    - _Requirements: 5.1, 5.2_
+  - [x] 5.3 `/lab` route (after the `garage-and-lab` spec delivers `NetworkWeather`; leave a placeholder until then).
+    - _Requirements: 5.3_
+  - [x] 5.4 Contrast unit test for both token sets; fix tokens until it passes.
+    - _Requirements: 6.2_
+  - [x] 5.5 Keyboard and label pass on every form; empty, loading and error states checked by hand through the Playwright run.
+    - _Requirements: 6.1, 6.2_
+- [ ] 6. Gate
+  - [x] 6.1 `bunx svelte-check`, Prettier, ESLint, `bun test apps/visits`, `bun run --filter visits build`; record bundle sizes in `.kiro/evidence.md`.
+  - [x] 6.2 Progress file and suggested commit message.

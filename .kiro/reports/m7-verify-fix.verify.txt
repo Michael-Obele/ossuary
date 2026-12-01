@@ -1,0 +1,34 @@
+M7 verify fix: fast verify, tests and builds
+Date: 2026-11-27 (worker run, budget 30m)
+
+Changes
+- scripts/sizes.test.ts line 5: import './sizes.ts' -> './sizes' (matches the other repo tests; the check itself is unchanged).
+- apps/visits/vite.config.ts and apps/tally/vite.config.ts: fallbackRevision: async () => buildId -> fallbackRevision: () => Promise.resolve(buildId).
+  The plugin type is () => Promise<string>, so the Promise is kept. The rule is not disabled.
+- scripts/make-icons.ts: prettier --write (the format step flagged it; this was not in the original brief but blocked verify).
+
+Command results (exit codes)
+1. bun scripts/verify.ts --fast           exit 0
+   step          result  seconds
+   wire-freeze   pass       0.01
+   format        pass       5.31
+   lint          pass      62.57
+   types         pass      28.74
+   unit tests    pass       8.27
+   build:visits  skip       0.00   (verify --fast skips builds; run separately below)
+   build:tally   skip       0.00   (same)
+   e2e           skip       0.00
+   Full output: /tmp/verify-fast-m7-run2.txt
+2. bun test apps/visits apps/tally packages   exit 0   303 pass, 0 fail, 62 files
+   Output: /tmp/m7-test.txt
+3. bun run --filter visits build              exit 0   built in 183ms
+   Output: /tmp/m7-build-visits.txt
+4. bun run --filter tally build               exit 0   built in 122ms
+   Output: /tmp/m7-build-tally.txt
+5. Failed run before the fix: /tmp/verify-fast-m7.txt (format, lint, types failed).
+
+Not done
+- No commit, push or deploy. No boxes ticked. .kiro/settings/mcp.json and plan/ not touched. No pkill.
+- build:visits and build:tally are not part of verify --fast; they were run as separate commands above.
+- e2e was not run (not requested; verify --fast skips it).
+- Risk: the fallbackRevision change is type-equivalent, but the service worker revision is still computed from buildId, so behavior should match the old code. The Playwright offline test was not re-run.

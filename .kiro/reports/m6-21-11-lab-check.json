@@ -1,0 +1,54 @@
+{
+  "visits": {
+    "theme": {
+      "bodyBg": "oklch(0.985 0.004 190)",
+      "sectionBg": "oklch(0.13 0 0)",
+      "font": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace"
+    },
+    "errors": [],
+    "drop": "40",
+    "labelBefore": "Cut the link",
+    "statusAt40": [
+      "Last round: sent 2, lost 2, sent twice 0.",
+      "✓ Both devices agree",
+      "Both devices agree."
+    ],
+    "afterCut": [
+      "Last round: sent 4, lost 2, sent twice 0.",
+      "✓ Both devices agree",
+      "Both devices agree."
+    ],
+    "restored": [
+      "Last round: sent 8, lost 4, sent twice 0.",
+      "✓ Both devices agree",
+      "Both devices agree."
+    ],
+    "screenshot": ".kiro/reports/m6-21-11-lab-visits.png"
+  },
+  "tally": {
+    "theme": {
+      "bodyBg": "oklch(0.985 0.006 85)",
+      "sectionBg": "oklch(0.13 0 0)",
+      "font": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace"
+    },
+    "errors": [],
+    "drop": "40",
+    "labelBefore": "Cut the link",
+    "statusAt40": [
+      "Last round: sent 2, lost 2, sent twice 0.",
+      "✓ Both devices agree",
+      "Both devices agree."
+    ],
+    "afterCut": [
+      "Last round: sent 4, lost 2, sent twice 0.",
+      "✓ Both devices agree",
+      "Both devices agree."
+    ],
+    "restored": [
+      "Last round: sent 8, lost 4, sent twice 0.",
+      "✓ Both devices agree",
+      "Both devices agree."
+    ],
+    "screenshot": ".kiro/reports/m6-21-11-lab-tally.png"
+  }
+}
