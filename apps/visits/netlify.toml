@@ -1,0 +1,6 @@
+[build]
+command = "bun run --filter visits build"
+publish = "apps/visits/build"
+
+[build.environment]
+BUN_VERSION = "1.4.5"
