@@ -13,7 +13,7 @@ const tallyPort = process.env.E2E_TALLY_PORT ?? '5182';
 
 export default defineConfig({
   testDir: import.meta.dirname,
-  testMatch: 'shots.ts',
+  testMatch: ['shots.ts', 'routes.ts'],
   workers: 1,
   reporter: 'list',
   timeout: 240_000,

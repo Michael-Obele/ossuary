@@ -189,7 +189,7 @@ export function joinReadError(e: LinkError | JoinCodeError): JoinReadError {
     case 'WrongLength':
       return { text: `Line ${at} is too short or too long. Check it again.`, line };
     case 'BadPadding':
-      return { text: `The last line is not right. Check it again.`, line };
+      return { text: 'The last line is not right. Check it again.', line };
     case 'BadSize':
       return {
         text: 'A line is missing, or there is one line too many. Check how many lines you typed.'

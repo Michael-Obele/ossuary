@@ -569,3 +569,26 @@ describe('channel warnings and messages', () => {
     expect(seen.size).toBeGreaterThanOrEqual(6);
   });
 });
+
+// A 20,000 character paste of lines that start with the version character. This is the slowest
+// shape the reader sees. Measured on Bun 1.4.5 at 30 to 56 ms per run, so 100 ms leaves room.
+test('a 20,000 character paste of code-like lines is read within 100 ms', () => {
+  const alphabet = JOIN_ALPHABET;
+  const lines: string[] = [];
+  for (let size = 0, i = 0; size < 20_000; i++) {
+    let line = '1';
+    for (let j = 1; j < 18; j++) line += alphabet[(i * 7 + j * 3) % 32];
+    lines.push(line);
+    size += line.length + 1;
+  }
+  const paste = lines.join('\n').slice(0, 20_000);
+  // The best of three runs, so one cold JIT pass does not fail the test.
+  let best = Infinity;
+  for (let run = 0; run < 3; run++) {
+    const started = performance.now();
+    const result = parseJoinCode(paste);
+    best = Math.min(best, performance.now() - started);
+    expect(result.ok).toBe(false);
+  }
+  expect(best).toBeLessThan(100);
+});

@@ -4,10 +4,10 @@ Ossuary is a local-first app skeleton. Two phones share their records in encrypt
 
 Two apps use the same skeleton:
 
-- **Visits** is a visit log for a community health worker. It uses demo data and is not a medical device.
-- **Tally** is a ledger for a market trader. Money is stored in whole kobo.
+- **[Visits](https://oss-visits.netlify.app/)** is a visit log for a community health worker. It uses demo data and is not a medical device.
+- **[Tally](https://oss-tally.netlify.app/)** is a ledger for a market trader. Money is stored in whole kobo.
 
-Live apps: to be added before submission.
+Live apps: [Visits](https://oss-visits.netlify.app/) and [Tally](https://oss-tally.netlify.app/).
 Video: to be added before submission.
 Screenshots: to be added before submission.
 

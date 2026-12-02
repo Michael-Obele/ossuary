@@ -57,12 +57,12 @@
 			{#if shown.length === 0}
 				<p class="text-muted-foreground">No customer matches “{query.trim()}”.</p>
 			{:else}
-				<ul class="flex flex-col gap-2">
+				<ul class="flex flex-col border-t border-border">
 					{#each shown as r (r.key)}
 						<li>
 							<a
 								href={resolve('/customers/[id]', { id: r.key })}
-								class="flex min-h-14 items-center justify-between gap-3 rounded-md border border-border p-3 hover:bg-muted"
+								class="flex min-h-14 items-center justify-between gap-3 border-b border-border px-1 py-3 hover:bg-muted"
 							>
 								<span class="font-medium">{r.name}</span>
 								<span class="text-right tabular-nums">{balanceWording(r.owedKobo, currency)}</span>

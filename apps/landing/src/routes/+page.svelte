@@ -2,7 +2,6 @@
 	import { onMount } from 'svelte';
 	import { Camera, FlaskConical, PackageOpen, ShieldCheck } from '@lucide/svelte';
 	import * as Alert from '#lib/components/ui/alert/index.js';
-	import { Badge } from '#lib/components/ui/badge/index.js';
 	import AppCard from '#lib/components/AppCard.svelte';
 	import HowItWorks from '#lib/components/HowItWorks.svelte';
 	import Mark from '#lib/components/Mark.svelte';
@@ -10,7 +9,6 @@
 		APK_TALLY,
 		APK_VISITS,
 		RELEASES_URL,
-		isPlaceholder,
 		REPO_URL,
 		TALLY_URL,
 		VISITS_URL
@@ -84,12 +82,6 @@
 						{android}
 					/>
 				</div>
-				{#if isPlaceholder(VISITS_URL) || isPlaceholder(TALLY_URL)}
-					<p class="flex items-center gap-2 text-sm text-muted-foreground">
-						<Badge variant="outline" class="shrink-0">Not final</Badge>
-						The web links open the project page until the web addresses are ready.
-					</p>
-				{/if}
 				<div
 					class="flex flex-col gap-1 text-sm text-muted-foreground sm:flex-row sm:items-center sm:gap-4"
 				>
@@ -105,8 +97,8 @@
 					</a>
 					<!-- eslint-enable svelte/no-navigation-without-resolve -->
 					<p>
-						Debug build. To install a newer one, remove the old one first. Export your records
-						first.
+						Release build. Until the release key is set, a newer one needs the old app removed
+						first. Export your records first.
 					</p>
 				</div>
 			</section>

@@ -14,7 +14,7 @@
 
 <a
 	href={resolve('/patients/[id]', { id: patient.key })}
-	class="flex min-h-14 flex-col gap-0.5 rounded-md border border-border p-3 hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+	class="flex min-h-14 flex-col gap-0.5 border-b border-border px-1 py-3 hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
 >
 	<span class="flex flex-wrap items-center gap-2">
 		<span class="font-medium">{patient.name}</span>

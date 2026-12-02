@@ -5,7 +5,9 @@ import { stat } from 'node:fs/promises';
 
 const SUBMISSION_START = '2026-10-30';
 const APP_NAMES = ['visits', 'tally'];
-const SKIPPED_TREE = /(^|\/)(node_modules|\.svelte-kit|build)\//;
+// The Capacitor copies under android/app/src/main/assets are generated and git-ignored.
+export const SKIPPED_TREE =
+  /(^|\/)(node_modules|\.svelte-kit|build|android\/app\/src\/main\/assets)\//;
 const TEXT_FILE = /\.(md|svelte|ts|js|mjs|cjs|css|html|json|toml|txt|svg|webmanifest|ya?ml)$/i;
 const DASH = /[\u2013\u2014]/;
 const ON_DIRECTIVE = /(^|\s)on:[a-z]/;

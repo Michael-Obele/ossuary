@@ -9,12 +9,14 @@
 	import HomeIcon from '@lucide/svelte/icons/house';
 	import UsersIcon from '@lucide/svelte/icons/users';
 	import RefreshIcon from '@lucide/svelte/icons/refresh-cw';
+	import CircleIcon from '@lucide/svelte/icons/circle-dot';
 	import SettingsIcon from '@lucide/svelte/icons/settings';
 
 	const items = [
 		{ href: '/', label: 'Today', icon: HomeIcon },
 		{ href: '/customers', label: 'Customers', icon: UsersIcon },
 		{ href: '/sync', label: 'Sync', icon: RefreshIcon },
+		{ href: '/circle', label: 'Circle', icon: CircleIcon },
 		{ href: '/settings', label: 'Settings', icon: SettingsIcon }
 	];
 

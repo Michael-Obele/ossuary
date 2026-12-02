@@ -10,7 +10,13 @@ dist/
 test-results/
 playwright-report/
 .netlify/
+# Recording output from scripts/demo-record.ts. Large, and regenerated on every run.
+.demo/
 # Planning material travels with the machine, not with git.
 plan/
 .superpowers/
 # Do not ignore .kiro or anything under it. The contest rules require it.
+android-secrets.txt
+*.jks
+*.keystore
+*.b64

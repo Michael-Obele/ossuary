@@ -25,6 +25,30 @@ async function entryItems(page: Page): Promise<string[]> {
   return items.map((t) => t.split(', ').pop()?.trim() ?? '').sort();
 }
 
+// A device in a circle can reach "Add another device" from the nav, and the Danger zone starts closed.
+test('a Tally device in a circle reaches Add another device from the Circle tab', async ({
+  browser
+}) => {
+  const a = await device(browser, TALLY, 'A');
+  try {
+    await startCircle(a.page, TALLY, 'Demo till', 'Device A');
+    await a.page.goto(`${TALLY}/`);
+    await a.page
+      .getByRole('navigation', { name: 'Main' })
+      .getByRole('link', { name: 'Circle' })
+      .click();
+    await expect(a.page).toHaveURL(`${TALLY}/circle`);
+    await expect(a.page.getByRole('button', { name: 'Add another device' })).toBeVisible();
+    await expect(a.page.locator('details')).not.toHaveAttribute('open', '');
+
+    expect(a.errors, 'console errors on device A').toEqual([]);
+    expect(a.foreign, 'requests to other origins on device A').toEqual([]);
+    expect(await a.context.cookies(), 'cookies on device A').toEqual([]);
+  } finally {
+    await a.context.close();
+  }
+});
+
 test('two Tally devices converge over the Text tab in both directions', async ({ browser }) => {
   const a = await device(browser, TALLY, 'A');
   const b = await device(browser, TALLY, 'B');

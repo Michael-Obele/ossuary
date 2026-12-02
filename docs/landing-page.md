@@ -1,6 +1,6 @@
 # Landing page: one door for two apps
 
-Status: built as `apps/landing`. The two web links are placeholders until the owner gives the Netlify addresses. The release workflow now uploads the stable APK names the page links to, but no release exists yet, so those links lead to the releases page until the first release.
+Status: built as `apps/landing`. The two web links point at the live Netlify apps, `https://oss-visits.netlify.app/` and `https://oss-tally.netlify.app/`. The release workflow now uploads the stable APK names the page links to, but no release exists yet, so those links lead to the releases page until the first release.
 
 ---
 
@@ -118,9 +118,9 @@ Three traps, and what covers each:
 
 | Trap                                                                                                                                                                            | Cover                                                                                                                                          |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| The newest release has no APK for a while. release-please creates the release first, and the uploads come later. If the APK job fails it stays that way.                        | The page always shows an "All downloads" link to the releases page next to the direct links.                                                   |
+| The newest release is a draft until both APKs are attached. If the APK job fails, the release stays a draft and the direct links keep pointing at the last good release.        | The page always shows an "All downloads" link to the releases page next to the direct links.                                                   |
 | An APK built without the web app opens to a blank screen. `app/src/main/assets/public` is git-ignored, so a clean runner has none.                                              | The job builds with `build:native`, runs `bunx cap sync android`, then checks that the APK lists `assets/public/index.html`, and fails if not. |
-| A debug APK is signed by the runner's throwaway key. Every release has a different key, so Android will not install one over another. Removing the old app deletes its records. | The page says: "Debug build. To install a newer one, remove the old one first. Export your records first."                                     |
+| A debug APK is signed by the runner's throwaway key. Every release has a different key, so Android will not install one over another. Removing the old app deletes its records. | The page says: "Release build. Until the release key is set, a newer one needs the old app removed first. Export your records first."          |
 
 The release workflow is `.github/workflows/release.yml`. The `apk` job runs once per app (a matrix
 over `visits` and `tally`). For each app, in order:
@@ -132,9 +132,9 @@ over `visits` and `tally`). For each app, in order:
 5. Fail if `unzip -l` of the APK does not list `assets/public/index.html`.
 6. `gh release upload` of `<app>.apk` and `<app>-<version>-debug.apk` with `--clobber`.
 
-Draft releases are not used. Making release-please create drafts and publish them after the uploads
-would close the 404 window, but it changes the flow in `HANDOFF.md` section 7, and that is the
-owner's call.
+Draft releases close the 404 window. release-please creates the release as a draft, and the last
+`publish` job publishes it after both APKs are attached. If the APK job fails, the release stays a
+draft, so the direct links keep pointing at the last good release.
 
 The workflow cannot run locally. It was checked with `actionlint` and by running the same three
 commands for Visits by hand. See `.kiro/reports/landing.md` for what ran.
@@ -148,7 +148,7 @@ If an APK download has to be gated, do not. It is a hackathon; a click and a war
 - Say demo data only, near the top, in the same words the apps use.
 - Say what the Android app adds: the camera works inside the app, so pairing needs no browser.
 - Add a short how-it-works strip: start a circle, add a second device by link, code or camera, records travel as sealed messages, no server.
-- Until the Netlify addresses exist, the two web buttons read "Open Visits (link coming)", carry a "Not final" badge, and point at the repository page. Never guess a `netlify.app` name.
+- The two web buttons open the live Netlify apps in the same tab. Their `rel` is `noopener noreferrer`.
 - Do not promise an install store. There is no Play Store listing and none is planned.
 - No analytics, no cookies, no consent banner. The page has nothing to measure.
 - No horizontal scroll at 390 px wide, and the demo warning, both cards and their buttons fit the first screen.
@@ -177,11 +177,9 @@ If an APK download has to be gated, do not. It is a hackathon; a click and a war
 
 - [x] The page prerenders to one `index.html` with its text and links in it.
 - [x] It makes no network request beyond itself, and logs nothing to the console.
-- [ ] Both web app links resolve to the real Netlify URLs. Open until the owner gives them. Run
-      `LANDING_FINAL=1 bun test apps/landing` in the release checklist. It fails while a link
-      holds the placeholder.
 - [x] APK links point at `releases/latest/download/<app>.apk`, with an "All downloads" link
       beside them.
+- [x] Both web app links open the live Netlify URLs. The owner confirmed both return HTTP 200 on 2026-12-02.
 - [x] At 390 px wide there is no horizontal scroll, and the demo warning is visible without scrolling.
 - [x] First-load JS stays under 150 KB gzip (`bun scripts/sizes.ts`).
 - [ ] The third Netlify site publishes only `apps/landing`. `netlify.toml` is written; the site is

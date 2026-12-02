@@ -69,6 +69,7 @@ describe('file and text problems', () => {
     expect(EMPTY_FILE).toBe('That file has nothing in it.');
     expect(DAMAGED_TEXT).toContain('Copy it again');
     expect(NO_PARTS).toContain('Paste the whole message');
+    expect(NO_PARTS).toContain('to the last dot');
     for (const t of [EMPTY_FILE, DAMAGED_TEXT, NO_PARTS]) plain(t);
   });
 });
