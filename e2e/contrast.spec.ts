@@ -17,7 +17,10 @@ const TEXT_PAIRS: Array<[string, string]> = [
   ['--accent-foreground', '--accent'],
   ['--muted-foreground', '--background'],
   ['--muted-foreground', '--muted'],
-  ['--destructive', '--background']
+  ['--destructive', '--background'],
+  // The welcome card's link text and the success card's check mark use the brand colour.
+  ['--primary', '--card'],
+  ['--primary', '--background']
 ];
 
 const EDGE_PAIRS: Array<[string, string]> = [

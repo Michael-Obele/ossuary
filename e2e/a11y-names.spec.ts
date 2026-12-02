@@ -169,3 +169,25 @@ for (const app of APPS) {
     }
   });
 }
+
+// Trying the app alone: the list, Settings, Sync and the page that asks before the demo goes.
+for (const app of APPS) {
+  test(`${app.name}: the demo states have names`, async ({ browser }) => {
+    const a = await device(browser, app.base, 'A');
+    const failures: string[] = [];
+    try {
+      await a.page.goto(`${app.base}/`);
+      await a.page.getByRole('button', { name: 'Try it alone first' }).click();
+      for (const route of ['/', '/settings', '/sync', '/circle', '/join']) {
+        await a.page.goto(`${app.base}${route}`);
+        await expect(a.page.locator('main').first()).toBeAttached();
+        for (const m of await unnamedControls(a.page)) failures.push(`demo ${route}: ${m}`);
+      }
+      await a.page.locator('#demo-confirm').fill('de');
+      for (const m of await unnamedControls(a.page)) failures.push(`demo confirm typed: ${m}`);
+      expect(failures, 'controls with no accessible name').toEqual([]);
+    } finally {
+      await a.context.close();
+    }
+  });
+}
