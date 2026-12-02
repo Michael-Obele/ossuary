@@ -7,6 +7,9 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 
 export const FIRST_LOAD_BUDGET = 200 * 1024; // gzip bytes
+// The landing page is prerendered and has no worker, so it gets a smaller first-load budget
+// and no precache budget. Its one effect (the beam) must stay in a lazy chunk.
+export const LANDING_FIRST_LOAD_BUDGET = 150 * 1024;
 export const PRECACHE_BUDGET = 1.5 * 1024 * 1024; // raw bytes
 
 const IMPORT_RE = /(?:from|import)\s*(["'`])(\.{1,2}\/[^"'`]+)\1/g;
@@ -34,6 +37,8 @@ export function firstLoadFiles(buildDir: string, entries: string[]): string[] {
 
 /** Precache URLs from the worker's manifest, mapped to files under the build dir. */
 export function precacheFiles(buildDir: string): string[] {
+  // An app without a service worker (the landing page) precaches nothing.
+  if (!existsSync(join(buildDir, 'sw.js'))) return [];
   const sw = readFileSync(join(buildDir, 'sw.js'), 'utf8');
   const urls = [...sw.matchAll(/url:`([^`]+)`/g)].map((m) => m[1]);
   return urls.map((u) => join(buildDir, u === '/' ? 'index.html' : u));
@@ -59,14 +64,23 @@ export interface AppSizes {
   firstLoadGzip: number;
   lazyGzip: number;
   precacheRaw: number;
+  cssGzip: number;
   largestLazy: Array<{ file: string; gzip: number }>;
   misses: string[];
 }
 
-export function measureApp(root: string, app: string): AppSizes {
+export function measureApp(
+  root: string,
+  app: string,
+  firstLoadBudget = FIRST_LOAD_BUDGET,
+  allNodes = false
+): AppSizes {
   const buildDir = join(root, 'apps', app, 'build');
   const immutable = join(buildDir, '_app', 'immutable');
-  const nodeZero = listFiles(join(immutable, 'nodes')).filter((f) => /\/0\.[^/]+\.js$/.test(f));
+  // A one-page prerendered site loads its page node on the first visit too, so it counts all nodes.
+  const nodeZero = listFiles(join(immutable, 'nodes')).filter(
+    (f) => allNodes || /\/0\.[^/]+\.js$/.test(f)
+  );
   const entries = [
     entryFile(buildDir, 'start'),
     entryFile(buildDir, 'app'),
@@ -86,12 +100,24 @@ export function measureApp(root: string, app: string): AppSizes {
     .filter(existsSync)
     .reduce((sum, f) => sum + rawSize(f), 0);
 
+  const cssGzip = listFiles(immutable)
+    .filter((f) => f.endsWith('.css'))
+    .reduce((sum, f) => sum + gzipSize(f), 0);
+
   const misses: string[] = [];
-  if (firstLoadGzip > FIRST_LOAD_BUDGET)
-    misses.push(`first load ${firstLoadGzip} B gzip > ${FIRST_LOAD_BUDGET} B`);
+  if (firstLoadGzip > firstLoadBudget)
+    misses.push(`first load ${firstLoadGzip} B gzip > ${firstLoadBudget} B`);
   if (precacheRaw > PRECACHE_BUDGET)
     misses.push(`precache ${precacheRaw} B > ${PRECACHE_BUDGET} B`);
-  return { app, firstLoadGzip, lazyGzip, precacheRaw, largestLazy: lazy.slice(0, 5), misses };
+  return {
+    app,
+    firstLoadGzip,
+    lazyGzip,
+    precacheRaw,
+    cssGzip,
+    largestLazy: lazy.slice(0, 5),
+    misses
+  };
 }
 
 /** Vite adds a hash to entry names, so find the file by its stem. Path relative to the build. */
@@ -111,12 +137,21 @@ const kb = (b: number) => `${(b / 1024).toFixed(1)} KB`;
 
 if (import.meta.main) {
   const root = resolve(import.meta.dir, '..');
-  const results = ['visits', 'tally'].map((app) => measureApp(root, app));
+  const budgets: Record<string, number> = {
+    visits: FIRST_LOAD_BUDGET,
+    tally: FIRST_LOAD_BUDGET,
+    landing: LANDING_FIRST_LOAD_BUDGET
+  };
+  const results = Object.entries(budgets).map(([app, budget]) => ({
+    ...measureApp(root, app, budget, app === 'landing'),
+    budget
+  }));
   for (const r of results) {
     console.log(`## ${r.app}`);
-    console.log(`- first load JS, gzip: ${kb(r.firstLoadGzip)} (budget 200 KB)`);
+    console.log(`- first load JS, gzip: ${kb(r.firstLoadGzip)} (budget ${kb(r.budget)})`);
     console.log(`- lazy chunks, gzip: ${kb(r.lazyGzip)}`);
-    console.log(`- precache, raw: ${kb(r.precacheRaw)} (budget 1.5 MB)`);
+    console.log(`- css, gzip: ${kb(r.cssGzip)}`);
+    if (r.app !== 'landing') console.log(`- precache, raw: ${kb(r.precacheRaw)} (budget 1.5 MB)`);
     for (const f of r.largestLazy) console.log(`  - lazy ${f.file}: ${kb(f.gzip)} gzip`);
     for (const m of r.misses) console.log(`- MISS: ${m}`);
   }

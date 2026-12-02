@@ -10,6 +10,7 @@
   "scripts": {
     "dev:visits": "bun run --filter visits dev",
     "dev:tally": "bun run --filter tally dev",
+    "dev:landing": "bun run --filter landing dev",
     "test": "bun test packages tools scripts",
     "lint": "bunx eslint .",
     "check": "bun run --filter './packages/*' --filter './tools/*' --filter './apps/*' check",

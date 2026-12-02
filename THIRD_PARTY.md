@@ -6,10 +6,15 @@ It lists every runtime dependency and peer dependency of the packages, apps and 
 
 | Package               | Version | Licence | Used by                                                            |
 | --------------------- | ------- | ------- | ------------------------------------------------------------------ |
+| @capacitor/android    | 9.0.0   | MIT     | apps/tally, apps/visits                                            |
+| @capacitor/core       | 9.0.0   | MIT     | apps/tally, apps/visits                                            |
+| @capacitor/filesystem | 9.0.0   | MIT     | apps/tally, apps/visits                                            |
+| @capacitor/share      | 9.0.2   | MIT     | apps/tally, apps/visits                                            |
 | @tmcp/adapter-valibot | 0.1.7   | MIT     | tools/garage                                                       |
 | @tmcp/transport-stdio | 0.5.2   | MIT     | tools/garage                                                       |
 | barcode-detector      | 3.2.4   | MIT     | packages/kit                                                       |
-| cn                    | 0.5.2   | MIT     | apps/tally, apps/visits                                            |
+| cn                    | 0.5.2   | MIT     | apps/landing, apps/tally, apps/visits                              |
+| motion-sv             | 0.2.2   | MIT     | apps/landing                                                       |
 | svelte                | 5.59.2  | MIT     | packages/kit (peer)                                                |
 | svelte-idb            | 0.1.6   | MIT     | packages/kit                                                       |
 | tmcp                  | 1.20.1  | MIT     | tools/garage                                                       |

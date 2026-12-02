@@ -34,7 +34,8 @@ const TYPE_TARGETS: { dir: string; checker: 'tsc' | 'svelte-check' }[] = [
   { dir: 'tools/garage', checker: 'tsc' },
   { dir: 'packages/kit', checker: 'svelte-check' },
   { dir: 'apps/visits', checker: 'svelte-check' },
-  { dir: 'apps/tally', checker: 'svelte-check' }
+  { dir: 'apps/tally', checker: 'svelte-check' },
+  { dir: 'apps/landing', checker: 'svelte-check' }
 ];
 
 async function isDirectory(path: string): Promise<boolean> {
@@ -133,6 +134,11 @@ const STEPS: Step[] = [
     name: 'build:tally',
     slow: true,
     run: (root) => run(root, [BUN, 'run', '--filter', 'tally', 'build'])
+  },
+  {
+    name: 'build:landing',
+    slow: true,
+    run: (root) => run(root, [BUN, 'run', '--filter', 'landing', 'build'])
   },
   { name: 'e2e', slow: true, run: e2e }
 ];

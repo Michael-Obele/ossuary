@@ -1,0 +1,12 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+# Runs at the repo root, because the site's package directory is apps/landing and the
+# base directory stays empty. The workspace has to resolve.
+command = "bun run --filter landing build"
+publish = "apps/landing/build"
+# Exit 0 stops the build, exit 1 continues. The page imports nothing from packages/.
+ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- apps/landing"
+
+[build.environment]
+BUN_VERSION = "1.4.5"

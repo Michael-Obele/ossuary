@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Ossuary</title>
+  <rect width="512" height="512" fill="#12292b"/>
+  <!-- Two doors, one per app: Visits teal on the left, Tally amber on the right. -->
+  <path d="M84 396 V240 A68 68 0 0 1 220 240 V396 Z" fill="#5ed6cf"/>
+  <path d="M292 396 V240 A68 68 0 0 1 428 240 V396 Z" fill="#ffb84d"/>
+  <!-- Door handles, on the sides that face each other. -->
+  <circle cx="198" cy="330" r="12" fill="#12292b"/>
+  <circle cx="314" cy="330" r="12" fill="#12292b"/>
+  <!-- Two arrows across the gap: records go both ways. -->
+  <g fill="none" stroke="#fff8eb" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M236 288 H276 M262 270 L280 288 L262 306"/>
+    <path d="M276 352 H236 M250 334 L232 352 L250 370"/>
+  </g>
+</svg>
