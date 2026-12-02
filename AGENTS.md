@@ -18,6 +18,21 @@ Ossuary is a local-first app skeleton that syncs encrypted deltas between device
 | Run Visits / Tally | `bun run dev:visits` (5181) / `bun run dev:tally` (5182) |
 | Browser test of two devices | `bun run e2e` |
 
+## Releases
+
+GitHub Actions owns the release, using `googleapis/release-please`. It opens a release PR, and
+merging that PR tags the version and publishes the artifacts.
+
+- Every commit is a patch bump. A `!` in the commit type is a minor. Never a major, and never
+  hand-set `1.0.0`, or the next `!` becomes a major.
+- Write Conventional Commits. `feat:`, `fix:` and `deps:` trigger a release; `chore:` and `docs:`
+  do not.
+- Squash merge only.
+- The Android APK is the release artifact. The web build stays a PWA for people who visit it.
+- Config lives in `release-please-config.json` and `.release-please-manifest.json`. The version
+  series starts at `0.0.0` in `version.txt`.
+- `HANDOFF.md` section 7 has the workflow files and the steps that prove the bump rules.
+
 ## Rules
 
 - SvelteKit 3: no `svelte.config.js`, use `#lib` not `$lib`, TypeScript stays `^6.0.3`. Static SPA, no server code.
