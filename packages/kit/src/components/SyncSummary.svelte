@@ -48,14 +48,14 @@
 
 <div class="space-y-4 rounded-lg border border-border bg-card p-4 text-card-foreground">
   <div class="flex items-center gap-2" role="group" aria-label="Who the records moved between">
-    <div class="min-w-0 flex-1 rounded-lg border border-border px-3 py-2">
+    <div class="min-w-0 flex-1 rounded-lg border border-primary bg-secondary px-3 py-2">
       <p class="text-xs text-muted-foreground">This device</p>
       <p class="truncate font-medium">{thisName}</p>
     </div>
     <svg
       aria-hidden="true"
       viewBox="0 0 64 16"
-      class="beam h-4 w-12 shrink-0 text-primary sm:w-20"
+      class="beam h-4 w-10 shrink-0 text-primary sm:w-28"
       class:calm
       class:flip={direction === 'get'}
       fill="none"

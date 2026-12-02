@@ -63,7 +63,7 @@
 <div class="min-h-dvh pb-20 md:pb-0 md:pl-44">
 	<header class="flex flex-col gap-2 p-3 md:hidden">
 		<DemoBanner {demo} note="Not for real patients." />
-		<StatusBadge {ossuary} />
+		{#if !demoMode.on}<StatusBadge {ossuary} />{/if}
 	</header>
 	<div class="hidden p-3 md:block">
 		<DemoBanner {demo} note="Not for real patients." />

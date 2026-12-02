@@ -4,7 +4,7 @@ import { TALLY, VISITS, getRecords, joinByLink, startCircle } from '../support/f
 
 // One round of pictures: both apps, 390 and 1280 px wide, light and dark.
 const round = process.env.SHOT_ROUND ?? 'r1';
-const out = join(import.meta.dir, '../../.kiro/reports/screens');
+const out = join(import.meta.dirname, '../../.kiro/reports/screens');
 const APPS = [
   { name: 'visits', base: VISITS },
   { name: 'tally', base: TALLY }

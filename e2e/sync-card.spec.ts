@@ -46,11 +46,9 @@ for (const app of APPS) {
         'aria-pressed',
         'true'
       );
-      await expect(b.page.getByText('Best when the devices sit side by side.')).toBeVisible();
-      await expect(b.page.getByText('Best when you can pass a file by any app.')).toBeVisible();
-      await expect(
-        b.page.getByText('Best when all you have is a chat or text messages.')
-      ).toBeVisible();
+      await expect(b.page.getByText('Best when side by side.')).toBeVisible();
+      await expect(b.page.getByText('Best when you can pass a file.')).toBeVisible();
+      await expect(b.page.getByText('Best when you only have chat or texts.')).toBeVisible();
 
       // Direction 1: B gets from A.
       await getRecords(b.page, a.page, app.base);

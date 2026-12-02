@@ -131,6 +131,7 @@ describe('words and the boot frame', () => {
   });
   test('the warning counts records in plain words', () => {
     expect(LEAVE_DEMO.warn(0)).toContain('Nothing else');
+    expect(LEAVE_DEMO.warn(2)).toContain('everything on this device');
     expect(LEAVE_DEMO.warn(1)).toContain('1 record in all');
     expect(LEAVE_DEMO.warn(5)).toContain('5 records in all');
   });

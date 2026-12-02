@@ -70,7 +70,7 @@ export const LEAVE_DEMO = {
   warn: (n: number): string =>
     n === 0
       ? 'This removes the demo data. Nothing else is on this device.'
-      : `This removes the demo data and anything you added while trying the app, ${n} ${n === 1 ? 'record' : 'records'} in all.`,
+      : `This removes everything on this device: the demo data and anything you added while trying the app. ${n} ${n === 1 ? 'record' : 'records'} in all.`,
   type: `To go on, type ${DEMO_CONFIRM_WORD}.`,
   go: (intent: LeaveIntent): string =>
     intent === 'start' ? 'Remove the demo and start a circle' : 'Remove the demo and join a circle',

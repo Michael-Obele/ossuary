@@ -3,6 +3,7 @@
 	/* eslint-disable svelte/no-navigation-without-resolve */
 	import { page } from '$app/state';
 	import { StatusBadge } from '@ossuary/kit';
+	import { demoMode } from '#lib/demo-mode.svelte.js';
 	import { ossuary } from '#lib/ossuary.js';
 	import { cn } from '#lib/utils.js';
 	import UsersIcon from '@lucide/svelte/icons/users';
@@ -41,7 +42,9 @@
 					{item.label}
 				</a>
 				{#if item.href === '/sync'}
-					<div class="hidden px-3 pb-1 md:block"><StatusBadge {ossuary} /></div>
+					{#if !demoMode.on}
+						<div class="hidden px-3 pb-1 md:block"><StatusBadge {ossuary} /></div>
+					{/if}
 				{/if}
 			</li>
 		{/each}

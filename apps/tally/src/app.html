@@ -51,6 +51,19 @@
 			.dark #boot p {
 				color: oklch(0.75 0.03 85);
 			}
+			/* Scripts off: the .dark class is never added, so the same colours follow the system. */
+			@media (prefers-color-scheme: dark) {
+				#boot {
+					background: oklch(0.2 0.01 70);
+					color: oklch(0.95 0.008 85);
+				}
+				#boot .bar {
+					border-bottom-color: oklch(0.5 0.015 70);
+				}
+				#boot p {
+					color: oklch(0.75 0.03 85);
+				}
+			}
 		</style>
 		%sveltekit.head%
 	</head>

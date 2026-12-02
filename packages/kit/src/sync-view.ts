@@ -33,9 +33,9 @@ export const OTHER_DIRECTION = 'Now do the other direction';
 export const MATCH_LINE = 'Both devices have the same records.';
 
 export const TABS: readonly { id: Tab; label: string; hint: string }[] = [
-  { id: 'camera', label: 'Camera', hint: 'Best when the devices sit side by side.' },
-  { id: 'file', label: 'File', hint: 'Best when you can pass a file by any app.' },
-  { id: 'text', label: 'Text', hint: 'Best when all you have is a chat or text messages.' }
+  { id: 'camera', label: 'Camera', hint: 'Best when side by side.' },
+  { id: 'file', label: 'File', hint: 'Best when you can pass a file.' },
+  { id: 'text', label: 'Text', hint: 'Best when you only have chat or texts.' }
 ];
 
 /** A device without a camera starts on Text. One with a camera starts on Camera. */
