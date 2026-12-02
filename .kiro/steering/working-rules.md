@@ -15,7 +15,7 @@ You are building Ossuary from the plan in `plan/`. Nobody is available to answer
 
 ## Allowed without asking
 
-`bun install`, `bun test`, `bun run <script>`, `bunx tsc`, `bunx svelte-check`, `bunx prettier`, `bunx eslint`, `bunx sv`, `bunx shadcn-svelte`, `bunx playwright`, building both apps, and dev or preview servers on **ports 5181 (Visits) and 5182 (Tally) only**, started as background processes and stopped when done. Downloads over 300 MB: do not.
+`bun install`, `bun test`, `bun run <script>`, `bunx tsc`, `bunx svelte-check`, `bunx prettier`, `bunx eslint`, `bunx sv`, `bunx shadcn-svelte`, `bunx playwright`, building both apps, and dev or preview servers on **ports 5181 (Visits), 5182 (Tally) and 5183 (Landing) only**, started as background processes and stopped when done. Downloads over 300 MB: do not.
 
 ## Never
 

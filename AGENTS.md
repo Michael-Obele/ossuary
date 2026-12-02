@@ -1,6 +1,6 @@
 # Agent instructions for Ossuary
 
-Ossuary is a local-first app skeleton that syncs encrypted deltas between devices over QR codes, files or SMS text, with no server. Two apps (`apps/visits`, `apps/tally`) are built on it for the Kiroween 2026 hackathon (Skeleton Crew).
+Ossuary is a local-first app skeleton that syncs encrypted deltas between devices over QR codes, files or SMS text, with no server. Two apps (`apps/visits`, `apps/tally`) are built on it for the Kiroween 2026 hackathon (Skeleton Crew). A third folder, `apps/landing`, is the one door for both: a prerendered page that links to the two web apps and the Android downloads. It is not part of the skeleton and imports nothing from `packages/`.
 
 ## Read first
 
@@ -15,7 +15,7 @@ Ossuary is a local-first app skeleton that syncs encrypted deltas between device
 | Test packages and tools | `bun test packages tools scripts` |
 | Fast check (lint, types, tests) | `bun scripts/verify.ts --fast` |
 | Full check (adds app builds and e2e) | `bun run verify` |
-| Run Visits / Tally | `bun run dev:visits` (5181) / `bun run dev:tally` (5182) |
+| Run Visits / Tally / Landing | `bun run dev:visits` (5181) / `bun run dev:tally` (5182) / `bun run dev:landing` (5183) |
 | Browser test of two devices | `bun run e2e` |
 
 ## Releases
@@ -28,7 +28,7 @@ merging that PR tags the version and publishes the artifacts.
 - Write Conventional Commits. `feat:`, `fix:` and `deps:` trigger a release; `chore:` and `docs:`
   do not.
 - Squash merge only.
-- The Android APK is the release artifact. The web build stays a PWA for people who visit it.
+- The Android APK is the release artifact. The release job builds one per app (`visits.apk`, `tally.apk`, plus a versioned copy), and the landing page links to the stable names. The web build stays a PWA for people who visit it.
 - Config lives in `release-please-config.json` and `.release-please-manifest.json`. The version
   series starts at `0.0.0` in `version.txt`.
 - `HANDOFF.md` section 7 has the workflow files and the steps that prove the bump rules.

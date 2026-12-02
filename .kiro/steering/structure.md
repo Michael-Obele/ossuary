@@ -11,6 +11,7 @@ packages/transport   pure TS: base45, base64url, QR frames, file container, SMS 
 packages/kit         Svelte 5 library: store, IndexedDB adapter, screens, scanner, Lab
 apps/visits          SvelteKit app, port 5181
 apps/tally           SvelteKit app, port 5182
+apps/landing         SvelteKit page, prerendered, port 5183, no packages/ imports
 tools/garage         MCP server
 powers/ossuary-garage  Kiro power
 scripts  e2e
