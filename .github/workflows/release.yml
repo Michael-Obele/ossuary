@@ -13,7 +13,7 @@ jobs:
       tag: ${{ steps.release.outputs.tag_name }}
       version: ${{ steps.release.outputs.version }}
     steps:
-      - uses: googleapis/release-please-action@v4
+      - uses: googleapis/release-please-action@5c625bfb5d1ff62eadeeb3772007f7f66fdcf071 # v4
         id: release
         with:
           config-file: release-please-config.json
@@ -25,7 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with: { bun-version: 1.4.5 }
       - run: bun install --frozen-lockfile
       - run: bun run --filter visits build
@@ -68,7 +68,7 @@ jobs:
           if [ -f "apps/$APP/android/gradlew" ]; then present=true; fi
           echo "present=$present" >> "$GITHUB_OUTPUT"
           if [ "$present" != "true" ]; then echo "::notice::No apps/$APP/android yet, APK build skipped"; fi
-      - uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         if: steps.gate.outputs.present == 'true'
         with: { bun-version: 1.4.5 }
       # The Capacitor CLI needs Node 24 or newer.
@@ -125,11 +125,12 @@ jobs:
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       TAG: ${{ needs.release-please.outputs.tag }}
+      VERSION: ${{ needs.release-please.outputs.version }}
     steps:
-      - name: Check both APK names are on the draft
+      - name: Check the APKs and web zips are on the draft
         run: |
           assets=$(gh release view "$TAG" --json assets --jq '.assets[].name')
-          for name in visits.apk tally.apk; do
+          for name in visits.apk tally.apk "visits-web-$VERSION.zip" "tally-web-$VERSION.zip"; do
             if ! grep -qx "$name" <<< "$assets"; then
               echo "::error::$name is missing from $TAG, so the release stays a draft"
               exit 1
