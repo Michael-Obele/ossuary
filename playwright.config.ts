@@ -6,6 +6,10 @@ import { existsSync } from 'node:fs';
 const cached = '/home/node/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome';
 const executablePath = process.env.CHROMIUM_PATH ?? (existsSync(cached) ? cached : undefined);
 
+// A port can be moved with E2E_VISITS_PORT or E2E_TALLY_PORT when a dev server holds it.
+const visitsPort = process.env.E2E_VISITS_PORT ?? '5181';
+const tallyPort = process.env.E2E_TALLY_PORT ?? '5182';
+
 export default defineConfig({
   testDir: 'e2e',
   testMatch: '**/*.spec.ts',
@@ -19,16 +23,16 @@ export default defineConfig({
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: [
     {
-      command: 'bunx vite preview --port 5181 --strictPort --host localhost',
+      command: `bunx vite preview --port ${visitsPort} --strictPort --host localhost`,
       cwd: 'apps/visits',
-      url: 'http://localhost:5181',
+      url: `http://localhost:${visitsPort}`,
       reuseExistingServer: false,
       timeout: 60_000
     },
     {
-      command: 'bunx vite preview --port 5182 --strictPort --host localhost',
+      command: `bunx vite preview --port ${tallyPort} --strictPort --host localhost`,
       cwd: 'apps/tally',
-      url: 'http://localhost:5182',
+      url: `http://localhost:${tallyPort}`,
       reuseExistingServer: false,
       timeout: 60_000
     }

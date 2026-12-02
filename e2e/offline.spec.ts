@@ -1,4 +1,5 @@
 import { expect, test, type Browser, type Page } from '@playwright/test';
+import { TALLY, VISITS, startCircle } from './support/flow';
 
 // Each route is opened once online so the service worker installs and caches the shell.
 // The network is then cut and every route is opened again. Records live in IndexedDB, so a
@@ -6,7 +7,7 @@ import { expect, test, type Browser, type Page } from '@playwright/test';
 const APPS = [
   {
     name: 'visits',
-    base: 'http://localhost:5181',
+    base: VISITS,
     routes: [
       '/',
       '/sync',
@@ -23,7 +24,7 @@ const APPS = [
   },
   {
     name: 'tally',
-    base: 'http://localhost:5182',
+    base: TALLY,
     routes: [
       '/',
       '/sync',
@@ -78,12 +79,7 @@ async function checkOffline(browser: Browser, app: (typeof APPS)[number]) {
     const routes = [...app.routes];
     if (app.dynamic) {
       // Patients can only be added inside a circle, so start one first.
-      await page.goto(`${app.base}/circle`);
-      await page.getByRole('button', { name: 'Start a circle' }).click();
-      await page.locator('#circle-name').fill('Demo circle');
-      await page.locator('#device-name').fill('Device A');
-      await page.getByRole('button', { name: 'Start this circle' }).click();
-      await expect(page.locator('#pair-link')).toHaveValue(/\/join#/);
+      await startCircle(page, app.base, 'Demo circle', 'Device A');
       routes.push(await addPatient(page, app.base));
     } else routes.push('/customers/unknown-customer');
 

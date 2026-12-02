@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { TALLY, VISITS } from './support/flow';
 
 // Accessibility-tree check for names. Every control a screen reader can reach must have a
 // name: a label, aria-label, aria-labelledby, visible text, or a title. Axe is not installed
@@ -6,7 +7,7 @@ import { expect, test, type Page } from '@playwright/test';
 const APPS = [
   {
     name: 'visits',
-    base: 'http://localhost:5181',
+    base: VISITS,
     routes: [
       '/',
       '/sync',
@@ -21,7 +22,7 @@ const APPS = [
   },
   {
     name: 'tally',
-    base: 'http://localhost:5182',
+    base: TALLY,
     routes: [
       '/',
       '/sync',
