@@ -1,6 +1,6 @@
 # Landing page: one door for two apps
 
-Status: built as `apps/landing`. The two web links are placeholders until the owner gives the Netlify addresses. The release workflow now uploads the stable APK names the page links to, but no release exists yet, so those links lead to the releases page until the first release.
+Status: built as `apps/landing`. The two web links point at the live Netlify apps, `https://oss-visits.netlify.app/` and `https://oss-tally.netlify.app/`. The release workflow now uploads the stable APK names the page links to, but no release exists yet, so those links lead to the releases page until the first release.
 
 ---
 
@@ -148,7 +148,7 @@ If an APK download has to be gated, do not. It is a hackathon; a click and a war
 - Say demo data only, near the top, in the same words the apps use.
 - Say what the Android app adds: the camera works inside the app, so pairing needs no browser.
 - Add a short how-it-works strip: start a circle, add a second device by link, code or camera, records travel as sealed messages, no server.
-- Until the Netlify addresses exist, the two web buttons read "Open Visits (link coming)", carry a "Not final" badge, and point at the repository page. Never guess a `netlify.app` name.
+- The two web buttons open the live Netlify apps in the same tab. Their `rel` is `noopener noreferrer`.
 - Do not promise an install store. There is no Play Store listing and none is planned.
 - No analytics, no cookies, no consent banner. The page has nothing to measure.
 - No horizontal scroll at 390 px wide, and the demo warning, both cards and their buttons fit the first screen.
@@ -177,11 +177,9 @@ If an APK download has to be gated, do not. It is a hackathon; a click and a war
 
 - [x] The page prerenders to one `index.html` with its text and links in it.
 - [x] It makes no network request beyond itself, and logs nothing to the console.
-- [ ] Both web app links resolve to the real Netlify URLs. Open until the owner gives them. Run
-      `LANDING_FINAL=1 bun test apps/landing` in the release checklist. It fails while a link
-      holds the placeholder.
 - [x] APK links point at `releases/latest/download/<app>.apk`, with an "All downloads" link
       beside them.
+- [x] Both web app links open the live Netlify URLs. The owner confirmed both return HTTP 200 on 2026-12-02.
 - [x] At 390 px wide there is no horizontal scroll, and the demo warning is visible without scrolling.
 - [x] First-load JS stays under 150 KB gzip (`bun scripts/sizes.ts`).
 - [ ] The third Netlify site publishes only `apps/landing`. `netlify.toml` is written; the site is

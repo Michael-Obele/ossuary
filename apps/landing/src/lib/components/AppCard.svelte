@@ -3,7 +3,6 @@
 	import * as Card from '#lib/components/ui/card/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { cn } from '#lib/utils.js';
-	import { isPlaceholder } from '#lib/links.js';
 	import Glyph from './Glyph.svelte';
 
 	type Props = {
@@ -16,8 +15,6 @@
 		android?: boolean;
 	};
 	let { app, name, line, webUrl, apkUrl, android = false }: Props = $props();
-
-	const final = $derived(!isPlaceholder(webUrl));
 
 	// Full class names, so Tailwind can see them.
 	const looks = {
@@ -64,9 +61,10 @@
 	<Card.Content class="flex flex-col gap-2.5 p-4 sm:p-5">
 		<Button
 			href={webUrl}
+			rel="noopener noreferrer"
 			class={cn(big, android ? cn('border bg-background', look.line) : look.fill)}
 		>
-			{final ? `Open ${name}` : `Open ${name} (link coming)`}
+			Open {name}
 			<ArrowUpRight aria-hidden="true" />
 		</Button>
 		<Button
