@@ -71,3 +71,17 @@ Status: blocked. The release is not published. The release PR is waiting for a p
 - Skipped: screenshots (23 MB), APK checks, the release run, and link checks that need a live release.
 - Risk: the first release version is set by a footer, not by config. The bump rules are unproven until a real release runs.
 - The `1.0.0` bump came from release-please, and its cause is unknown.
+
+## Update: v0.0.1 published
+
+- Release PR #3 merged. Release-please created draft `v0.0.1`.
+- The Release run `46981632416` built both APKs and both web zips, then failed in `publish`. The step ran `gh release view` in a job with no checkout, so gh reported "not a git repository".
+- PR #6 (`ci: give the publish job the repo for gh`) adds `GH_REPO` to the publish job. It merged at 22:12 UTC under the owner's account.
+- PR #7 formats `CHANGELOG.md` and `.release-please-manifest.json` for the format check. CI verify passed. It merged.
+- The release was published with `gh release edit v0.0.1 --draft=false` at 22:20:45 UTC. This is the same command the publish job runs, after the asset check passed by hand.
+- Assets: `visits.apk`, `tally.apk`, `visits-0.0.1.apk`, `tally-0.0.1.apk`, `visits-web-0.0.1.zip`, `tally-web-0.0.1.zip`.
+- APK checks, downloaded from the release: both signed by `CN=Ossuary, O=Ossuary, C=NG` (SHA-256 `9a81a316...`), not the Android debug certificate. `debuggable` is false and `allowBackup` is false in both. Package names `app.ossuary.visits` and `app.ossuary.tally`.
+- Finding: the APK `versionName` is `1.0`, not `0.0.1`. The Android version comes from the app's Gradle file, not the release tag.
+- Links: `releases/latest/download/visits.apk` and `tally.apk` return 200 now. Netlify sites `oss-visits`, `oss-tally` and `oss-land` return 200.
+- Not done: installing the APK on a phone.
+- Risk: release-please rewrites `CHANGELOG.md`, so the next release PR may fail the format check again.
