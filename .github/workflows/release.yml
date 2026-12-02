@@ -112,3 +112,28 @@ jobs:
           cp "apps/$APP/android/app/build/outputs/apk/debug/app-debug.apk" "$APP.apk"
           cp "$APP.apk" "$APP-$VERSION-debug.apk"
           gh release upload "$TAG" "$APP.apk" "$APP-$VERSION-debug.apk" --clobber
+
+  # release-please creates the release as a draft, so no download link points at it yet. This
+  # last job publishes it only when the web and APK jobs both succeeded. If either fails, the
+  # release stays a draft and nobody sees a missing file.
+  publish:
+    needs: [release-please, web, apk]
+    if: needs.release-please.outputs.released == 'true' && needs.web.result == 'success' && needs.apk.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      TAG: ${{ needs.release-please.outputs.tag }}
+    steps:
+      - name: Check both APK names are on the draft
+        run: |
+          assets=$(gh release view "$TAG" --json assets --jq '.assets[].name')
+          for name in visits.apk tally.apk; do
+            if ! grep -qx "$name" <<< "$assets"; then
+              echo "::error::$name is missing from $TAG, so the release stays a draft"
+              exit 1
+            fi
+          done
+      - name: Publish the release
+        run: gh release edit "$TAG" --draft=false

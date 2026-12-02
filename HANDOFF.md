@@ -410,14 +410,17 @@ build the web app and copy it in before Gradle runs. Steps, per app:
 
 Three limits, all written on the landing page:
 
-- The newest release has no APK until the `apk` job finishes, and none at all if it fails. The
-  landing page shows an "All downloads" link to the releases page for that reason.
+- The newest release is a draft until the `publish` job runs. That job runs after both the web and
+  APK jobs succeed. If either fails, the release stays a draft and the landing page's direct links
+  keep pointing at the previous release. The page still shows an "All downloads" link.
 - A debug APK is signed with the runner's throwaway key. A later release has a different key, so
   Android refuses to install it over the old one. The user has to remove the old app first, which
   deletes its records. The page says: "Debug build. To install a newer one, remove the old one
   first. Export your records first."
-- Draft releases are not used. A draft release that the last step publishes would close the 404
-  window, but it changes this flow, and that is the owner's call.
+- Draft releases: release-please creates the release as a draft (`draft: true`) and sets
+  `force-tag-creation: true`. Without that flag GitHub makes no tag for a draft, and release-please
+  cannot find the previous release on the next run. The `publish` job runs `gh release edit --draft=false`
+  once both APKs are attached, which closes the 404 window for `releases/latest/download/`.
 
 This job cannot run locally. It was checked with `actionlint` and by running steps 2 to 4 by hand
 for Visits. Nothing here claims it has run on GitHub.

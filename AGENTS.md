@@ -21,7 +21,8 @@ Ossuary is a local-first app skeleton that syncs encrypted deltas between device
 ## Releases
 
 GitHub Actions owns the release, using `googleapis/release-please`. It opens a release PR, and
-merging that PR tags the version and publishes the artifacts.
+merging that PR tags the version and creates a draft release. The release job then uploads the
+artifacts and publishes the draft, once both APKs are attached.
 
 - Every commit is a patch bump. A `!` in the commit type is a minor. Never a major, and never
   hand-set `1.0.0`, or the next `!` becomes a major.

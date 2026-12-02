@@ -118,7 +118,7 @@ Three traps, and what covers each:
 
 | Trap                                                                                                                                                                            | Cover                                                                                                                                          |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| The newest release has no APK for a while. release-please creates the release first, and the uploads come later. If the APK job fails it stays that way.                        | The page always shows an "All downloads" link to the releases page next to the direct links.                                                   |
+| The newest release is a draft until both APKs are attached. If the APK job fails, the release stays a draft and the direct links keep pointing at the last good release.        | The page always shows an "All downloads" link to the releases page next to the direct links.                                                   |
 | An APK built without the web app opens to a blank screen. `app/src/main/assets/public` is git-ignored, so a clean runner has none.                                              | The job builds with `build:native`, runs `bunx cap sync android`, then checks that the APK lists `assets/public/index.html`, and fails if not. |
 | A debug APK is signed by the runner's throwaway key. Every release has a different key, so Android will not install one over another. Removing the old app deletes its records. | The page says: "Debug build. To install a newer one, remove the old one first. Export your records first."                                     |
 
@@ -132,9 +132,9 @@ over `visits` and `tally`). For each app, in order:
 5. Fail if `unzip -l` of the APK does not list `assets/public/index.html`.
 6. `gh release upload` of `<app>.apk` and `<app>-<version>-debug.apk` with `--clobber`.
 
-Draft releases are not used. Making release-please create drafts and publish them after the uploads
-would close the 404 window, but it changes the flow in `HANDOFF.md` section 7, and that is the
-owner's call.
+Draft releases close the 404 window. release-please creates the release as a draft, and the last
+`publish` job publishes it after both APKs are attached. If the APK job fails, the release stays a
+draft, so the direct links keep pointing at the last good release.
 
 The workflow cannot run locally. It was checked with `actionlint` and by running the same three
 commands for Visits by hand. See `.kiro/reports/landing.md` for what ran.
