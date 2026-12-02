@@ -73,6 +73,12 @@ async function checkOffline(browser: Browser, app: (typeof APPS)[number]) {
     if (m.type() === 'error') errors.push(`${m.text()} @ ${m.location().url}`);
   });
   page.on('pageerror', (e) => errors.push(String(e)));
+  const foreign: string[] = [];
+  context.on('request', (r) => {
+    const u = new URL(r.url());
+    if (u.protocol !== 'data:' && u.protocol !== 'blob:' && u.origin !== app.base)
+      foreign.push(r.url());
+  });
   try {
     await page.goto(`${app.base}/`);
     await waitForWorker(page);
@@ -90,6 +96,8 @@ async function checkOffline(browser: Browser, app: (typeof APPS)[number]) {
       await expect(page.locator('h1').first(), `${route} heading offline`).toBeAttached();
     }
     expect(errors, 'console and page errors offline').toEqual([]);
+    expect(foreign, 'requests to other origins').toEqual([]);
+    expect(await context.cookies(), 'cookies').toEqual([]);
   } finally {
     await context.close();
   }

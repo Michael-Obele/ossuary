@@ -20,14 +20,27 @@ for (const app of APPS) {
     const reduced = await browser.newContext({ reducedMotion: 'reduce' });
     const page = await reduced.newPage();
     const errors: string[] = [];
+    const foreign: string[] = [];
+    page.on('console', (m) => {
+      if (m.type() === 'error') errors.push(`${m.text()} @ ${m.location().url}`);
+    });
     page.on('pageerror', (e) => errors.push(String(e)));
+    reduced.on('request', (r) => {
+      const u = new URL(r.url());
+      if (u.protocol !== 'data:' && u.protocol !== 'blob:' && u.origin !== app.base)
+        foreign.push(r.url());
+    });
     try {
       const link = await startCircle(a.page, app.base, 'Motion circle', 'Ama phone');
       await joinByLink(page, app.base, link, 'Kemi phone');
       await getRecords(page, a.page, app.base);
       expect(await running(page), 'animations running under reduced motion').toBe(0);
-      expect(errors, 'page errors on the reduced device').toEqual([]);
+      expect(errors, 'console and page errors on the reduced device').toEqual([]);
+      expect(foreign, 'requests to other origins on the reduced device').toEqual([]);
+      expect(await reduced.cookies(), 'cookies on the reduced device').toEqual([]);
       expect(a.errors, 'console errors on A').toEqual([]);
+      expect(a.foreign, 'requests to other origins on A').toEqual([]);
+      expect(await a.context.cookies(), 'cookies on A').toEqual([]);
     } finally {
       await reduced.close();
       await a.context.close();
