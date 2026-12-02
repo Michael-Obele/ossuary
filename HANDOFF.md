@@ -398,25 +398,37 @@ build the web app and copy it in before Gradle runs. Steps, per app:
    worker in the APK.
 3. `bunx cap sync android` with the app folder as the working directory. The Capacitor CLI needs
    Node 24, so the job runs `actions/setup-node@v4` with `24`.
-4. `./gradlew assembleDebug` with `working-directory: apps/<app>/android`, after
-   `actions/setup-java@v4` with Temurin 21.
+4. `./gradlew assembleRelease` with `working-directory: apps/<app>/android`, after
+   `actions/setup-java@v4` with Temurin 21. The release is not debuggable and has backup off
+   (`allowBackup="false"` in the manifest).
 5. Fail if the APK has no web app: list it with `unzip -l` and look for `assets/public/index.html`.
    Capture the listing first and grep that, because `grep -q` on a pipe under `pipefail` can fail the
    step with SIGPIPE even when the file is there.
-6. Upload with `gh release upload "$TAG" <app>.apk <app>-<version>-debug.apk --clobber`. The two
+6. Upload with `gh release upload "$TAG" <app>.apk <app>-<version>.apk --clobber`. The two
    files are the same bytes. The stable name keeps `releases/latest/download/<app>.apk` working
-   (the landing page links to it). The versioned name is the record. A signed release APK needs a
-   keystore in secrets, which does not exist yet, so the build is named debug.
+   (the landing page links to it). The versioned name is the record.
+
+Signing. The build reads four repository secrets. Add them under Settings, Secrets and variables,
+Actions. Names only, never paste values into the repo or a log:
+
+- `ANDROID_KEYSTORE_BASE64`: the keystore file, base64 encoded (`base64 -w0 release.keystore`).
+- `ANDROID_KEYSTORE_PASSWORD`: the keystore password.
+- `ANDROID_KEY_ALIAS`: the key alias inside the keystore.
+- `ANDROID_KEY_PASSWORD`: the key password.
+
+Keep the keystore file and its passwords somewhere safe. Losing them means no future release can
+update an install made with the old key. Without `ANDROID_KEYSTORE_BASE64` the job signs with the
+debug key and logs a warning.
 
 Three limits, all written on the landing page:
 
 - The newest release is a draft until the `publish` job runs. That job runs after both the web and
   APK jobs succeed. If either fails, the release stays a draft and the landing page's direct links
   keep pointing at the previous release. The page still shows an "All downloads" link.
-- A debug APK is signed with the runner's throwaway key. A later release has a different key, so
-  Android refuses to install it over the old one. The user has to remove the old app first, which
-  deletes its records. The page says: "Debug build. To install a newer one, remove the old one
-  first. Export your records first."
+- Without the keystore secret, the APK is signed with the runner's debug key. A later release
+  with a different key cannot install over it. The user has to remove the old app first, which
+  deletes its records. The landing page still says "Debug build" (see `apps/landing`, not changed
+  in this pass).
 - Draft releases: release-please creates the release as a draft (`draft: true`) and sets
   `force-tag-creation: true`. Without that flag GitHub makes no tag for a draft, and release-please
   cannot find the previous release on the next run. The `publish` job runs `gh release edit --draft=false`

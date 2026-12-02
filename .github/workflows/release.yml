@@ -92,15 +92,33 @@ jobs:
         if: steps.gate.outputs.present == 'true'
         working-directory: apps/${{ matrix.app }}
         run: bunx cap sync android
-      - name: Build the debug APK
+      # Without the keystore secret the release is signed with the debug key, so the APK still
+      # builds. Installs over an older release then fail until the secret exists.
+      - name: Prepare the release signing key
+        if: steps.gate.outputs.present == 'true'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::warning::No ANDROID_KEYSTORE_BASE64 secret. The APK is signed with the debug key, and updates will not install over earlier releases."
+            exit 0
+          fi
+          keystore="$RUNNER_TEMP/release.keystore"
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$keystore"
+          echo "ANDROID_KEYSTORE_PATH=$keystore" >> "$GITHUB_ENV"
+      - name: Build the release APK
         if: steps.gate.outputs.present == 'true'
         working-directory: apps/${{ matrix.app }}/android
-        run: ./gradlew assembleDebug
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: ./gradlew assembleRelease
       # An APK built without the web app opens to a blank screen, so fail here instead.
       - name: Check the APK holds the web app
         if: steps.gate.outputs.present == 'true'
         run: |
-          apk="apps/$APP/android/app/build/outputs/apk/debug/app-debug.apk"
+          apk="apps/$APP/android/app/build/outputs/apk/release/app-release.apk"
           listing=$(unzip -l "$apk")
           if ! grep -q 'assets/public/index.html' <<< "$listing"; then
             echo "::error::$apk has no assets/public/index.html"
@@ -109,9 +127,9 @@ jobs:
       - name: Upload to the release
         if: steps.gate.outputs.present == 'true'
         run: |
-          cp "apps/$APP/android/app/build/outputs/apk/debug/app-debug.apk" "$APP.apk"
-          cp "$APP.apk" "$APP-$VERSION-debug.apk"
-          gh release upload "$TAG" "$APP.apk" "$APP-$VERSION-debug.apk" --clobber
+          cp "apps/$APP/android/app/build/outputs/apk/release/app-release.apk" "$APP.apk"
+          cp "$APP.apk" "$APP-$VERSION.apk"
+          gh release upload "$TAG" "$APP.apk" "$APP-$VERSION.apk" --clobber
 
   # release-please creates the release as a draft, so no download link points at it yet. This
   # last job publishes it only when the web and APK jobs both succeeded. If either fails, the

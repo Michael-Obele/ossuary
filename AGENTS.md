@@ -29,7 +29,7 @@ artifacts and publishes the draft, once both APKs are attached.
 - Write Conventional Commits. `feat:`, `fix:` and `deps:` trigger a release; `chore:` and `docs:`
   do not.
 - Squash merge only.
-- The Android APK is the release artifact. The release job builds one per app (`visits.apk`, `tally.apk`, plus a versioned copy), and the landing page links to the stable names. The web build stays a PWA for people who visit it.
+- The Android APK is the release artifact. The release job builds a signed release APK per app (`visits.apk`, `tally.apk`, plus a versioned copy `visits-<version>.apk`), and the landing page links to the stable names. The APK is not debuggable and backup is off. Signing needs four repository secrets: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`. Without them the job signs with the debug key and warns. The web build stays a PWA for people who visit it.
 - Config lives in `release-please-config.json` and `.release-please-manifest.json`. The version
   series starts at `0.0.0` in `version.txt`.
 - `HANDOFF.md` section 7 has the workflow files and the steps that prove the bump rules.
