@@ -8,13 +8,17 @@ type OpRow = Op & { id: string };
 type FieldDbRow = FieldRow & { id: string };
 type MetaRow = { key: string; value: unknown };
 
+/** Upper bound of a seq range. Seq is a counter, so this covers any real value. */
+const MAX_SEQ = Number.MAX_SAFE_INTEGER;
+
 function open(name: string) {
   return createDB({
     name,
-    version: 1,
+    // 2 adds `byDevSeq`, so `opsForDevice` is a native range read instead of a device scan.
+    version: 2,
     ssr: 'throw',
     stores: {
-      ops: { keyPath: 'id', indexes: { byDev: { keyPath: 'dev' } } },
+      ops: { keyPath: 'id', indexes: { byDevSeq: { keyPath: ['dev', 'seq'] } } },
       fields: { keyPath: 'id', indexes: { byCollection: { keyPath: 'c' } } },
       meta: { keyPath: 'key' }
     }
@@ -56,11 +60,12 @@ export class IdbStore implements StoragePort {
   }
 
   async opsForDevice(dev: string, fromSeq: number): Promise<Op[]> {
-    const rows = (await this.#db.ops.getAllFromIndex('byDev', dev)) as unknown as OpRow[];
-    return rows
-      .filter((r) => r.seq >= fromSeq)
-      .sort((a, b) => a.seq - b.seq)
-      .map(toOp);
+    // The compound index is ordered by dev then seq, so this range already comes back sorted.
+    const rows = (await this.#db.ops
+      .where('byDevSeq')
+      .between([dev, fromSeq], [dev, MAX_SEQ])
+      .toArray()) as unknown as OpRow[];
+    return rows.map(toOp);
   }
 
   async devices(): Promise<string[]> {
