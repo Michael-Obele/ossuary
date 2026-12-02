@@ -52,8 +52,8 @@ export function createCircle(name: string, deviceId: string): Circle {
   };
 }
 
-/** `<origin>/join#v1.<base64url(id | key | creator | name)>`. */
-export function pairingLink(circle: Circle, origin: string): string {
+/** The pairing bytes: id | key | creator | name. Shared by the link and the typed join code. */
+export function packCircle(circle: Circle): Uint8Array {
   const nameBytes = enc.encode(circle.name);
   const out = new Uint8Array(FIXED + nameBytes.length);
   out.set(circle.id, 0);
@@ -64,10 +64,33 @@ export function pairingLink(circle: Circle, origin: string): string {
       16
     );
   out.set(nameBytes, FIXED);
-  return `${origin.replace(/\/+$/, '')}/join#${PAIRING_PREFIX}${toBase64Url(out)}`;
+  return out;
 }
 
-const TOKEN = /(?<![A-Za-z0-9_-])v(\d+)\.([A-Za-z0-9_-]+)/;
+/** Reads the pairing bytes. Null when the size is wrong or the name is not UTF-8. Never throws. */
+export function unpackCircle(bytes: Uint8Array): Circle | null {
+  if (bytes.length < FIXED || bytes.length > FIXED + PAIRING_NAME_MAX_BYTES) return null;
+  let name: string;
+  try {
+    name = new TextDecoder('utf-8', { fatal: true }).decode(bytes.subarray(FIXED));
+  } catch {
+    return null;
+  }
+  return {
+    id: bytes.slice(0, CIRCLE_ID_BYTES),
+    key: bytes.slice(CIRCLE_ID_BYTES, CIRCLE_ID_BYTES + CIRCLE_KEY_BYTES),
+    name,
+    creator: hex(bytes.subarray(CIRCLE_ID_BYTES + CIRCLE_KEY_BYTES, FIXED))
+  };
+}
+
+/** `<origin>/join#v1.<base64url(id | key | creator | name)>`. */
+export function pairingLink(circle: Circle, origin: string): string {
+  return `${origin.replace(/\/+$/, '')}/join#${PAIRING_PREFIX}${toBase64Url(packCircle(circle))}`;
+}
+
+/** Finds `v<n>.<chars>` in pasted text. Also tells the join box whether text looks like a link. */
+export const LINK_TOKEN = /(?<![A-Za-z0-9_-])v(\d+)\.([A-Za-z0-9_-]+)/;
 
 /** Accepts a full link, a bare fragment (`v1.…` or `#v1.…`), or text containing one. Never throws. */
 export function parsePairingLink(input: unknown): ParseLinkResult {
@@ -75,24 +98,10 @@ export function parsePairingLink(input: unknown): ParseLinkResult {
   if (typeof input !== 'string') return bad();
   // Prefer text after '#' so a stray "v1." earlier in a sentence is not picked.
   const hash = input.indexOf('#');
-  const m = (hash >= 0 ? TOKEN.exec(input.slice(hash + 1)) : null) ?? TOKEN.exec(input);
+  const m = (hash >= 0 ? LINK_TOKEN.exec(input.slice(hash + 1)) : null) ?? LINK_TOKEN.exec(input);
   if (!m) return bad();
   if (m[1] !== '1') return { ok: false, error: new UnsupportedLinkVersion() };
   const bytes = fromBase64Url(m[2]);
-  if (!bytes || bytes.length < FIXED || bytes.length > FIXED + PAIRING_NAME_MAX_BYTES) return bad();
-  let name: string;
-  try {
-    name = new TextDecoder('utf-8', { fatal: true }).decode(bytes.subarray(FIXED));
-  } catch {
-    return bad();
-  }
-  return {
-    ok: true,
-    circle: {
-      id: bytes.slice(0, CIRCLE_ID_BYTES),
-      key: bytes.slice(CIRCLE_ID_BYTES, CIRCLE_ID_BYTES + CIRCLE_KEY_BYTES),
-      name,
-      creator: hex(bytes.subarray(CIRCLE_ID_BYTES + CIRCLE_KEY_BYTES, FIXED))
-    }
-  };
+  const circle = bytes && unpackCircle(bytes);
+  return circle ? { ok: true, circle } : bad();
 }

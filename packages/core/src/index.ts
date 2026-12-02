@@ -9,5 +9,7 @@ export * from './replica';
 export * from './envelope';
 export * from './codec';
 export * from './circle';
+export * from './join-code';
+export * from './join-warnings';
 export * from './packets';
 export * from './sim';
