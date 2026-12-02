@@ -3,8 +3,9 @@
   import type { ProfileName } from '@ossuary/transport';
   import type { Ossuary } from '../ossuary.svelte';
   import { SyncSession } from '../sync-session.svelte';
-  import { TABS, type Imported } from '../sync-view';
+  import { ANSWER_LABEL, ASK_LABEL, TABS, type Imported } from '../sync-view';
   import { FINISHED_SENDING } from '../messages';
+  import JoinedSteps from './JoinedSteps.svelte';
   import SyncSummary from './SyncSummary.svelte';
   import ChunkGrid from './ChunkGrid.svelte';
   import FileExchange from './FileExchange.svelte';
@@ -14,8 +15,10 @@
 
   interface Props {
     ossuary: Ossuary;
+    /** True right after this device joined: shows the first steps above the buttons. */
+    joined?: boolean;
   }
-  let { ossuary }: Props = $props();
+  let { ossuary, joined = false }: Props = $props();
 
   const s = new SyncSession(untrack(() => ossuary));
 
@@ -29,8 +32,8 @@
   const heading = $derived(
     {
       idle: 'Share records',
-      showingRequest: 'Ask for updates',
-      scanningRequest: 'Answer a request',
+      showingRequest: ASK_LABEL,
+      scanningRequest: ANSWER_LABEL,
       showingResponse: 'Send your answer',
       scanningResponse: 'Get the answer',
       done: 'All done',
@@ -53,10 +56,11 @@
   {:else if ossuary.status === 'no-circle'}
     <p class="text-sm">This device is not in a circle yet. Start or join one first.</p>
   {:else if s.state === 'idle'}
+    {#if joined}<JoinedSteps {circleName} />{/if}
     <p class="text-sm">Bring two devices up to date. One asks, the other answers.</p>
     <div class="flex flex-wrap gap-2">
-      <button type="button" class={primary} onclick={() => s.ask()}>Ask for updates</button>
-      <button type="button" class={plain} onclick={() => s.answer()}>Answer a request</button>
+      <button type="button" class={primary} onclick={() => s.ask()}>{ASK_LABEL}</button>
+      <button type="button" class={plain} onclick={() => s.answer()}>{ANSWER_LABEL}</button>
     </div>
   {:else if s.state === 'failed'}
     <p role="alert" class="text-sm">{s.failure}</p>

@@ -8,6 +8,7 @@ export { default as ChunkGrid } from './components/ChunkGrid.svelte';
 export * from './pair-view';
 export { default as PairScreen } from './components/PairScreen.svelte';
 export { default as JoinHandler } from './components/JoinHandler.svelte';
+export { default as JoinCircle } from './components/JoinCircle.svelte';
 export { default as DeviceList } from './components/DeviceList.svelte';
 export * from './native';
 export * from './sync-view';

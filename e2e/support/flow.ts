@@ -46,6 +46,9 @@ export async function startCircle(
   await page.locator('#circle-name').fill(circleName);
   await page.locator('#device-name').fill(deviceName);
   await page.getByRole('button', { name: 'Start this circle' }).click();
+  await expect(page.getByText('Your circle is ready.')).toBeVisible();
+  await page.getByRole('button', { name: 'Add another device' }).click();
+  await page.locator('summary', { hasText: 'Send a link' }).click();
   const link = page.locator('#pair-link');
   await expect(link).toHaveValue(/\/join#/);
   return link.inputValue();
@@ -56,7 +59,9 @@ export async function joinByLink(page: Page, base: string, link: string, deviceN
   await page.goto(link);
   await page.locator('#join-device').fill(deviceName);
   await page.getByRole('button', { name: 'Join this circle' }).click();
-  await expect(page).toHaveURL(`${base}/`);
+  // A new device lands on the guided first sync, not on an empty list.
+  await expect(page).toHaveURL(`${base}/sync?joined=1`);
+  await expect(page.getByRole('heading', { name: 'Joined, 1 of 3' })).toBeVisible();
 }
 
 // The sync screen starts from /sync. A full load resets the screen state.
@@ -104,4 +109,41 @@ export async function getRecords(getter: Page, sender: Page, base: string) {
   await getter.getByRole('button', { name: 'Bring in the answer' }).click();
   await pasteText(getter, answer);
   await expect(getter.getByRole('heading', { level: 2, name: 'All done' })).toBeVisible();
+}
+
+/** Makes this page report no camera. Headless Chromium lists a placeholder camera otherwise. */
+export async function withoutCamera(page: Page) {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'mediaDevices', {
+      value: {
+        enumerateDevices: () => Promise.resolve([{ kind: 'audioinput', deviceId: '', label: '' }])
+      },
+      configurable: true
+    });
+  });
+}
+
+/** Makes this page report a camera that refuses. `window.__cameraAsks` counts the requests. */
+export async function withCamera(page: Page) {
+  await page.addInitScript(() => {
+    (window as unknown as { __cameraAsks: number }).__cameraAsks = 0;
+    Object.defineProperty(navigator, 'mediaDevices', {
+      value: {
+        enumerateDevices: () =>
+          Promise.resolve([{ kind: 'videoinput', deviceId: 'cam', label: '' }]),
+        getUserMedia: () => {
+          (window as unknown as { __cameraAsks: number }).__cameraAsks++;
+          return Promise.reject(new DOMException('refused', 'NotAllowedError'));
+        }
+      },
+      configurable: true
+    });
+  });
+}
+
+/** Opens the "Read it out" door on the creator and returns the lines of the typed code. */
+export async function readCodeLines(page: Page): Promise<string[]> {
+  await page.locator('summary', { hasText: 'Read it out' }).click();
+  const text = await page.locator('details[open] pre').innerText();
+  return text.split('\n').filter((l) => l.trim() !== '');
 }

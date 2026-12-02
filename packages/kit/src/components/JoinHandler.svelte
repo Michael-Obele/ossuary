@@ -1,30 +1,42 @@
 <script lang="ts">
-  import { parsePairingLink } from '@ossuary/core';
+  import { pairingLink, type Circle } from '@ossuary/core';
   import type { Ossuary } from '../ossuary.svelte';
-  import { FACE_TO_FACE, pairErrorText } from '../pair-view';
+  import { defaultDeviceName, nameCount, pairErrorText, readJoinText } from '../pair-view';
+  import { isNative } from '../native';
+  import NameField from './NameField.svelte';
 
   interface Props {
     ossuary: Ossuary;
-    /** The link, or the `#v1...` fragment, from the page address or a scan. */
-    link: string;
+    /** A link, a `v1.` text, a typed code or a message holding one. Read from a page address or a scan. */
+    link?: string;
+    /** A circle already read from a typed code. Used instead of `link` when given. */
+    circle?: Circle;
     /** Called after the device joined. */
     onjoined?: () => void;
   }
-  let { ossuary, link, onjoined }: Props = $props();
+  let { ossuary, link = '', circle, onjoined }: Props = $props();
 
-  let deviceName = $state('');
+  let deviceName = $state(defaultDeviceName(undefined, isNative()));
   let busy = $state(false);
   let error = $state('');
 
-  const parsed = $derived(parsePairingLink(link));
+  const read = $derived(circle ? { ok: true as const, circle } : readJoinText(link));
   const already = $derived(ossuary.status === 'ready');
+  const over = $derived(nameCount(deviceName).over > 0);
+  const reason = $derived(
+    deviceName.trim() === ''
+      ? 'Type a name for this device to join.'
+      : over
+        ? `Shorten the device name by ${nameCount(deviceName).over} to join.`
+        : ''
+  );
 
   async function confirm(e: SubmitEvent) {
     e.preventDefault();
-    if (busy) return;
+    if (busy || !read.ok || reason) return;
     busy = true;
     error = '';
-    const r = await ossuary.join(link, deviceName.trim());
+    const r = await ossuary.join(pairingLink(read.circle, ''), deviceName.trim());
     busy = false;
     if (r.ok) onjoined?.();
     else error = pairErrorText(r.error);
@@ -40,26 +52,22 @@
       This device is already in the circle "{ossuary.circle?.name}". You can only be in one circle.
       To join another, leave this one first on the circle page.
     </p>
-  {:else if !parsed.ok}
-    <p role="alert">{pairErrorText(parsed.error)}</p>
+  {:else if !read.ok}
+    <p role="alert">{read.error.text}</p>
   {:else}
-    <p>You are joining <strong>{parsed.circle.name}</strong>.</p>
-    <p class="text-sm text-muted-foreground">{FACE_TO_FACE}</p>
-    <form class="space-y-2" onsubmit={confirm}>
-      <label class="block text-sm font-medium" for="join-device">Name for this device</label>
-      <input
-        id="join-device"
-        class="w-full rounded-md border border-border bg-background p-2"
-        bind:value={deviceName}
-        maxlength="24"
-        autocomplete="off"
-        required
-      />
+    <p>You are joining <strong>{read.circle.name}</strong>.</p>
+    <p class="text-sm text-muted-foreground">
+      Everyone in a circle can read and change its records. Join only a circle you were invited to.
+    </p>
+    <form class="space-y-3" onsubmit={confirm}>
+      <NameField id="join-device" label="Name for this device" bind:value={deviceName} />
       {#if error}<p role="alert" class="text-sm">{error}</p>{/if}
+      {#if reason}<p id="join-reason" class="text-sm text-muted-foreground">{reason}</p>{/if}
       <button
         type="submit"
-        disabled={busy || deviceName.trim() === ''}
-        class="rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        disabled={busy || reason !== ''}
+        aria-describedby={reason ? 'join-reason' : undefined}
+        class="min-h-11 rounded-md bg-primary px-4 py-2 text-sm text-primary-foreground disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         {busy ? 'Joining.' : 'Join this circle'}
       </button>

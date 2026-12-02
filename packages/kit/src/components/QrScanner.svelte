@@ -18,8 +18,10 @@
     active?: boolean;
     /** Test hook: replaces the browser's camera and detector. */
     env?: ScanEnv;
+    /** Set false when the screen has its own paste box, so there is only one. */
+    fallbacks?: boolean;
   }
-  let { onread, active = true, env }: Props = $props();
+  let { onread, active = true, env, fallbacks = true }: Props = $props();
 
   let video = $state<HTMLVideoElement>();
   let status = $state<ScanStatus>('idle');
@@ -72,7 +74,7 @@
     for (const c of codes) onread(c);
   }
 
-  const showFallbacks = $derived(fallbacksVisible(status));
+  const showFallbacks = $derived(fallbacks && fallbacksVisible(status));
 </script>
 
 <section class="space-y-3" aria-label="Scan a code">

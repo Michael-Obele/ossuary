@@ -1,7 +1,17 @@
 import { describe, expect, test } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FACE_TO_FACE, lastSeenLabel, pairErrorText } from '../src/pair-view';
+import {
+  JOIN_DOORS,
+  JOIN_DOOR_HINTS,
+  NATIVE_CODE_NOTE,
+  SHARE_WARNINGS,
+  lastSeenLabel,
+  nameCount,
+  pairErrorText,
+  readJoinText,
+  startBlockReason
+} from '../src/pair-view';
 
 // Same ban list as messages.test.ts, applied to what the .svelte files show people.
 const JARGON =
@@ -9,6 +19,8 @@ const JARGON =
 const DASH = /[\u2014\u2013]/;
 
 const dir = join(import.meta.dir, '../src/components');
+// The apps keep their own components. They are held to the same words.
+const appsDir = join(import.meta.dir, '../../../apps');
 
 /** Words a person can read: template text plus quoted sentences in the script. */
 function visibleText(source: string): string[] {
@@ -50,7 +62,17 @@ describe('plain words in .svelte files', () => {
 describe('plain words in pair-view.ts', () => {
   const named = (name: string) => Object.assign(new Error('x'), { name });
   const texts = [
-    FACE_TO_FACE,
+    NATIVE_CODE_NOTE,
+    ...Object.values(SHARE_WARNINGS).flat(),
+    ...Object.values(JOIN_DOORS),
+    ...Object.values(JOIN_DOOR_HINTS),
+    nameCount('a'.repeat(30)).text,
+    nameCount('').text,
+    startBlockReason('', 'x'),
+    startBlockReason('a'.repeat(30), 'x'),
+    readJoinText('hello').ok
+      ? ''
+      : (readJoinText('hello') as { error: { text: string } }).error.text,
     pairErrorText(named('AlreadyInCircle') as never),
     pairErrorText(named('BadName') as never),
     pairErrorText(Object.assign(new Error('x'), { code: 'BadLink' }) as never),
@@ -65,4 +87,29 @@ describe('plain words in pair-view.ts', () => {
       expect(t).not.toMatch(DASH);
     }
   });
+});
+
+describe('plain words in app components', () => {
+  const apps = readdirSync(appsDir).filter((a) => a !== 'landing');
+  const files = apps.flatMap((a) => {
+    const d = join(appsDir, a, 'src/lib/components');
+    try {
+      return readdirSync(d)
+        .filter((f) => f.endsWith('.svelte'))
+        .map((f) => join(d, f));
+    } catch {
+      return [];
+    }
+  });
+  test('there are app components to check', () => {
+    expect(files.length).toBeGreaterThanOrEqual(10);
+  });
+  for (const f of files) {
+    test(f.slice(appsDir.length + 1), () => {
+      for (const t of visibleText(readFileSync(f, 'utf8'))) {
+        expect(t).not.toMatch(JARGON);
+        expect(t).not.toMatch(DASH);
+      }
+    });
+  }
 });

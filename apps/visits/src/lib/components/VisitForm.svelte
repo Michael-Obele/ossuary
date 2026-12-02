@@ -42,7 +42,7 @@
 	const temp = $derived(parseOneDecimal(draft.temp));
 	const muac = $derived(/^\d{2,3}$/.test(draft.muac.trim()) ? Number(draft.muac) : null);
 	const band = $derived(muac === null ? null : muacBand(muac, months));
-	const bytes = $derived(noteBytes(draft.notes));
+	const used = $derived(noteBytes(draft.notes));
 
 	function toggle(s: Symptom) {
 		draft.symptoms = draft.symptoms.includes(s)
@@ -138,7 +138,9 @@
 			aria-invalid={errors.notes ? true : undefined}
 			aria-describedby={errors.notes ? 'notes-err notes-count' : 'notes-count'}
 		/>
-		<p id="notes-count" class="text-sm text-muted-foreground">{bytes} of {NOTES_MAX_BYTES} bytes</p>
+		<p id="notes-count" class="text-sm text-muted-foreground">
+			{used} of {NOTES_MAX_BYTES} letters used
+		</p>
 		{@render err('notes', errors.notes)}
 	</div>
 

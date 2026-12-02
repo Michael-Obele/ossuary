@@ -24,6 +24,10 @@ export type SyncEvent =
   'ask' | 'answer' | 'scan-answer' | 'got-request' | 'complete' | 'fail' | 'reset';
 export type Tab = 'camera' | 'file' | 'text';
 
+/** The two ways a sync starts. The first-run guide names them, so they live in one place. */
+export const ASK_LABEL = 'Ask for updates';
+export const ANSWER_LABEL = 'Answer a request';
+
 export const TABS: readonly { id: Tab; label: string }[] = [
   { id: 'camera', label: 'Camera' },
   { id: 'file', label: 'File' },
