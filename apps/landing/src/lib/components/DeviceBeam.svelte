@@ -30,17 +30,20 @@
 
 <div
 	bind:this={container}
-	class="relative flex items-center justify-between rounded-2xl border border-border bg-card px-5 py-7 sm:px-12"
+	class="relative flex items-center justify-between rounded-2xl border border-border bg-card px-5 py-6 sm:px-12"
 	aria-hidden="true"
 >
-	<div
-		bind:this={from}
-		class="z-10 flex size-16 items-center justify-center rounded-2xl border border-border bg-background text-visits"
-	>
-		<Smartphone class="size-8" strokeWidth={1.75} />
+	<div class="z-10 flex flex-col items-center gap-1.5">
+		<div
+			bind:this={from}
+			class="flex size-16 items-center justify-center rounded-2xl border-2 border-visits bg-visits/12 text-visits"
+		>
+			<Smartphone class="size-8" strokeWidth={1.75} />
+		</div>
+		<span class="text-xs font-medium text-foreground">Your phone</span>
 	</div>
 	<!-- The dashed line is always there. The beam, when loaded, travels along it. -->
-	<div class="relative mx-3 flex flex-1 items-center">
+	<div class="relative mx-3 mt-8 flex flex-1 items-center self-start">
 		<span class="block h-0 w-full border-t-2 border-dashed border-border"></span>
 		<span
 			class="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-secondary px-2.5 py-1 text-xs font-medium whitespace-nowrap text-secondary-foreground"
@@ -49,11 +52,14 @@
 			Sealed message
 		</span>
 	</div>
-	<div
-		bind:this={to}
-		class="z-10 flex size-16 items-center justify-center rounded-2xl border border-border bg-background text-tally"
-	>
-		<Smartphone class="size-8" strokeWidth={1.75} />
+	<div class="z-10 flex flex-col items-center gap-1.5">
+		<div
+			bind:this={to}
+			class="flex size-16 items-center justify-center rounded-2xl border-2 border-tally bg-tally/12 text-tally"
+		>
+			<Smartphone class="size-8" strokeWidth={1.75} />
+		</div>
+		<span class="text-xs font-medium text-foreground">Second device</span>
 	</div>
 	{#if Beam}
 		<Beam
@@ -61,6 +67,7 @@
 			fromRef={from}
 			toRef={to}
 			duration={3.5}
+			pathWidth={4}
 			startXOffset={32}
 			endXOffset={-32}
 			pathColor="var(--border)"

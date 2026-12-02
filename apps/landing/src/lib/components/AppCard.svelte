@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { ArrowUpRight, Download } from '@lucide/svelte';
 	import * as Card from '#lib/components/ui/card/index.js';
-	import { Badge } from '#lib/components/ui/badge/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { cn } from '#lib/utils.js';
 	import { isPlaceholder } from '#lib/links.js';
@@ -43,7 +42,11 @@
 </script>
 
 <Card.Root class="gap-0 py-0 ring-border" data-app={app}>
-	<div class={cn('flex items-center gap-4 px-5 py-4', look.head)}>
+	<div class={cn('relative flex min-h-28 items-center gap-4 overflow-hidden px-5 py-4', look.head)}>
+		<Glyph
+			{app}
+			class={cn('pointer-events-none absolute -top-4 -right-6 size-36 opacity-[0.08]', look.title)}
+		/>
 		<!-- The door: an arch with the app's own mark inside. -->
 		<div
 			class={cn(
@@ -58,11 +61,10 @@
 			<p class="mt-1.5 text-sm text-foreground">{line}</p>
 		</div>
 	</div>
-	<Card.Content class="flex flex-col gap-2.5 p-5">
+	<Card.Content class="flex flex-col gap-2.5 p-4 sm:p-5">
 		<Button
 			href={webUrl}
 			class={cn(big, android ? cn('border bg-background', look.line) : look.fill)}
-			aria-describedby={final ? undefined : `${app}-not-final`}
 		>
 			{final ? `Open ${name}` : `Open ${name} (link coming)`}
 			<ArrowUpRight aria-hidden="true" />
@@ -76,15 +78,5 @@
 			<Download aria-hidden="true" />
 			Download for Android
 		</Button>
-		<p class="flex items-center gap-2 text-sm text-muted-foreground">
-			{#if !final}
-				<Badge variant="outline" class="shrink-0">Not final</Badge>
-				<span id="{app}-not-final">
-					This link opens the project page until the web address is ready.
-				</span>
-			{:else}
-				<span>Opens in this tab. The download opens in a new one.</span>
-			{/if}
-		</p>
 	</Card.Content>
 </Card.Root>

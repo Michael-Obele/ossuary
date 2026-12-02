@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { Camera, FlaskConical, PackageOpen, ShieldCheck } from '@lucide/svelte';
 	import * as Alert from '#lib/components/ui/alert/index.js';
+	import { Badge } from '#lib/components/ui/badge/index.js';
 	import AppCard from '#lib/components/AppCard.svelte';
 	import HowItWorks from '#lib/components/HowItWorks.svelte';
 	import Mark from '#lib/components/Mark.svelte';
@@ -9,6 +10,7 @@
 		APK_TALLY,
 		APK_VISITS,
 		RELEASES_URL,
+		isPlaceholder,
 		REPO_URL,
 		TALLY_URL,
 		VISITS_URL
@@ -36,15 +38,15 @@
 		aria-hidden="true"
 	></div>
 
-	<div class="relative mx-auto flex max-w-5xl flex-col gap-8 px-4 pb-10 sm:px-6">
-		<header class="flex items-center gap-2.5 pt-4">
+	<div class="relative mx-auto flex max-w-5xl flex-col gap-5 px-4 pb-10 sm:gap-8 sm:px-6">
+		<header class="flex items-center gap-2.5 pt-3 sm:pt-4">
 			<Mark class="size-9" />
 			<span class="text-lg font-bold tracking-tight">Ossuary</span>
 		</header>
 
-		<main id="main" class="flex flex-col gap-8">
-			<section class="flex flex-col gap-4" aria-labelledby="intro-title">
-				<Alert.Root class="border-warning bg-warning/10">
+		<main id="main" class="flex flex-col gap-6 sm:gap-8">
+			<section class="flex flex-col gap-3 sm:gap-4" aria-labelledby="intro-title">
+				<Alert.Root class="border-warning bg-warning/10 py-2.5">
 					<FlaskConical aria-hidden="true" />
 					<Alert.Title class="font-bold">Demo data only</Alert.Title>
 					<Alert.Description class="text-foreground">
@@ -53,11 +55,11 @@
 				</Alert.Root>
 				<h1
 					id="intro-title"
-					class="max-w-3xl text-4xl leading-[1.05] font-extrabold tracking-tight sm:text-5xl lg:text-6xl"
+					class="max-w-3xl text-[2rem] leading-[1.05] font-extrabold tracking-tight sm:text-5xl lg:text-6xl"
 				>
 					Two small apps that share records without a server.
 				</h1>
-				<p class="max-w-2xl text-lg text-muted-foreground">
+				<p class="max-w-2xl text-base text-muted-foreground sm:text-lg">
 					Phones pass records to each other as sealed messages, so the apps keep working when the
 					internet does not.
 				</p>
@@ -82,6 +84,12 @@
 						{android}
 					/>
 				</div>
+				{#if isPlaceholder(VISITS_URL) || isPlaceholder(TALLY_URL)}
+					<p class="flex items-center gap-2 text-sm text-muted-foreground">
+						<Badge variant="outline" class="shrink-0">Not final</Badge>
+						The web links open the project page until the web addresses are ready.
+					</p>
+				{/if}
 				<div
 					class="flex flex-col gap-1 text-sm text-muted-foreground sm:flex-row sm:items-center sm:gap-4"
 				>
