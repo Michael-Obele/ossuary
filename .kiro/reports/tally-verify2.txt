@@ -1,0 +1,17 @@
+verify --fast: builds and e2e are skipped
+running wire-freeze
+running format
+running lint
+running types
+running unit tests
+
+step          result  seconds
+wire-freeze   pass       0.02
+format        pass       7.22
+lint          pass     102.47
+types         pass      40.54
+unit tests    pass      11.07
+build:visits  skip       0.00
+build:tally   skip       0.00
+e2e           skip       0.00
+exit 0

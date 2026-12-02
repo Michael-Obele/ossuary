@@ -133,3 +133,41 @@ Notes:
 - `android/` has its own `.gitignore` that covers `build/`, `.gradle/`, `local.properties` and
   `app/src/main/assets/public`. The root `.gitignore` needs no change.
 - Not tested: reading a real QR code, pairing with a second device, file share, the front camera.
+
+## Tally debug APK (HANDOFF A8)
+
+Built and run on the Pixel 10 Pro XL (57041FDCQ006HS). Debug APK is 4,912,234 bytes at
+`apps/tally/android/app/build/outputs/apk/debug/app-debug.apk`, package `app.ossuary.tally`.
+Full report: `.kiro/reports/tally-apk.md`. Committed locally, not pushed.
+
+Commands that worked (run from `apps/tally` unless noted):
+
+```
+bun add @capacitor/core @capacitor/android @capacitor/share @capacitor/filesystem
+bun add --dev @capacitor/cli
+bun run build:native
+bunx cap add android            # only if apps/tally/android is missing
+# add CAMERA and the optional camera uses-feature to android/app/src/main/AndroidManifest.xml
+bunx cap sync android
+export JAVA_HOME=/opt/android-studio/jbr ANDROID_HOME=/home/node/Android/Sdk
+export GRADLE_USER_HOME=/home/node/.gradle-ossuary TMPDIR=/home/node/tmp-ossuary
+# first point distributionUrl in android/gradle/wrapper/gradle-wrapper.properties at
+#   file\:///home/node/tmp-ossuary/gradle-9.8.2-all.zip   (then restore the https URL)
+cd android && ./gradlew assembleDebug --console=plain
+adb -s 57041FDCQ006HS install -r app/build/outputs/apk/debug/app-debug.apk
+adb -s 57041FDCQ006HS shell am start -n app.ossuary.tally/.MainActivity
+adb -s 57041FDCQ006HS shell am force-stop app.ossuary.tally
+```
+
+Notes:
+
+- The cached Gradle 9.8.2 zip was reused. The https URL in the wrapper looks in a different cache
+  folder (it holds a half-finished `.part` from the Visits try), so the `file:` URL is still needed.
+  The build took 58s with the warm Gradle home.
+- Lint and format now skip `apps/*/android` (`.prettierignore`, per-app `eslint.config.js`). Before
+  that, `bun scripts/verify.ts --fast` failed on the synced web build inside `android/assets/public`.
+- Typing in a form: when the keyboard is up the tab bar covers the lower fields. Fill the top field,
+  then press Enter to save. Android Back leaves the app.
+- Camera: the "Don't allow" answer showed "Allow it in the app settings". The permission was then
+  granted with `adb shell pm grant app.ossuary.tally android.permission.CAMERA`, not through the prompt.
+- Not tested: reading a real QR code, pairing two devices, file share, the front camera, release builds.
