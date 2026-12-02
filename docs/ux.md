@@ -31,6 +31,14 @@ Design is 20% of the score and its question is "a complete, coherent product exp
 | `/about` | What this is | read what is stored, what is encrypted, what is not, licence, "Built on Ossuary" |
 | `/lab` | Show the skeleton at work | change drop, duplicate and reorder; watch two devices converge |
 
+### 2.1 First run and the sync card
+
+- **Welcome.** With no circle, `/` shows one card, at most 28rem wide: the app name, one sentence, three plain lines, the buttons "Start a circle" and "Join a circle", and the link "Try it alone first". It lives in each app (`Welcome.svelte`). The words live in the kit (`WELCOME` in `demo-mode.ts`).
+- **Still first frame.** Each `app.html` draws the app name and a quiet bar in the theme colours before any script runs. The app removes it once it can draw its own screen, or after 6 seconds. A test compares its colours with the tokens in `layout.css`. With scripts off, the page shows the name and "needs JavaScript".
+- **Try it alone.** Demo mode is not a circle. Its records live in a second local store, so the real store never holds them (`docs/protocol.md` section 7). Leaving it needs the typed word `demo` and empties that second store. The banner "Demo data only" shows on every screen while it runs.
+- **Sync actions.** Named by outcome: "Get records from another device" and "Send my records to another device". The highlighted one is Get after joining or with no records, otherwise Send. After one direction the other one is highlighted and the card offers "Now do the other direction".
+- **Sync card.** Two chips (this device, other device), a line between them with the direction, and "Added N changes. M were already here." The line "Both devices have the same records." shows only after the second direction, within an hour of the first, with nothing left out, in a circle of exactly two devices. A response does not name its sender, so with three or more devices a device cannot tell that both directions were with the same one, and the line stays hidden. The last finished direction of each kind is kept in the store's meta table (`ossuary.exchange`), so a reload keeps it, and leaving the circle clears it. Visits draws the line between the chips over 600 ms. Tally stays still and shows its totals for today beside it. Both are still under `prefers-reduced-motion`. The motion is CSS only, in the kit.
+
 ## 3. States every screen must have
 
 | State | Rule |

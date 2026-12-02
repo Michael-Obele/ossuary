@@ -113,6 +113,7 @@ Three ways to carry the same sealed envelopes. Each has a profile.
 - It is shown as one static QR. Any phone camera can open it. The in-app scanner also accepts it, and so does pasting the link.
 - Joining writes the `_device` record for the new device. The next sync spreads it.
 - A device that already has a circle refuses to join another and says how to leave first. Leaving deletes local data after a typed confirmation.
+- Demo mode ("Try it alone first") is not a circle. It keeps made-up records in a second local store, named like the real one with `-demo` added, and a per-app flag in local storage says which store the page opens. The real store stays empty and has no circle, so nothing from the demo can reach it, a join link, or another device. Inside the demo store a hidden one-device circle named `Demo` lets the screens run, and that store still refuses to join another circle like any other. To start or join a real circle, the person types the word `demo` and the whole demo store is emptied (the demo records and anything typed while trying the app), then the page reloads on the real store. Nothing in the real store is read or changed. No byte on the wire is involved.
 - The link can also travel as text (copy, share, a message) or be written as a typed join code (7.1). Face to face is safest. Anyone who sees the QR, the link or the code can join, and cannot be removed. Each screen says so for its channel. The warning texts are `JOIN_CHANNEL_WARNINGS` in `packages/core/src/join-warnings.ts`.
 
 ### 7.1 Typed join code
