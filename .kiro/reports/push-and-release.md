@@ -1,88 +1,73 @@
 # Push and release report
 
-Status: blocked at the release. CI on main is green. The release is not published.
+Status: blocked. The release is not published. The release PR is waiting for a person to approve its CI run.
 
-## What was pushed
+## What was pushed and merged
 
-- A direct push to `main` was refused by a Kiro Crew security rule (`git-publish-push-protected-branch-name`).
-- The owner's rule for this task is a feature branch and a pull request, so the work went that way.
-- Branch `ship/final-review` was pushed. It holds 20 local commits on top of `08df692`:
-  - `8c6683c` docs: add review and phone test reports
-  - `ced9c21` chore(demo): add the demo recording script and notes
-  - Plus the 18 commits from before this task.
-- Pull request #1, `chore: ship the final review fixes and release wiring`, was squash merged at 2026-12-02 20:27 UTC.
-- Merge commit on `main`: `bb55da5`.
-- Local `main` still holds the 20 pre-squash commits. Its tree matches `origin/main`. Nothing was reset.
+| PR | Branch | Result | Merge commit |
+| --- | --- | --- |
+| #1 | ship/final-review | squash merged, 2026-12-02 20:27 UTC | bb55da5 |
+| #2 | chore/push-release-report | squash merged, CI verify pass | e3f04e0 |
+| #4 | chore/first-release-0-0-1 | squash merged, 21:23:32 UTC | see `git log origin/main` |
+
+- A direct push to `main` was refused by a Kiro Crew security rule. The work went through branches and pull requests instead.
+- PR #1 carried the 20 unpushed commits on `main`, plus `8c6683c` (review and phone reports) and `ced9c21` (demo recording script).
+- Local `main` still has the 20 pre-squash commits. Its tree matches `origin/main`. Nothing was reset.
+- PR #4 was merged at 21:23:32 UTC, before I had watched its CI run finish. I then watched the run: `46973776583` conclusion `success`. The merge happened first, and the check passed after.
 
 ## Not committed
 
-- Screenshot folders under `.kiro/reports/` were skipped. They total about 23 MB, above the 20 MB limit:
+- Screenshot folders under `.kiro/reports/` were skipped, about 23 MB in total (above the 20 MB limit). They remain untracked:
   - `.kiro/reports/ui-rounds/` (about 14 MB)
   - `.kiro/reports/phone-two-device/` (about 4 MB)
   - `.kiro/reports/phone-fixes/` (about 2 MB)
-  - `.kiro/reports/screens/` (about 24 MB, already counted in the total)
-- These files stay untracked. `.kiro` must not go in `.gitignore`.
+  - `.kiro/reports/screens/`
+- `.kiro` was not added to `.gitignore`.
 - `android-secrets.txt` was not read or staged.
 
-## CI
+## Repo setting
 
-| Run | Branch | Conclusion |
-| --- | --- | --- |
-| 46962700416 CI | ship/final-review (PR #1) | success, `verify` pass |
-| 46963445459 CI | main at `bb55da5` | success, `verify` pass |
+- `can_approve_pull_request_reviews` is `true` (confirmed with `gh api` at 21:2x UTC). The owner enabled it.
 
 ## Release
 
-| Run | Job | Conclusion |
-| --- | --- | --- |
-| 46963445434 Release | release-please | failure |
-| 46963445434 Release | apk, web, publish | skipped (depend on release-please) |
-| 46924253615 Release | release-please | failure, same cause |
-
-Root cause, read with `gh run view`:
-
-> release-please failed: GitHub Actions is not permitted to create or approve pull requests.
-
-The repository setting reads `can_approve_pull_request_reviews: false`, with `default_workflow_permissions: read`. The release-please action needs the setting turned on so the default token can open the release PR.
-
-I did not change this setting. It loosens a repository security control, and the owner has not approved that change.
-
-No release PR is open. `gh pr list --state open` returned nothing. No release exists. `gh release list` returned nothing.
+1. Release run `46924253615` on an old `main` commit failed in `release-please`: "GitHub Actions is not permitted to create or approve pull requests." That is the cause the setting fixed.
+2. After the setting was on, re-running `46965655306` succeeded for `release-please`. Its release PR (#3) was titled `chore(main): release 1.0.0`.
+3. Version 1.0.0 breaks the rule in `AGENTS.md`, which says never to hand-set or produce 1.0.0. I found no `!:` or `BREAKING CHANGE` markers in history. I did not find the cause of the 1.0.0 bump. The release-please docs describe `bump-patch-for-minor-pre-major` for pre-1.0 features, which points to 0.0.1, so I did not change the config.
+4. I pushed PR #4, an empty commit with the footer `Release-As: 0.0.1`. PR #3 now reads `chore(main): release 0.0.1`.
+5. PR #3 has only one check that matters, `verify`. Its state is `action_required`. Run `46973966953` was triggered by `github-actions[bot]` on the pull request, and GitHub holds it until a person approves it. I did not approve it.
+6. Result: no release, no tag, no assets. Releases and APK jobs have not run.
 
 ## Owner action needed
 
-Run this once, as a repo admin:
+- Approve the CI run on PR #3, `https://github.com/Michael-Obele/ossuary/actions/runs/46973966953`. Approval is the gate that GitHub requires for bot-triggered workflow runs. It is a person's decision.
+- Then check that `verify` passes on PR #3, and squash merge it. Commands:
+  - `gh run approve 46973966953` (or approve in the GitHub Actions page)
+  - `gh pr merge 3 --squash`
+- After it merges, watch the Release run on `main`: the `web`, `apk` and `publish` jobs.
+- The 1.0.0 vs 0.0.1 question: confirm PR #3 shows 0.0.1 before merging. If it does not, stop and review.
 
-```
-gh api -X PUT repos/Michael-Obele/ossuary/actions/permissions/workflow -f default_workflow_permissions=read -F can_approve_pull_request_reviews=true
-```
+## Checks not yet possible
 
-Or set it in the GitHub UI: Settings, Actions, General, Workflow permissions, tick "Allow GitHub Actions to create and approve pull requests".
-
-After that, re-run the Release workflow on `main` or push a new `feat:`, `fix:` or `deps:` commit. release-please then opens a release PR at 0.0.1. Merging that PR runs the APK jobs and the publish step.
-
-## Not done, because the release did not run
-
-- Release tag and asset list: not available. No release exists.
-- APK checks (not debuggable, release key, `apksigner verify`): not run. No APK was downloaded.
-- Landing APK links:
+- Published assets, tag and release list: none yet. `gh release list` returned nothing.
+- APK checks (not debuggable, release-key signature, `apksigner verify`): not run, because no APK exists to download.
+- Landing download links, checked at 21:2x UTC:
   - `https://github.com/Michael-Obele/ossuary/releases/latest/download/visits.apk`: 404
   - `https://github.com/Michael-Obele/ossuary/releases/latest/download/tally.apk`: 404
-  - Expected, because no release exists yet.
-- Netlify sites:
+  - Expected until a release is published.
+- Sites, checked at 21:2x UTC:
   - `https://oss-visits.netlify.app/`: 200
   - `https://oss-tally.netlify.app/`: 200
   - `https://oss-land.netlify.app/`: 200
-- Landing deploy path: `apps/landing/netlify.toml` exists. A Netlify site `oss-land` runs deploy previews on pull requests. I did not log in to Netlify or check its production branch settings.
+- Landing deploy path: `apps/landing/netlify.toml` exists. The Netlify site `oss-land` builds deploy previews on pull requests. I did not log in to Netlify and did not check its production deploy setting.
 
 ## Local checks
 
-- `bun scripts/verify.ts --fast` exit 0 before each commit. Output in `.kiro/reports/push-verify-fast.txt`.
-- Prettier, lint, types, unit tests and wire-freeze passed.
-- No secrets found in the new report files. Two matches were prose only.
+- `bun scripts/verify.ts --fast` ran before the commits in this task. Output: `.kiro/reports/push-verify-fast.txt`.
+- No secrets in the report files. Two text matches were prose only.
 
-## Risk and what was skipped
+## Risk and skipped
 
-- Skipped: screenshots (23 MB), the APK checks, the release workflow, and the landing link checks that need a live release.
-- Risk: the release workflow has not run on GitHub after the setting is fixed. The bump rules and the publish step are still unproven.
-- A squash commit with the subject `feat:` on `main` is expected to bump the version to 0.0.1, because `bump-patch-for-minor-pre-major` is set. Check this when the release PR opens.
+- Skipped: screenshots (23 MB), APK checks, the release run, and link checks that need a live release.
+- Risk: the first release version is set by a footer, not by config. The bump rules are unproven until a real release runs.
+- The `1.0.0` bump came from release-please, and its cause is unknown.
