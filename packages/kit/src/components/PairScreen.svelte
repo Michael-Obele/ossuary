@@ -3,7 +3,8 @@
   import { renderQr } from '@ossuary/transport';
   import type { Ossuary } from '../ossuary.svelte';
   import { matrixPath, viewSize } from '../loop-view';
-  import { FACE_TO_FACE, leaveAllowed, pairErrorText } from '../pair-view';
+  import { FACE_TO_FACE, NATIVE_CODE_NOTE, leaveAllowed, pairErrorText } from '../pair-view';
+  import { bareFragment, isNative } from '../native';
   import QrScanner from './QrScanner.svelte';
   import JoinHandler from './JoinHandler.svelte';
   import DeviceList from './DeviceList.svelte';
@@ -25,7 +26,13 @@
   let typed = $state('');
   let leaving = $state(false);
 
-  const link = $derived(ossuary.circle ? pairingLink(ossuary.circle, origin) : '');
+  // A native origin cannot be opened by another phone's camera, so the app shows the bare fragment.
+  const native = isNative();
+  const link = $derived.by(() => {
+    if (!ossuary.circle) return '';
+    const full = pairingLink(ossuary.circle, origin);
+    return native ? bareFragment(full) : full;
+  });
   const drawn = $derived.by(() => {
     if (!link) return null;
     try {
@@ -151,6 +158,7 @@
         </p>
       {/if}
       <p class="text-sm">{FACE_TO_FACE}</p>
+      {#if native}<p class="text-sm">{NATIVE_CODE_NOTE}</p>{/if}
       <label class="block text-sm font-medium" for="pair-link">Join link</label>
       <input id="pair-link" class="{field} font-mono text-sm" readonly value={link} />
     </section>

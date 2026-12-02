@@ -9,6 +9,7 @@ export * from './pair-view';
 export { default as PairScreen } from './components/PairScreen.svelte';
 export { default as JoinHandler } from './components/JoinHandler.svelte';
 export { default as DeviceList } from './components/DeviceList.svelte';
+export * from './native';
 export * from './sync-view';
 export * from './sync-session.svelte';
 export { default as SyncScreen } from './components/SyncScreen.svelte';

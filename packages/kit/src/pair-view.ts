@@ -5,6 +5,10 @@ import type { JoinError, CreateError } from './ossuary.svelte';
 export const FACE_TO_FACE =
   'Pair in person. Anyone who photographs this code can join your circle.';
 
+/** Shown only in the Android app, where the code is plain text and a phone camera cannot open it. */
+export const NATIVE_CODE_NOTE =
+  'This code works only inside the app. Scan it with Join a circle on the other device.';
+
 /** True only when the typed text is exactly the circle name. */
 export function leaveAllowed(typed: string, circleName: string): boolean {
   return circleName.length > 0 && typed === circleName;

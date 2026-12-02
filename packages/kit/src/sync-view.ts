@@ -10,6 +10,7 @@ import {
 import type { ProfileName } from '@ossuary/transport';
 import type { ApplyReport } from '@ossuary/core';
 import { DAMAGED_TEXT, EMPTY_FILE, NO_PARTS, fileProblem } from './messages';
+import { isNative } from './native';
 
 export type SyncState =
   | 'idle'
@@ -59,8 +60,17 @@ export interface ShareNav {
   share?: (data: { files?: File[]; title?: string; text?: string }) => Promise<void>;
 }
 
-/** Share the file when the browser can share files; otherwise save it to the device. */
-export function fileShareMethod(nav: ShareNav | undefined, files: File[]): 'share' | 'download' {
+/**
+ * Share the file when the browser can share files; otherwise save it to the device.
+ * Inside the Android app neither works (a WebView cannot share files or save a download), so
+ * the app's own saver is used instead.
+ */
+export function fileShareMethod(
+  nav: ShareNav | undefined,
+  files: File[],
+  native: boolean = isNative()
+): 'share' | 'download' | 'native' {
+  if (native) return 'native';
   try {
     return nav?.share && nav.canShare?.({ files }) === true ? 'share' : 'download';
   } catch {

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { fileName, packFile } from '@ossuary/transport';
   import { fileShareMethod, importFiles, type Imported, type ShareNav } from '../sync-view';
+  import { getNativeSaver } from '../native';
 
   interface Props {
     /** Sealed chunks to hand over. Leave empty to show only the import side. */
@@ -64,6 +65,20 @@
     }
   }
 
+  async function shareNative() {
+    if (!file) return;
+    const send = getNativeSaver();
+    if (!send) return saveFile();
+    try {
+      await send(file);
+      note = '';
+    } catch (e) {
+      // Closing the share sheet is not a failure.
+      if (/cancel|abort|dismiss/i.test(String((e as { message?: string })?.message ?? e))) return;
+      note = 'The file could not be shared. Try again.';
+    }
+  }
+
   async function pick(e: Event & { currentTarget: HTMLInputElement }) {
     const picked = [...(e.currentTarget.files ?? [])];
     e.currentTarget.value = '';
@@ -86,7 +101,15 @@
         {chunks.length === 1 ? 'part' : 'parts'}.
       </p>
       <div class="flex flex-wrap gap-2">
-        {#if method === 'share'}
+        {#if method === 'native'}
+          <button
+            type="button"
+            class="{btn} bg-primary text-primary-foreground"
+            onclick={shareNative}
+          >
+            Share the file
+          </button>
+        {:else if method === 'share'}
           <button
             type="button"
             class="{btn} bg-primary text-primary-foreground"

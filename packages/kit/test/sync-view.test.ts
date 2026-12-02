@@ -82,6 +82,12 @@ describe('share choice (fakes, no browser)', () => {
     };
     expect(fileShareMethod(bad, [file])).toBe('download');
   });
+  test('the Android app uses its own saver, even when the browser could share', () => {
+    const nav = { canShare: () => true, share: async () => {} };
+    expect(fileShareMethod(nav, [file], true)).toBe('native');
+    expect(fileShareMethod(undefined, [file], true)).toBe('native');
+    expect(fileShareMethod(nav, [file], false)).toBe('share');
+  });
   test('text share needs navigator.share', () => {
     expect(textShareAvailable({ share: async () => {} })).toBe(true);
     expect(textShareAvailable({})).toBe(false);
