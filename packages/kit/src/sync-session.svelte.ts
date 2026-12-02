@@ -7,6 +7,9 @@ import {
   emptyReport,
   importFrame,
   nextState,
+  reportIsClean,
+  type Direction,
+  type ExchangeLog,
   type Imported,
   type SyncEvent,
   type SyncState,
@@ -31,9 +34,14 @@ export class SyncSession {
   failure = $state('');
   /** Set when this device received a response. */
   result = $state.raw<ApplyReport | null>(null);
+  /** The direction that just finished on this device, and when. */
+  finished = $state.raw<{ dir: Direction; at: number; clean: boolean; peer?: string } | null>(null);
+  /** The newest finished direction of each kind, as kept in the store. */
+  log = $state.raw<ExchangeLog>({});
 
   #o: Ossuary;
   #request: Uint8Array | null = null;
+  #peer: string | undefined;
   #bundle = '';
   #reports: Record<number, ApplyReport> = {};
   // Camera frames arrive faster than the store answers; one at a time keeps the order.
@@ -66,8 +74,21 @@ export class SyncSession {
   }
 
   /** The answering device is finished once the other one has all the parts. */
-  finish(): void {
-    if (this.state === 'showingResponse') this.#move('complete');
+  async finish(): Promise<void> {
+    if (this.state !== 'showingResponse') return;
+    // Nothing comes back to a sending device, so it cannot know the other side's problems.
+    this.finished = { dir: 'send', at: this.#o.now(), clean: true, peer: this.#peer };
+    await this.#note('send', true).catch(() => {});
+    this.#move('complete');
+  }
+
+  /** Loads what the store remembers, so the first button and the match line are right. */
+  async load(): Promise<void> {
+    this.log = await this.#o.exchangeLog();
+  }
+
+  async #note(dir: Direction, clean: boolean): Promise<void> {
+    this.log = await this.#o.noteExchange(dir, clean);
   }
 
   reset(): void {
@@ -112,6 +133,7 @@ export class SyncSession {
         const r = await this.#o.answer(bytes, budgetFor(this.tab, this.profile));
         if (!r.ok) return this.#fail(r.error);
         this.#request = bytes;
+        this.#peer = r.requester;
         this.chunks = r.chunks;
         this.notice = '';
         this.#move('got-request');
@@ -131,8 +153,12 @@ export class SyncSession {
         if (!this.got.includes(r.index)) this.got = [...this.got, r.index];
         this.total = r.progress.total;
         if (r.progress.complete) {
-          this.result = Object.values(this.#reports).reduce(addReports, emptyReport());
+          const result = Object.values(this.#reports).reduce(addReports, emptyReport());
+          this.result = result;
+          const clean = reportIsClean(result);
+          this.finished = { dir: 'get', at: this.#o.now(), clean };
           await this.#o.markSynced();
+          await this.#note('get', clean);
           this.#move('complete');
           return;
         }
@@ -159,6 +185,8 @@ export class SyncSession {
     this.notice = '';
     this.failure = '';
     this.result = null;
+    this.finished = null;
+    this.#peer = undefined;
     this.#request = null;
     this.#bundle = '';
     this.#reports = {};

@@ -2,7 +2,17 @@ import { describe, expect, test } from 'bun:test';
 import { failureText } from '../src/messages';
 import { packFile, smsText } from '@ossuary/transport';
 import {
+  ANSWER_LABEL,
+  ASK_LABEL,
+  EXCHANGE_WINDOW_MS,
+  TABS,
   budgetFor,
+  defaultDirection,
+  defaultTab,
+  directionLine,
+  matchClaim,
+  reportIsClean,
+  emptyReport,
   chunkRows,
   fileShareMethod,
   importFiles,
@@ -154,5 +164,74 @@ describe('failureText', () => {
     expect(failureText(Object.assign(new Error('x'), { code: 'WrongCircle' }))).toContain(
       'different circle'
     );
+  });
+});
+
+describe('direction names and defaults', () => {
+  test('the two actions are named by outcome and the old words are gone', () => {
+    expect(ASK_LABEL).toBe('Get records from another device');
+    expect(ANSWER_LABEL).toBe('Send my records to another device');
+    for (const w of ['Ask for updates', 'Answer a request']) {
+      expect(`${ASK_LABEL} ${ANSWER_LABEL}`).not.toContain(w);
+    }
+  });
+
+  test('with no camera the Text tab opens first, and every tab has a hint', () => {
+    expect(defaultTab(false)).toBe('text');
+    expect(defaultTab(true)).toBe('camera');
+    for (const t of TABS) expect(t.hint.startsWith('Best when')).toBe(true);
+  });
+
+  const now = 10 * EXCHANGE_WINDOW_MS;
+  test('a joined or empty device gets first; one with records sends first', () => {
+    const base = { log: {}, now };
+    expect(defaultDirection({ ...base, joined: true, records: 5 })).toBe('get');
+    expect(defaultDirection({ ...base, joined: false, records: 0 })).toBe('get');
+    expect(defaultDirection({ ...base, joined: false, records: 5 })).toBe('send');
+  });
+
+  test('after one direction the other one is next, until the window passes', () => {
+    const got = { get: { at: now - 1000, clean: true } };
+    expect(defaultDirection({ joined: false, records: 5, log: got, now })).toBe('send');
+    const sent = { send: { at: now - 1000, clean: true } };
+    expect(defaultDirection({ joined: false, records: 5, log: sent, now })).toBe('get');
+    const stale = { get: { at: now - EXCHANGE_WINDOW_MS - 1, clean: true } };
+    expect(defaultDirection({ joined: false, records: 5, log: stale, now })).toBe('send');
+    const both = { ...got, ...sent };
+    expect(defaultDirection({ joined: true, records: 0, log: both, now })).toBe('get');
+  });
+});
+
+describe('matchClaim: the match line is never shown early', () => {
+  const now = 10 * EXCHANGE_WINDOW_MS;
+  const ok = { at: now - 60_000, clean: true };
+  const call = (over: Partial<Parameters<typeof matchClaim>[0]> = {}) =>
+    matchClaim({ done: 'get', clean: true, log: { send: ok }, now, devices: 2, ...over });
+
+  test('true only after the second direction, clean, between two devices', () => {
+    expect(call()).toBe(true);
+  });
+  test('false after one pass', () => {
+    expect(call({ log: { get: { at: now, clean: true } } })).toBe(false);
+    expect(call({ log: {} })).toBe(false);
+  });
+  test('false when this pass or the earlier one left something out', () => {
+    expect(call({ clean: false })).toBe(false);
+    expect(call({ log: { send: { ...ok, clean: false } } })).toBe(false);
+  });
+  test('false when the first direction is old, or three devices are in the circle', () => {
+    expect(call({ log: { send: { at: now - EXCHANGE_WINDOW_MS - 1, clean: true } } })).toBe(false);
+    expect(call({ devices: 3 })).toBe(false);
+    expect(call({ devices: 1 })).toBe(false);
+  });
+  test('a report with clock drift is not clean', () => {
+    const r = emptyReport();
+    expect(reportIsClean(r)).toBe(true);
+    r.rejected['clock-drift'] = 1;
+    expect(reportIsClean(r)).toBe(false);
+  });
+  test('the direction line names who gave and who got', () => {
+    expect(directionLine('get', 'Ama', 'Kemi')).toBe('Records came from Kemi to Ama.');
+    expect(directionLine('send', 'Ama', 'Kemi')).toBe('Records went from Ama to Kemi.');
   });
 });

@@ -128,7 +128,7 @@ describe('summarize', () => {
     expect(s.problems[0]).toBe(
       '2 changes were left out because this version of the app does not understand them. Update the app on both devices.'
     );
-    expect(s.problems[1]).toBe('1 change was damaged and left out. Ask for updates again.');
+    expect(s.problems[1]).toBe('1 change was damaged and left out. Get the records again.');
     s.problems.forEach(plain);
     expect(
       summarize(report({ rejected: { 'clock-drift': 0, schema: 1, malformed: 0 } })).problems[0]
@@ -138,7 +138,7 @@ describe('summarize', () => {
     const t = resultText(
       report({ applied: 1, rejected: { 'clock-drift': 0, schema: 0, malformed: 1 } })
     );
-    expect(t).toBe('Added 1 change. 1 change was damaged and left out. Ask for updates again.');
+    expect(t).toBe('Added 1 change. 1 change was damaged and left out. Get the records again.');
   });
   test('headline never uses jargon', () => {
     for (const r of [report(), report({ applied: 5, duplicate: 1 }), report({ duplicate: 1 })])

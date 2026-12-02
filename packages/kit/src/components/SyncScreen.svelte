@@ -1,10 +1,20 @@
 <script lang="ts">
-  import { untrack } from 'svelte';
-  import type { ProfileName } from '@ossuary/transport';
+  import { onMount, untrack, type Snippet } from 'svelte';
+  import { PROFILES, type ProfileName } from '@ossuary/transport';
   import type { Ossuary } from '../ossuary.svelte';
   import { SyncSession } from '../sync-session.svelte';
-  import { ANSWER_LABEL, ASK_LABEL, TABS, type Imported } from '../sync-view';
-  import { FINISHED_SENDING } from '../messages';
+  import {
+    ANSWER_LABEL,
+    ASK_LABEL,
+    TABS,
+    defaultDirection,
+    defaultTab,
+    matchClaim,
+    otherDirection,
+    type Imported
+  } from '../sync-view';
+  import { hasCamera } from '../pair-view';
+  import { MAX_FPS, MIN_FPS, clampFps } from '../loop-view';
   import JoinedSteps from './JoinedSteps.svelte';
   import SyncSummary from './SyncSummary.svelte';
   import ChunkGrid from './ChunkGrid.svelte';
@@ -17,10 +27,57 @@
     ossuary: Ossuary;
     /** True right after this device joined: shows the first steps above the buttons. */
     joined?: boolean;
+    /** Quiet success card: no line drawing, no settling. For records that are money. */
+    calm?: boolean;
+    /** What this device now holds, drawn inside the success card by the app. */
+    holds?: Snippet;
   }
-  let { ossuary, joined = false }: Props = $props();
+  let { ossuary, joined = false, calm = false, holds }: Props = $props();
 
   const s = new SyncSession(untrack(() => ossuary));
+  let records = $state<number | null>(null);
+  let tabChosen = false;
+
+  onMount(() => {
+    void s.load();
+    void ossuary.recordCount().then((n) => (records = n));
+    // A device with no camera starts on Text, unless the person already picked a tab.
+    void hasCamera().then((cam) => {
+      if (!tabChosen && s.state === 'idle') s.tab = defaultTab(cam);
+    });
+  });
+
+  // Wait for the count so the highlight does not jump after the first paint.
+  const first = $derived(
+    records === null ? null : defaultDirection({ joined, records, log: s.log, now: ossuary.now() })
+  );
+  const matched = $derived(
+    s.finished !== null &&
+      matchClaim({
+        done: s.finished.dir,
+        clean: s.finished.clean,
+        log: s.log,
+        now: s.finished.at,
+        devices: ossuary.devices.length
+      })
+  );
+  const secondPass = $derived.by(() => {
+    const f = s.finished;
+    const before = f ? s.log[otherDirection(f.dir)] : undefined;
+    return !!f && !!before && f.at >= before.at && f.at - before.at <= 60 * 60 * 1000;
+  });
+  const names = $derived.by(() => {
+    const mine = ossuary.deviceName || 'This device';
+    const f = s.finished;
+    const all = ossuary.devices;
+    // A response does not say who sent it, so the other name is known only for a pair.
+    const other = f?.peer
+      ? all.find((d) => d.id === f.peer)?.name
+      : all.length === 2
+        ? all.find((d) => d.id !== ossuary.deviceId)?.name
+        : undefined;
+    return { mine, other: other || 'Another device' };
+  });
 
   const SIZES: { id: ProfileName; label: string }[] = [
     { id: 'qr-small', label: 'Small codes (older phones)' },
@@ -36,10 +93,11 @@
       scanningRequest: ANSWER_LABEL,
       showingResponse: 'Send your answer',
       scanningResponse: 'Get the answer',
-      done: 'All done',
+      done: matched ? 'Both devices match' : 'This direction is done',
       failed: 'That did not work'
     }[s.state]
   );
+  const speed = $derived(clampFps(s.fps ?? PROFILES[s.profile].fps ?? 8, 8));
   const circleName = $derived(ossuary.circle?.name ?? '');
 
   const btn =
@@ -57,42 +115,52 @@
     <p class="text-sm">This device is not in a circle yet. Start or join one first.</p>
   {:else if s.state === 'idle'}
     {#if joined}<JoinedSteps {circleName} />{/if}
-    <p class="text-sm">Bring two devices up to date. One asks, the other answers.</p>
+    <p class="text-sm">
+      Pick a direction. Do one on this device and the other on the device beside it, then switch.
+    </p>
     <div class="flex flex-wrap gap-2">
-      <button type="button" class={primary} onclick={() => s.ask()}>{ASK_LABEL}</button>
-      <button type="button" class={plain} onclick={() => s.answer()}>{ANSWER_LABEL}</button>
+      <button type="button" class={first === 'get' ? primary : plain} onclick={() => s.ask()}>
+        {ASK_LABEL}
+      </button>
+      <button type="button" class={first === 'send' ? primary : plain} onclick={() => s.answer()}>
+        {ANSWER_LABEL}
+      </button>
     </div>
   {:else if s.state === 'failed'}
     <p role="alert" class="text-sm">{s.failure}</p>
     <button type="button" class={primary} onclick={() => s.reset()}>Start over</button>
-  {:else if s.state === 'done'}
-    {#if s.result}
-      <SyncSummary
-        report={s.result}
-        nameOf={(id) => ossuary.devices.find((d) => d.id === id)?.name}
-        onreverse={() => s.answer()}
-        onback={() => s.reset()}
-      />
-    {:else}
-      <p role="status" class="text-sm">{FINISHED_SENDING}</p>
-      <div class="flex flex-wrap gap-2">
-        <button type="button" class={primary} onclick={() => s.ask()}>
-          Do the other direction
-        </button>
-        <button type="button" class={plain} onclick={() => s.reset()}>Back to start</button>
-      </div>
-    {/if}
+  {:else if s.state === 'done' && s.finished}
+    <SyncSummary
+      report={s.result}
+      direction={s.finished.dir}
+      thisName={names.mine}
+      otherName={names.other}
+      {matched}
+      {secondPass}
+      {calm}
+      {holds}
+      nameOf={(id) => ossuary.devices.find((d) => d.id === id)?.name}
+      onreverse={() => (s.finished?.dir === 'get' ? s.answer() : s.ask())}
+      onback={() => s.reset()}
+    />
   {:else}
-    <div class="flex gap-2" role="group" aria-label="How to carry the data">
+    <div class="grid grid-cols-3 gap-2" role="group" aria-label="How to carry the data">
       {#each TABS as t (t.id)}
-        <button
-          type="button"
-          class={plain}
-          aria-pressed={s.tab === t.id}
-          onclick={() => s.setTab(t.id)}
-        >
-          {t.label}
-        </button>
+        <div class="flex flex-col gap-1">
+          <button
+            type="button"
+            class="{plain} min-h-11 aria-pressed:border-primary aria-pressed:bg-secondary aria-pressed:font-medium"
+            aria-pressed={s.tab === t.id}
+            aria-describedby="tab-hint-{t.id}"
+            onclick={() => {
+              tabChosen = true;
+              void s.setTab(t.id);
+            }}
+          >
+            {t.label}
+          </button>
+          <p id="tab-hint-{t.id}" class="text-xs text-muted-foreground">{t.hint}</p>
+        </div>
       {/each}
     </div>
 
@@ -106,26 +174,48 @@
       <p class="text-sm">Bring in every part of the answer.</p>
     {/if}
 
-    {#if s.state === 'showingResponse' && s.tab === 'camera'}
-      <label class="flex items-center gap-2 text-sm">
-        Code size
-        <select
-          class="rounded-md border border-border bg-background p-1"
-          value={s.profile}
-          onchange={(e) => s.setProfile(e.currentTarget.value as ProfileName)}
+    {#if s.tab === 'camera' && (s.state === 'showingResponse' || s.state === 'showingRequest')}
+      <details class="rounded-md border border-border">
+        <summary
+          class="flex min-h-11 cursor-pointer items-center px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
-          {#each SIZES as size (size.id)}
-            <option value={size.id}>{size.label}</option>
-          {/each}
-        </select>
-      </label>
+          More options
+        </summary>
+        <div class="space-y-3 px-3 pb-3">
+          {#if s.state === 'showingResponse'}
+            <label class="flex items-center gap-2 text-sm">
+              Code size
+              <select
+                class="min-h-11 rounded-md border border-border bg-background p-1"
+                value={s.profile}
+                onchange={(e) => s.setProfile(e.currentTarget.value as ProfileName)}
+              >
+                {#each SIZES as size (size.id)}
+                  <option value={size.id}>{size.label}</option>
+                {/each}
+              </select>
+            </label>
+          {/if}
+          <label class="flex flex-wrap items-center gap-2 text-sm">
+            Speed
+            <input
+              type="range"
+              min={MIN_FPS}
+              max={MAX_FPS}
+              value={speed}
+              oninput={(e) => (s.fps = Number(e.currentTarget.value))}
+            />
+            <span>{speed} per second</span>
+          </label>
+        </div>
+      </details>
     {/if}
 
     {#if s.tab === 'camera'}
       {#if scanning}
         <QrScanner onread={(t: string) => s.readFrame(t)} />
       {:else if s.chunks.length > 0}
-        <QrLoop chunks={s.chunks} profile={s.profile} bind:fps={s.fps} />
+        <QrLoop chunks={s.chunks} profile={s.profile} fps={s.fps} />
       {/if}
     {:else if s.tab === 'file'}
       <FileExchange
@@ -155,7 +245,9 @@
           {s.tab === 'camera' ? 'Scan the answer' : 'Bring in the answer'}
         </button>
       {:else if s.state === 'showingResponse'}
-        <button type="button" class={primary} onclick={() => s.finish()}>I am done sending</button>
+        <button type="button" class={primary} onclick={() => void s.finish()}>
+          I am done sending
+        </button>
       {/if}
       <button type="button" class={plain} onclick={() => s.reset()}>Cancel</button>
     </div>

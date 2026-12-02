@@ -25,6 +25,7 @@ import {
 } from '@ossuary/core';
 import { ChunkTracker, type SyncProgress } from '@ossuary/transport';
 import { IdbStore } from './idb-store';
+import type { Direction, ExchangeLog } from './sync-view';
 
 export type OssuaryStatus = 'loading' | 'no-circle' | 'ready';
 
@@ -84,7 +85,9 @@ const META = {
   deviceName: 'ossuary.deviceName',
   circle: 'ossuary.circle',
   lastSyncAt: 'ossuary.lastSyncAt',
-  clock: 'ossuary.clock'
+  clock: 'ossuary.clock',
+  // Which direction of a sync finished last, so "same records" survives a reload.
+  exchange: 'ossuary.exchange'
 } as const;
 
 const nameOk = (s: string): boolean => {
@@ -189,6 +192,11 @@ export class Ossuary {
         joinedAt: Number(r.fields.joinedAt)
       }))
       .sort((a, b) => a.joinedAt - b.joinedAt || (a.id < b.id ? -1 : 1));
+  }
+
+  /** The clock the screens use, so tests and the sync log agree on what time it is. */
+  now(): number {
+    return this.#now();
   }
 
   /** The replica, for app code that writes records. Throws before the store is ready. */
@@ -333,6 +341,34 @@ export class Ossuary {
       if (op) out[dev] = op.wall;
     }
     return out;
+  }
+
+  /** How many of the person's own records this device holds. Bookkeeping collections do not count. */
+  async recordCount(): Promise<number> {
+    if (!this.#replica) return 0;
+    let n = 0;
+    for (const name of Object.keys(this.#collections)) {
+      if (name.startsWith('_')) continue;
+      n += (await this.#replica.records(name)).length;
+    }
+    return n;
+  }
+
+  /** The last finished direction of each kind. Kept in the store, so a reload does not lose it. */
+  async exchangeLog(): Promise<ExchangeLog> {
+    const v = (await this.#raw.getMeta(META.exchange)) as ExchangeLog | undefined;
+    return v && typeof v === 'object' ? v : {};
+  }
+
+  /** Remembers that a direction finished, and returns the updated log. */
+  async noteExchange(
+    dir: Direction,
+    clean: boolean,
+    at: number = this.#now()
+  ): Promise<ExchangeLog> {
+    const next: ExchangeLog = { ...(await this.exchangeLog()), [dir]: { at, clean } };
+    await this.#raw.putMeta(META.exchange, next);
+    return next;
   }
 
   clearChanged(): void {

@@ -111,7 +111,7 @@ Two packages. `@ossuary/transport` is pure TypeScript: text and byte encodings a
 
 #### Acceptance Criteria
 
-1. THE `SyncScreen` SHALL offer two actions: "Ask for updates" and "Answer a request", and three tabs: Camera, File, Text.
+1. THE `SyncScreen` SHALL offer two actions: "Get records from another device" and "Send my records to another device", and three tabs: Camera, File, Text.
 2. WHEN the user chooses Ask on Camera, THE screen SHALL show the request QR and a "Scan the answer" button that opens the scanner.
 3. WHEN the user chooses Answer on Camera, THE screen SHALL open the scanner, and after reading a request SHALL show the response as a looping QR with "Part k of N", a profile picker and an fps control.
 4. WHILE receiving, THE screen SHALL show the part grid with each received part filled, and "Got s of N. Keep the camera on the code."

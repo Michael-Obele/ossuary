@@ -177,3 +177,55 @@ describe('SyncSession over each tab', () => {
     expect(packFile([]).length).toBe(5);
   });
 });
+
+describe('the match line state', () => {
+  test('one direction is logged, the second one makes the claim, and a reload keeps the log', async () => {
+    const { matchClaim } = await import('../src/sync-view');
+    const a = await device();
+    await seed(a, 2);
+    const b = await device(a, 'B');
+    // Direction 1: B gets from A.
+    const first = await exchange(a, b, 'text');
+    expect(first.asker.finished?.dir).toBe('get');
+    expect(first.asker.log.get?.clean).toBe(true);
+    await first.answerer.finish();
+    expect(first.answerer.finished?.dir).toBe('send');
+    expect(first.answerer.finished?.peer).toBe(b.deviceId);
+    const claim = (o: typeof a, s: typeof first.asker) =>
+      matchClaim({
+        done: s.finished!.dir,
+        clean: s.finished!.clean,
+        log: s.log,
+        now: s.finished!.at,
+        devices: o.devices.length
+      });
+    expect(claim(b, first.asker)).toBe(false);
+
+    // A fresh screen on B reads the log back from the store, as after a page reload.
+    const reloaded = new sess.SyncSession(b);
+    await reloaded.load();
+    expect(reloaded.log.get?.clean).toBe(true);
+
+    // Direction 2: A gets from B (B's own records are only its device record, but the pass counts).
+    const second = await exchange(b, a, 'text');
+    await second.answerer.finish();
+    expect(second.asker.finished?.dir).toBe('get');
+    expect(a.devices.length).toBe(2);
+    expect(claim(a, second.asker)).toBe(true);
+  });
+
+  test('leaving the circle forgets the log', async () => {
+    const a = await device();
+    await a.noteExchange('get', true);
+    expect((await a.exchangeLog()).get).toBeDefined();
+    expect(await a.leave('Clinic')).toBe(true);
+    expect(await a.exchangeLog()).toEqual({});
+  });
+
+  test('recordCount ignores the bookkeeping collections', async () => {
+    const a = await device();
+    expect(await a.recordCount()).toBe(0);
+    await seed(a, 2);
+    expect(await a.recordCount()).toBe(2);
+  });
+});

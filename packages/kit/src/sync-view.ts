@@ -24,15 +24,89 @@ export type SyncEvent =
   'ask' | 'answer' | 'scan-answer' | 'got-request' | 'complete' | 'fail' | 'reset';
 export type Tab = 'camera' | 'file' | 'text';
 
-/** The two ways a sync starts. The first-run guide names them, so they live in one place. */
-export const ASK_LABEL = 'Ask for updates';
-export const ANSWER_LABEL = 'Answer a request';
+/** The two directions of a sync, named by what the person gets out of them. */
+export type Direction = 'get' | 'send';
+/** The first-run guide names the two actions too, so they live in one place. */
+export const ASK_LABEL = 'Get records from another device';
+export const ANSWER_LABEL = 'Send my records to another device';
+export const OTHER_DIRECTION = 'Now do the other direction';
+export const MATCH_LINE = 'Both devices have the same records.';
 
-export const TABS: readonly { id: Tab; label: string }[] = [
-  { id: 'camera', label: 'Camera' },
-  { id: 'file', label: 'File' },
-  { id: 'text', label: 'Text' }
+export const TABS: readonly { id: Tab; label: string; hint: string }[] = [
+  { id: 'camera', label: 'Camera', hint: 'Best when the devices sit side by side.' },
+  { id: 'file', label: 'File', hint: 'Best when you can pass a file by any app.' },
+  { id: 'text', label: 'Text', hint: 'Best when all you have is a chat or text messages.' }
 ];
+
+/** A device without a camera starts on Text. One with a camera starts on Camera. */
+export function defaultTab(cameraListed: boolean): Tab {
+  return cameraListed ? 'camera' : 'text';
+}
+
+// --- Which direction comes first, and when the devices match -------------
+
+export interface ExchangeNote {
+  at: number;
+  /** False when anything was left out. A sending device has no way to know, so it writes true. */
+  clean: boolean;
+}
+/** The newest finished direction of each kind, kept with the circle's data. */
+export type ExchangeLog = Partial<Record<Direction, ExchangeNote>>;
+
+/** Two directions that finish within this time count as one sync. */
+export const EXCHANGE_WINDOW_MS = 60 * 60 * 1000;
+
+export const otherDirection = (d: Direction): Direction => (d === 'get' ? 'send' : 'get');
+
+const fresh = (n: ExchangeNote | undefined, now: number): boolean =>
+  n !== undefined && now >= n.at && now - n.at <= EXCHANGE_WINDOW_MS;
+
+/**
+ * The button to highlight. A device that just joined, or has no records, wants to get first.
+ * One that holds records sends first. After one direction, the other one is next.
+ */
+export function defaultDirection(a: {
+  joined: boolean;
+  records: number;
+  log: ExchangeLog;
+  now: number;
+}): Direction {
+  const got = fresh(a.log.get, a.now);
+  const sent = fresh(a.log.send, a.now);
+  if (got && !sent) return 'send';
+  if (sent && !got) return 'get';
+  return a.joined || a.records === 0 ? 'get' : 'send';
+}
+
+/**
+ * True only when it is certain: both directions finished lately, with nothing left out, and the
+ * circle has exactly two devices. A response does not say who sent it, so with three or more
+ * devices a device cannot tell that both directions were with the same one.
+ * shortcut: edits made between the two directions are not seen. Fine for a minute of syncing;
+ * upgrade when the response names its sender.
+ */
+export function matchClaim(a: {
+  done: Direction;
+  clean: boolean;
+  log: ExchangeLog;
+  now: number;
+  devices: number;
+}): boolean {
+  const before = a.log[otherDirection(a.done)];
+  return a.clean && a.devices === 2 && fresh(before, a.now) && before !== undefined && before.clean;
+}
+
+/** True when nothing in a report was left out. */
+export function reportIsClean(r: ApplyReport): boolean {
+  return r.rejected['clock-drift'] + r.rejected.schema + r.rejected.malformed === 0;
+}
+
+/** What the success card says about the direction, between the two device chips. */
+export function directionLine(dir: Direction, thisName: string, otherName: string): string {
+  return dir === 'get'
+    ? `Records came from ${otherName} to ${thisName}.`
+    : `Records went from ${thisName} to ${otherName}.`;
+}
 
 const MOVES: Record<SyncState, Partial<Record<SyncEvent, SyncState>>> = {
   idle: { ask: 'showingRequest', answer: 'scanningRequest' },
@@ -40,7 +114,7 @@ const MOVES: Record<SyncState, Partial<Record<SyncEvent, SyncState>>> = {
   scanningRequest: { 'got-request': 'showingResponse', fail: 'failed', reset: 'idle' },
   showingResponse: { complete: 'done', fail: 'failed', reset: 'idle' },
   scanningResponse: { complete: 'done', fail: 'failed', reset: 'idle' },
-  // "Do the other direction" starts a fresh exchange straight from the summary.
+  // "Now do the other direction" starts a fresh exchange straight from the summary.
   done: { ask: 'showingRequest', answer: 'scanningRequest', reset: 'idle' },
   failed: { reset: 'idle' }
 };

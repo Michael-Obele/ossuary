@@ -128,7 +128,7 @@ export function summarize(
   }
   if (malformed > 0) {
     problems.push(
-      `${count(malformed, 'change was', 'changes were')} damaged and left out. Ask for updates again.`
+      `${count(malformed, 'change was', 'changes were')} damaged and left out. Get the records again.`
     );
   }
   return { headline, perCollection, problems };

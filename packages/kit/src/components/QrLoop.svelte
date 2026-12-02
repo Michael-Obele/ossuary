@@ -9,8 +9,6 @@
   } from '@ossuary/transport';
   import {
     BRIGHTNESS_HINT,
-    MAX_FPS,
-    MIN_FPS,
     clampFps,
     matrixPath,
     partLabel,
@@ -22,10 +20,10 @@
     /** Sealed chunks, in order. The loop repeats them forever. */
     chunks: readonly Uint8Array[];
     profile?: ProfileName;
-    /** Frames per second. Defaults to the profile's speed. */
+    /** Frames per second. Defaults to the profile's speed. The sync screen sets it. */
     fps?: number;
   }
-  let { chunks, profile = 'qr', fps = $bindable() }: Props = $props();
+  let { chunks, profile = 'qr', fps }: Props = $props();
 
   const prof = $derived(PROFILES[profile]);
   const speed = $derived(clampFps(fps ?? prof.fps ?? 8, 8));
@@ -101,17 +99,6 @@
           Next part
         </button>
       {/if}
-      <label class="flex items-center gap-2 text-sm">
-        Speed
-        <input
-          type="range"
-          min={MIN_FPS}
-          max={MAX_FPS}
-          value={speed}
-          oninput={(e) => (fps = Number(e.currentTarget.value))}
-        />
-        <span>{speed} per second</span>
-      </label>
     </div>
   {/if}
 </div>
