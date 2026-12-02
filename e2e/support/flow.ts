@@ -87,7 +87,7 @@ async function pasteText(page: Page, text: string) {
 /** The device that wants records asks. Returns the request text to carry to the other device. */
 export async function requestRecords(page: Page, base: string): Promise<string> {
   await syncFresh(page, base);
-  await page.getByRole('button', { name: 'Ask for updates' }).click();
+  await page.getByRole('button', { name: 'Get records from another device' }).click();
   await page.getByRole('button', { name: 'Text', exact: true }).click();
   return sentText(page);
 }
@@ -95,7 +95,7 @@ export async function requestRecords(page: Page, base: string): Promise<string> 
 /** The device that holds the records answers a request. Returns the answer text. */
 export async function sendRecords(page: Page, base: string, request: string): Promise<string> {
   await syncFresh(page, base);
-  await page.getByRole('button', { name: 'Answer a request' }).click();
+  await page.getByRole('button', { name: 'Send my records to another device' }).click();
   await page.getByRole('button', { name: 'Text', exact: true }).click();
   await pasteText(page, request);
   return sentText(page);
@@ -108,7 +108,9 @@ export async function getRecords(getter: Page, sender: Page, base: string) {
   await getter.getByRole('button', { name: 'Text', exact: true }).click();
   await getter.getByRole('button', { name: 'Bring in the answer' }).click();
   await pasteText(getter, answer);
-  await expect(getter.getByRole('heading', { level: 2, name: 'All done' })).toBeVisible();
+  await expect(
+    getter.getByRole('heading', { level: 2, name: /^(This direction is done|Both devices match)$/ })
+  ).toBeVisible();
 }
 
 /** Makes this page report no camera. Headless Chromium lists a placeholder camera otherwise. */

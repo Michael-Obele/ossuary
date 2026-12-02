@@ -1,10 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
+import { TALLY, VISITS } from './support/flow';
 
 // Contrast of every foreground and background token pair, light and dark, in both apps.
 // Text pairs need 4.5 to 1. Borders, inputs and focus rings need 3 to 1 (docs/ux.md, Requirement 4.2).
 const APPS = [
-  { name: 'visits', base: 'http://localhost:5181' },
-  { name: 'tally', base: 'http://localhost:5182' }
+  { name: 'visits', base: VISITS },
+  { name: 'tally', base: TALLY }
 ];
 
 const TEXT_PAIRS: Array<[string, string]> = [
