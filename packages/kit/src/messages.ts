@@ -51,7 +51,9 @@ export const fileProblem = (name: string, e: FileError): string => `"${name}" ${
 
 export const EMPTY_FILE = 'That file has nothing in it.';
 export const DAMAGED_TEXT = 'Some of that text is damaged. Copy it again.';
-export const NO_PARTS = 'No parts found. Paste the whole message, starting at "OSS1."';
+// The last dot ends each part. Copies that drop it fail, so the text says to keep it.
+export const NO_PARTS =
+  'No parts found. Paste the whole message, from "OSS1." to the last dot. Use Copy to get it all.';
 
 // --- Results -----------------------------------------------------------
 
