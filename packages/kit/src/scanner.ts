@@ -62,6 +62,24 @@ export function classifyCameraError(e: unknown): ScanError {
   }
 }
 
+const OPTIONS_BELOW = 'use one of the options below.';
+
+/** What a person reads when the camera cannot be used. The app has no browser, so it says app settings. */
+export function scanReason(error: ScanError, native = false): string {
+  switch (error) {
+    case 'denied':
+      return `The camera is blocked. Allow it in the ${native ? 'app' : 'browser'} settings, or ${OPTIONS_BELOW}`;
+    case 'no-camera':
+      return `No camera was found. Use one of the options below.`;
+    case 'insecure-context':
+      return `The camera only works on a secure page. Use one of the options below.`;
+    case 'unsupported':
+      return `This ${native ? 'app' : 'browser'} cannot read codes from the camera. Use one of the options below.`;
+    case 'camera-failed':
+      return `The camera did not start. Try again, or ${OPTIONS_BELOW}`;
+  }
+}
+
 /** The paste box and file picker show whenever the camera is not in use or not working. */
 export function fallbacksVisible(status: ScanStatus): boolean {
   return status !== 'scanning' && status !== 'starting';

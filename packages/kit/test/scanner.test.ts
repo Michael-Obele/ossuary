@@ -7,6 +7,7 @@ import {
   classifyCameraError,
   fallbacksVisible,
   pickDetector,
+  scanReason,
   type DetectorFactory,
   type ScanEnv,
   type ScanStatus
@@ -185,5 +186,23 @@ describe('Scanner run with a fake camera', () => {
     await started;
     expect(track.stopped).toBe(1);
     expect(s.status).not.toBe('scanning');
+  });
+});
+
+describe('scanReason', () => {
+  const all = ['denied', 'no-camera', 'insecure-context', 'unsupported', 'camera-failed'] as const;
+  test('web wording is unchanged', () => {
+    expect(scanReason('denied')).toBe(
+      'The camera is blocked. Allow it in the browser settings, or use one of the options below.'
+    );
+    expect(scanReason('unsupported')).toBe(
+      'This browser cannot read codes from the camera. Use one of the options below.'
+    );
+  });
+  test('the app says app settings and never browser', () => {
+    expect(scanReason('denied', true)).toBe(
+      'The camera is blocked. Allow it in the app settings, or use one of the options below.'
+    );
+    for (const e of all) expect(scanReason(e, true)).not.toMatch(/browser/i);
   });
 });

@@ -3,11 +3,13 @@
   import {
     Scanner,
     fallbacksVisible,
+    scanReason,
     scanImageFile,
     type ScanEnv,
     type ScanError,
     type ScanStatus
   } from '../scanner';
+  import { isNative } from '../native';
 
   interface Props {
     /** Called with the text of each new code, pasted text or code found in a picked image. */
@@ -34,15 +36,6 @@
       error = e;
     }
   });
-
-  const reasons: Record<ScanError, string> = {
-    denied:
-      'The camera is blocked. Allow it in the browser settings, or use one of the options below.',
-    'no-camera': 'No camera was found. Use one of the options below.',
-    'insecure-context': 'The camera only works on a secure page. Use one of the options below.',
-    unsupported: 'This browser cannot read codes from the camera. Use one of the options below.',
-    'camera-failed': 'The camera did not start. Try again, or use one of the options below.'
-  };
 
   $effect(() => {
     if (!video) return;
@@ -92,7 +85,7 @@
 
   <p role="status" aria-live="polite" class="text-sm text-muted-foreground">
     {#if error}
-      {reasons[error]}
+      {scanReason(error, isNative())}
     {:else if status === 'starting'}
       Starting the camera.
     {:else if status === 'scanning'}
