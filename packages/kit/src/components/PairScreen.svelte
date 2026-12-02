@@ -8,6 +8,7 @@
   import JoinCircle from './JoinCircle.svelte';
   import DeviceList from './DeviceList.svelte';
   import NameField from './NameField.svelte';
+  import { focusStep } from '../focus-step';
 
   interface Props {
     ossuary: Ossuary;
@@ -113,6 +114,7 @@
       </button>
     </div>
     {#if mode === 'start'}
+      <h2 id="start-title" class="text-lg font-semibold" use:focusStep>Start a circle</h2>
       <form class="space-y-4" onsubmit={create}>
         <p class="text-sm text-muted-foreground">
           A circle is the group of your devices that share records. Name it, then add the other
@@ -146,7 +148,7 @@
     />
   {:else}
     <section class="space-y-4" aria-labelledby="pair-title">
-      <h2 id="pair-title" class="text-lg font-semibold">{ossuary.circle?.name}</h2>
+      <h2 id="pair-title" class="text-lg font-semibold" use:focusStep>{ossuary.circle?.name}</h2>
       {#if justStarted}
         <div role="status" class="flex gap-3 rounded-lg border border-primary bg-secondary p-4">
           <svg

@@ -16,6 +16,7 @@
   import { hasCamera } from '../pair-view';
   import { MAX_FPS, MIN_FPS, clampFps } from '../loop-view';
   import JoinedSteps from './JoinedSteps.svelte';
+  import { focusStep } from '../focus-step';
   import SyncSummary from './SyncSummary.svelte';
   import ChunkGrid from './ChunkGrid.svelte';
   import FileExchange from './FileExchange.svelte';
@@ -107,7 +108,9 @@
 </script>
 
 <section class="space-y-4" aria-labelledby="sync-title">
-  <h2 id="sync-title" class="text-lg font-semibold">{heading}</h2>
+  {#key s.state + (s.finished ? '-finished' : '')}
+    <h2 id="sync-title" class="text-lg font-semibold" use:focusStep>{heading}</h2>
+  {/key}
 
   {#if ossuary.status === 'loading'}
     <p role="status" class="text-sm text-muted-foreground">Loading.</p>
