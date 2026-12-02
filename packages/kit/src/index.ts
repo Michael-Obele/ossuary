@@ -22,3 +22,6 @@ export { default as StatusBadge } from './components/StatusBadge.svelte';
 export { default as DemoBanner } from './components/DemoBanner.svelte';
 export { default as NetworkWeather } from './components/NetworkWeather.svelte';
 export * from './network-weather';
+export * from './demo-mode';
+export * from './boot';
+export { default as LeaveDemo } from './components/LeaveDemo.svelte';

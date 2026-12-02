@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { LEAVE_DEMO, WELCOME } from '../src/demo-mode';
+import { ANSWER_LABEL, ASK_LABEL, MATCH_LINE, OTHER_DIRECTION, TABS } from '../src/sync-view';
 import {
   JOIN_DOORS,
   JOIN_DOOR_HINTS,
@@ -78,6 +80,28 @@ describe('plain words in pair-view.ts', () => {
     pairErrorText(Object.assign(new Error('x'), { code: 'BadLink' }) as never),
     pairErrorText(Object.assign(new Error('x'), { code: 'UnsupportedVersion' }) as never),
     pairErrorText(Object.assign(new Error('x'), { code: 'Other' }) as never),
+    ...WELCOME.lines,
+    WELCOME.start,
+    WELCOME.join,
+    WELCOME.startHint,
+    WELCOME.joinHint,
+    WELCOME.alone,
+    WELCOME.aloneHint,
+    WELCOME.aloneFailed,
+    LEAVE_DEMO.title,
+    LEAVE_DEMO.body,
+    LEAVE_DEMO.warn(0),
+    LEAVE_DEMO.warn(7),
+    LEAVE_DEMO.type,
+    LEAVE_DEMO.go('start'),
+    LEAVE_DEMO.go('join'),
+    LEAVE_DEMO.cancel,
+    LEAVE_DEMO.failed,
+    ASK_LABEL,
+    ANSWER_LABEL,
+    OTHER_DIRECTION,
+    MATCH_LINE,
+    ...TABS.flatMap((t) => [t.label, t.hint]),
     lastSeenLabel(undefined, 0),
     lastSeenLabel(0, 3_600_000)
   ];
