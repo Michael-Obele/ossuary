@@ -174,3 +174,24 @@ test('Visits: text that is not a code gets a plain sentence', async ({ browser }
     await b.context.close();
   }
 });
+
+test('Visits: in a native build the shared code is the bare v1. text', async ({ browser }) => {
+  const a = await device(browser, VISITS, 'A');
+  try {
+    await a.page.addInitScript(() => {
+      (window as unknown as { Capacitor: object }).Capacitor = { isNativePlatform: () => true };
+    });
+    await a.page.goto(`${VISITS}/circle`);
+    // The app names its device after the phone, not the browser.
+    await expect(a.page.locator('#device-name')).toHaveValue('Android phone');
+    await a.page.getByRole('button', { name: 'Start this circle' }).click();
+    await a.page.getByRole('button', { name: 'Add another device' }).click();
+    await a.page.locator('summary', { hasText: 'Send a link' }).click();
+    await expect(a.page.locator('#pair-link')).toHaveValue(/^v1\./);
+    await expect(
+      a.page.locator('details[open]').getByText('This code works only inside the app.')
+    ).toBeVisible();
+  } finally {
+    await a.context.close();
+  }
+});
