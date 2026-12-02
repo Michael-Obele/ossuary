@@ -85,3 +85,16 @@ Status: blocked. The release is not published. The release PR is waiting for a p
 - Links: `releases/latest/download/visits.apk` and `tally.apk` return 200 now. Netlify sites `oss-visits`, `oss-tally` and `oss-land` return 200.
 - Not done: installing the APK on a phone.
 - Risk: release-please rewrites `CHANGELOG.md`, so the next release PR may fail the format check again.
+
+## Root causes of the failed runs (recheck, after the owner's report)
+
+| Run | Failure | Root cause | Fix |
+| --- | --- | --- | --- |
+| Release `46981632416` (release commit) | `publish` failed. `release-please`, `web`, both `apk` jobs passed. | The publish job has no checkout, so `gh release view` could not find a repo and failed with "not a git repository". | PR #6 sets `GH_REPO` in the publish job env. |
+| CI `46981632360` (release commit) | `verify` failed at the format step. | Release-please wrote `CHANGELOG.md` and `.release-please-manifest.json` unformatted. Prettier flagged both. | PR #7 formats both files. CI on the merged commit `46983981851` passed. |
+| CI `46982585593` (PR #6 merge) | `verify` failed at the format step. | Same two files, still unformatted when PR #6 merged. | Fixed by PR #7. Main CI `46984857586` (report merge) passed. |
+| CI `46973966953` (release PR #3 head) | "This run likely failed because of a workflow file issue." No job ran, and no log exists. | Not reproduced. `actionlint` passes the current `ci.yml` and `release.yml`. The pinned action SHAs `googleapis/release-please-action@5c625bf` and `oven-sh/setup-bun@0c5077e` both resolve. The release PR branch is deleted, so its exact file cannot be compared. | None. Later runs on the same files parse and run. |
+
+Current main state, read live: CI `46984857586` success. Release for `docs: record the v0.0.1 release` `46984857548` success.
+
+No APK was hand-uploaded. The publish step was done by hand once with `gh release edit`, after the asset check passed. The APKs came from the workflow's own upload.
