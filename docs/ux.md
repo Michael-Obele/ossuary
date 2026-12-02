@@ -24,6 +24,7 @@ Design is 20% of the score and its question is "a complete, coherent product exp
 | Tally `/customers` | See who owes | scan a list sorted by amount owed, search |
 | Tally `/customers/[id]` | One customer's account | see balance, history, "Receive payment" |
 | Tally `/entries/new` | Record money | choose type, type an amount, optional item and customer, save |
+| Tally `/circle` | Circle tab: add another device | create or join a circle, see devices and last seen, leave |
 | `/sync` | Share records with a nearby device | finish one exchange by QR, file or text, and read the summary |
 | `/circle` | Create or join a circle, see devices | create, show pairing QR, see the device list and last seen, leave |
 | `/join` | Open from a pairing link | confirm joining, land on `/sync` |

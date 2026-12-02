@@ -3,15 +3,15 @@ import { AxeBuilder } from '@axe-core/playwright';
 import { TALLY, VISITS, device, getRecords, joinByLink, startCircle } from './support/flow';
 
 // Axe on the first-run screens. Only serious and critical findings fail the test.
-// 200 percent zoom is approximated by a viewport half as wide as 390 px (CSS pixels), which
-// makes the layout reflow the same way.
+// The half-width viewport (195 px) is a stand-in for 200 percent zoom, not the same thing.
+// It makes the layout reflow the same way, so it catches the same overflow problems.
 const APPS = [
   { name: 'visits', base: VISITS },
   { name: 'tally', base: TALLY }
 ];
 const WIDTHS = [
   { tag: '390', width: 390 },
-  { tag: '200pct', width: 195 }
+  { tag: 'half-width', width: 195 }
 ];
 
 async function serious(page: Page, label: string) {
