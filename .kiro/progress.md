@@ -99,3 +99,37 @@ git commit -m "feat: Ossuary skeleton with Visits and Tally apps"
 ```
 
 Then do the mcp.json copy and garage flip, and decide the `.gitignore` comment. Nothing is committed or pushed by Kiro.
+
+## Visits debug APK (HANDOFF A4 to A7)
+
+Built and run on the Pixel 10 Pro XL (57041FDCQ006HS). Debug APK is 4,907,666 bytes at
+`apps/visits/android/app/build/outputs/apk/debug/app-debug.apk`. Full report:
+`.kiro/reports/visits-apk-a4-a7.md`. Nothing committed or pushed.
+
+Commands that worked (run from `apps/visits` unless noted):
+
+```
+bun run build:native
+bunx cap add android            # only if apps/visits/android is missing
+bunx cap sync android
+export JAVA_HOME=/opt/android-studio/jbr ANDROID_HOME=/home/node/Android/Sdk
+export GRADLE_USER_HOME=/home/node/.gradle-ossuary TMPDIR=/home/node/tmp-ossuary
+cd android && ./gradlew assembleDebug --console=plain
+adb -s 57041FDCQ006HS install -r app/build/outputs/apk/debug/app-debug.apk
+adb -s 57041FDCQ006HS shell am start -n app.ossuary.visits/.MainActivity
+adb -s 57041FDCQ006HS shell am force-stop app.ossuary.visits
+```
+
+Notes:
+
+- The one fix to the generated project: `android/app/src/main/AndroidManifest.xml` needs
+  `<uses-permission android:name="android.permission.CAMERA" />` (and an optional camera
+  `uses-feature`). Without it the scanner says "The camera is blocked". Cap add does not write it.
+- The wrapper download of `gradle-9.8.2-all.zip` (265 MB) reset the connection at 10%. Fix: fetch
+  it with `curl -L -C -` to `/home/node/tmp-ossuary/`, point `distributionUrl` at the file for one
+  build, then restore the https URL. The file in `android/` is back to https.
+- Gradle fetched `platforms;android-37.0` into the SDK because `compileSdkVersion` is 37.
+- First build 7m 3s; rebuild 25s.
+- `android/` has its own `.gitignore` that covers `build/`, `.gradle/`, `local.properties` and
+  `app/src/main/assets/public`. The root `.gitignore` needs no change.
+- Not tested: reading a real QR code, pairing with a second device, file share, the front camera.
