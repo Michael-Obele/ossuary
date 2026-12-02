@@ -97,8 +97,8 @@
 					</a>
 					<!-- eslint-enable svelte/no-navigation-without-resolve -->
 					<p>
-						Debug build. To install a newer one, remove the old one first. Export your records
-						first.
+						Release build. Until the release key is set, a newer one needs the old app removed
+						first. Export your records first.
 					</p>
 				</div>
 			</section>
