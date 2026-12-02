@@ -16,3 +16,7 @@ playwright-report/
 plan/
 .superpowers/
 # Do not ignore .kiro or anything under it. The contest rules require it.
+android-secrets.txt
+*.jks
+*.keystore
+*.b64

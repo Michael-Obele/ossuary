@@ -29,7 +29,8 @@ artifacts and publishes the draft, once both APKs are attached.
 - Write Conventional Commits. `feat:`, `fix:` and `deps:` trigger a release; `chore:` and `docs:`
   do not.
 - Squash merge only.
-- The Android APK is the release artifact. The release job builds a signed release APK per app (`visits.apk`, `tally.apk`, plus a versioned copy `visits-<version>.apk`), and the landing page links to the stable names. The APK is not debuggable and backup is off. Signing needs four repository secrets: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`. Without them the job signs with the debug key and warns. The web build stays a PWA for people who visit it.
+- Set the signing secrets with `bun scripts/set-android-secrets.ts --dry-run`, then without the flag. Steps are in `HANDOFF.md` section 7.
+- The Android APK is the release artifact. To set the signing secrets, copy `scripts/android-secrets.example.txt` to `android-secrets.txt`, fill it in, then run `bun scripts/set-android-secrets.ts --dry-run` and the same command without the flag. Back up the keystore and passwords outside the repo. The release job builds a signed release APK per app (`visits.apk`, `tally.apk`, plus a versioned copy `visits-<version>.apk`), and the landing page links to the stable names. The APK is not debuggable and backup is off. Signing needs four repository secrets: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`. Without them the job signs with the debug key and warns. The web build stays a PWA for people who visit it.
 - Config lives in `release-please-config.json` and `.release-please-manifest.json`. The version
   series starts at `0.0.0` in `version.txt`.
 - `HANDOFF.md` section 7 has the workflow files and the steps that prove the bump rules.

@@ -420,6 +420,16 @@ Keep the keystore file and its passwords somewhere safe. Losing them means no fu
 update an install made with the old key. Without `ANDROID_KEYSTORE_BASE64` the job signs with the
 debug key and logs a warning.
 
+To set the secrets from this machine:
+
+1. Copy `scripts/android-secrets.example.txt` to `android-secrets.txt` in the repo root.
+2. Fill in the two passwords. Keep the alias, file name and DNAME lines or change them.
+3. Run `bun scripts/set-android-secrets.ts --dry-run`. It checks the file and keystore and writes nothing.
+4. Run `bun scripts/set-android-secrets.ts`. It creates the keystore if missing and sets the four secrets.
+
+The file `android-secrets.txt` is git-ignored. Do not commit it. Back up the keystore file and the
+passwords somewhere safe, outside this repo. If the key is lost, installed apps can no longer be updated.
+
 Three limits, all written on the landing page:
 
 - The newest release is a draft until the `publish` job runs. That job runs after both the web and
@@ -427,8 +437,8 @@ Three limits, all written on the landing page:
   keep pointing at the previous release. The page still shows an "All downloads" link.
 - Without the keystore secret, the APK is signed with the runner's debug key. A later release
   with a different key cannot install over it. The user has to remove the old app first, which
-  deletes its records. The landing page still says "Debug build" (see `apps/landing`, not changed
-  in this pass).
+  deletes its records. The landing page says "Release build" and tells people to remove the old
+  app first, until the release key is set.
 - Draft releases: release-please creates the release as a draft (`draft: true`) and sets
   `force-tag-creation: true`. Without that flag GitHub makes no tag for a draft, and release-please
   cannot find the previous release on the next run. The `publish` job runs `gh release edit --draft=false`
