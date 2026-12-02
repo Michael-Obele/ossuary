@@ -168,7 +168,7 @@ Target app: `apps/visits`. Do not start `apps/tally` until `visits` installs and
       Do not guess.
 - [ ] A3. Apply the four blockers in section 3. Keep each change small and behind a helper such as
       `isNative()`, so web behaviour is untouched.
-- [ ] A4. `bun run --filter visits build`, then `bunx cap sync android`, then build the debug APK
+- [ ] A4. `bun run --filter visits build:native`, then `bunx cap sync android`, then build the debug APK
       with the generated Gradle wrapper.
 - [ ] A5. Install on `57041FDCQ006HS` and smoke test: first launch, create a circle, add a patient,
       kill the app, reopen, confirm the patient is still there.
@@ -387,19 +387,40 @@ The artifact job builds `visits` and `tally`, zips the static builds, and upload
 `gh release upload "$TAG" ... --clobber` using `GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}`. Prefer `gh`
 over a third party upload action. Fewer things to trust.
 
-**The APK job cannot run yet**, because Capacitor is not installed. Write it now and gate it so it
-stays honest instead of silently passing:
+**The APK job.** Capacitor is installed and both apps have an `android` folder, so the job is real.
+It is in `.github/workflows/release.yml` and runs once per app (a matrix over `visits` and `tally`).
+The git-ignored `app/src/main/assets/public` folder is empty on a clean runner, so the job has to
+build the web app and copy it in before Gradle runs. Steps, per app:
 
-```yaml
-apk:
-  needs: release-please
-  if: needs.release-please.outputs.released == 'true' && hashFiles('apps/visits/android/**') != ''
-```
+1. Gate on `apps/<app>/android/gradlew`, written as a step output. actionlint rejects `hashFiles`
+   in a job-level `if`, so every later step carries `if: steps.gate.outputs.present == 'true'`.
+2. `bun run --filter <app> build:native`. This is `vite build --mode native`, with no service
+   worker in the APK.
+3. `bunx cap sync android` with the app folder as the working directory. The Capacitor CLI needs
+   Node 24, so the job runs `actions/setup-node@v4` with `24`.
+4. `./gradlew assembleDebug` with `working-directory: apps/<app>/android`, after
+   `actions/setup-java@v4` with Temurin 21.
+5. Fail if the APK has no web app: list it with `unzip -l` and look for `assets/public/index.html`.
+   Capture the listing first and grep that, because `grep -q` on a pipe under `pipefail` can fail the
+   step with SIGPIPE even when the file is there.
+6. Upload with `gh release upload "$TAG" <app>.apk <app>-<version>-debug.apk --clobber`. The two
+   files are the same bytes. The stable name keeps `releases/latest/download/<app>.apk` working
+   (the landing page links to it). The versioned name is the record. A signed release APK needs a
+   keystore in secrets, which does not exist yet, so the build is named debug.
 
-Inside that job: `actions/setup-java@v4` with Temurin 21, then `./gradlew assembleDebug` with
-`working-directory: apps/visits/android`. Attach it as `visits-<version>-debug.apk`. A signed
-release APK needs a keystore in secrets, which does not exist yet, so name the debug build honestly
-rather than calling it a release.
+Three limits, all written on the landing page:
+
+- The newest release has no APK until the `apk` job finishes, and none at all if it fails. The
+  landing page shows an "All downloads" link to the releases page for that reason.
+- A debug APK is signed with the runner's throwaway key. A later release has a different key, so
+  Android refuses to install it over the old one. The user has to remove the old app first, which
+  deletes its records. The page says: "Debug build. To install a newer one, remove the old one
+  first. Export your records first."
+- Draft releases are not used. A draft release that the last step publishes would close the 404
+  window, but it changes this flow, and that is the owner's call.
+
+This job cannot run locally. It was checked with `actionlint` and by running steps 2 to 4 by hand
+for Visits. Nothing here claims it has run on GitHub.
 
 ### 7.3 How to prove the bump rules work
 
