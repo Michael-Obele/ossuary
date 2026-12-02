@@ -113,7 +113,53 @@ Three ways to carry the same sealed envelopes. Each has a profile.
 - It is shown as one static QR. Any phone camera can open it. The in-app scanner also accepts it, and so does pasting the link.
 - Joining writes the `_device` record for the new device. The next sync spreads it.
 - A device that already has a circle refuses to join another and says how to leave first. Leaving deletes local data after a typed confirmation.
-- Pairing is done face to face. Anyone who photographs the pairing QR can join. State this on the screen.
+- The link can also travel as text (copy, share, a message) or be written as a typed join code (7.1). Face to face is safest. Anyone who sees the QR, the link or the code can join, and cannot be removed. Each screen says so for its channel. The warning texts are `JOIN_CHANNEL_WARNINGS` in `packages/core/src/join-warnings.ts`.
+
+### 7.1 Typed join code
+
+A typed join code is the same pairing bytes as the link (id, key, creator, name), written for people to type, read aloud or paste in a chat. No byte on the wire changes and `wire.ts` is untouched. Its constants live in `packages/core/src/join-code.ts`, not in `wire.ts`, for that reason. This section is the contract for them.
+
+| Constant | Value |
+| --- | --- |
+| Alphabet | `0123456789ABCDEFGHJKMNPQRSTVWXYZ` (Crockford Base32: no I, L, O, U). Check characters use it too. |
+| Version character | `1`, the first character of the code |
+| Data characters per line | 16, shown as 4 groups of 4 joined by hyphens |
+| Check characters per line | 2, after a space |
+| Check modulus | 1021 (prime) |
+| Check weight base | 456 |
+
+**Writing.** Take the pairing bytes (44 to 68 bytes). Write them as 5 bit characters, most significant bit first, with zero bits added to fill the last character. Put the version character in front. Cut into lines of 16 characters. The last line holds the rest.
+
+**Check.** For a line with number `n` (from 0) in a code of `count` lines, with character values `v[0..]` (0 to 31, the alphabet index), compute `sum = n + 1 + 16 * count + the sum over i of w(i) * (v[i] + 1)`, where `w(i)` is `456^(i + 1)` modulo 1021. Let `c = sum modulo 1021`. The check characters are `alphabet[c div 32]` then `alphabet[c mod 32]`. Check characters stay in the data alphabet, so a chat app never reads them as bold or strike marks.
+
+Sample (made up bytes, not a real circle). The tests hold this exact text.
+
+```
+1041-0610-50R3-GG0R BM
+A24C-1Y9H-D6GX-M4JA 7J
+GAXF-6AV3-KFA0-RH3W 87
+PKPJ-AQCN-SR33-WXNE DM
+WM6S-C7N2-QC5S-6881 TM
+K411-PRTB-ED5H-G 4R
+```
+
+Size: 5 lines for no name, 6 for an 11 byte name, 7 for a 24 byte name.
+
+**Reading.** Never throws. Returns a result with a typed error.
+
+- Ignore spaces, tabs and hyphens (also the typographic ones). Accept lower case. Read I and L as 1 and O as 0. U is not allowed.
+- If the text has line breaks, each line is a code line. If it has none, cut every 18 characters (16 plus 2 check characters).
+- The whole box is the code when it starts with a number. Otherwise the reader looks for a run of lines that are 18 characters long, with or without one shorter last line. A leading `>` is ignored. So a code inside a message works, and ordinary sentences are an error (`NotACode`).
+- Only the first bad line is reported. A wrong length reads like `Line 3 has 15 characters, it should have 16` (the 2 check characters are not counted).
+- A first character that is a number other than `1` is `UnsupportedVersion`. Other first characters are `NotACode`.
+- The byte count is `floor(5 * characters / 8)`, where `characters` excludes the version character. It must be 44 to 68, and `ceil(8 * bytes / 5)` must give the same character count back. The padding bits must be zero. The name must be valid UTF-8 of at most 24 bytes.
+- Error codes: `NotACode`, `BadCharacter`, `WrongLength`, `BadCheck`, `UnsupportedVersion`, `BadSize`, `BadPadding`, `BadContent`. The first four, and `BadPadding` on the last line, carry a line number.
+
+**What the check catches.** Any one wrong character on a line, and any swap of two different neighbouring characters on a line (including the check characters), always. This follows from 1021 being prime and the weights being different and not 0, and the tests also run it for every position. Two wrong characters on one line escape about 1 time in 2,600 (exact for two data characters: 0.0390%; measured with the real reader on 400,000 random double typos anywhere on a line: 155 missed, 0.039%). A missing or extra line fails the check of every line, because the line count is in the sum, and the reader says the number of lines is wrong.
+
+`readJoinInput` is the one function for the "paste a link or code" box. It tries the link, then the code. When both fail, the error comes from the reader whose anchor matched (`v1.` for a link, a leading number for a code). If both match, the link wins.
+
+Whoever sees a code is a full member of the circle. See `docs/threat-model.md`.
 
 ## 8. Threat model (short, goes to `docs/threat-model.md`)
 
@@ -126,5 +172,5 @@ Three ways to carry the same sealed envelopes. Each has a profile.
 | A circle member forges ops | **No.** All key holders are trusted. No per-device signatures (non-goal). |
 | A lost or seized phone | **No.** Data at rest in IndexedDB is not encrypted. Key rotation is not supported; make a new circle. |
 | Clock set far in the future | Rejected beyond 24 hours (`clock-drift`). |
-| Photographed pairing QR | Not handled. Face to face only. |
+| A pairing QR, link or code seen by someone else | Not handled. Make a new circle. |
 
