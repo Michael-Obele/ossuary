@@ -4,5 +4,12 @@
 		"strict": true,
 		"types": ["$app/types", "bun"]
 	},
-	"include": ["src", "test", "vite.config.ts", "prettier.config.js", "eslint.config.js"]
+	"include": [
+		"src",
+		"test",
+		"vite.config.ts",
+		"capacitor.config.ts",
+		"prettier.config.js",
+		"eslint.config.js"
+	]
 }

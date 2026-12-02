@@ -2,11 +2,12 @@
 	import './layout.css';
 	import favicon from '#lib/assets/favicon.svg';
 	import { onMount } from 'svelte';
-	import { DemoBanner, StatusBadge } from '@ossuary/kit';
+	import { DemoBanner, StatusBadge, isNative } from '@ossuary/kit';
 	import AppNav from '#lib/components/AppNav.svelte';
 	import { initOssuary, ossuary } from '#lib/ossuary.js';
 	import { announcer } from '#lib/announce.svelte.js';
 	import { demoState } from '#lib/demo-state.svelte.js';
+	import { registerNativeSaver } from '#lib/native-save.js';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -20,7 +21,9 @@
 		// Keeps the app working offline. The worker updates itself on the next visit.
 		// Absolute URL and root scope: the bundled registration uses "./sw.js", which
 		// resolves to /customers/sw.js on a deep link and gets the HTML fallback.
-		if (!import.meta.env.DEV && 'serviceWorker' in navigator)
+		// A native shell has its own bundled assets, so it never registers a worker.
+		if (isNative()) registerNativeSaver();
+		else if (!import.meta.env.DEV && 'serviceWorker' in navigator)
 			navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
 	});
 </script>

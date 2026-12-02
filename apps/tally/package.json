@@ -10,6 +10,7 @@
 	"scripts": {
 		"dev": "vite dev",
 		"build": "vite build",
+		"build:native": "vite build --mode native",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
@@ -18,6 +19,7 @@
 		"format": "prettier --write ."
 	},
 	"devDependencies": {
+		"@capacitor/cli": "^9.0.0",
 		"@eslint/js": "^10.0.1",
 		"@faker-js/faker": "10.6.0",
 		"@internationalized/date": "^3.12.0",
@@ -48,6 +50,10 @@
 		"vite": "^8.3.8"
 	},
 	"dependencies": {
+		"@capacitor/android": "^9.0.0",
+		"@capacitor/core": "^9.0.0",
+		"@capacitor/filesystem": "^9.0.0",
+		"@capacitor/share": "^9.0.2",
 		"@ossuary/core": "workspace:*",
 		"@ossuary/kit": "workspace:*",
 		"@ossuary/transport": "workspace:*",
