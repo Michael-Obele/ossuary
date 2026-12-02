@@ -10,7 +10,8 @@ Date: 2026-12-02. Commits are local, not pushed.
 | `1bf4e5b` | `feat: add the welcome card, try it alone and a still first frame` (T2, T11 app part, T13) |
 | `1f7c075` | `test(e2e): cover the welcome card, the demo, the first frame and new tokens` |
 | `e66689d` | `docs: describe demo mode, the first frame and the sync card` |
-| (last) | `fix`/`feat` for round 2 of the screens, listed at the end of this file |
+| `1e9bee8` | `feat: tidy the demo screens and the sync card after the second look` (screenshot round 2) |
+| `b874750` | `docs: add the first run and sync report and screens` |
 
 ## What was built, and where each decision sits
 
