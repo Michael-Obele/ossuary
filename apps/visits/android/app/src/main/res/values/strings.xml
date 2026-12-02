@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Visits</string>
+    <string name="title_activity_main">Visits</string>
+    <string name="package_name">app.ossuary.visits</string>
+    <string name="custom_url_scheme">app.ossuary.visits</string>
+</resources>
