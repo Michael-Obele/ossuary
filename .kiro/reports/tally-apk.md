@@ -25,7 +25,7 @@ APK: `/home/node/Documents/GitHub/ossuary/apps/tally/android/app/build/outputs/a
 | 70fedd6 | feat(tally): add Capacitor config and native branches |
 | 5922202 | fix(kit): say app settings when the camera is blocked in the app |
 | 84b062d | feat(tally): add Android project |
-| (next) | docs: record Tally APK run |
+| c1550df | docs: record Tally APK run (this report was edited in a follow-up, see git log) |
 
 `bun scripts/verify.ts --fast` exited 0 before the first three commits (`.kiro/reports/tally-verify1.txt`)
 and again before the Android commit (`tally-verify2.txt`): wire-freeze, format, lint, types and unit
