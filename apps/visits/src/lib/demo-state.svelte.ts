@@ -67,6 +67,11 @@ class DemoState {
 		for (const v of demo.visits) await r.writeRecord('visit', v.key, v.fields);
 	}
 
+	/** Forgets the demo keys. The demo store itself is emptied by leaving the demo. */
+	forget(): void {
+		this.#save({ on: false, patients: [], visits: [] });
+	}
+
 	/** Deletes only the records this device made as demo data. */
 	async remove(): Promise<void> {
 		const r = ossuary.replica;

@@ -2,10 +2,11 @@
 	import './layout.css';
 	import favicon from '#lib/assets/favicon.svg';
 	import { onMount } from 'svelte';
-	import { DemoBanner, StatusBadge, isNative } from '@ossuary/kit';
+	import { BOOT_LIMIT_MS, DemoBanner, StatusBadge, isNative, removeBootFrame } from '@ossuary/kit';
 	import AppNav from '#lib/components/AppNav.svelte';
 	import { initOssuary, ossuary } from '#lib/ossuary.js';
 	import { announcer } from '#lib/announce.svelte.js';
+	import { demoMode } from '#lib/demo-mode.svelte.js';
 	import { demoState } from '#lib/demo-state.svelte.js';
 	import { registerNativeSaver } from '#lib/native-save.js';
 	import type { LayoutProps } from './$types';
@@ -13,11 +14,22 @@
 	let { children }: LayoutProps = $props();
 
 	let failed = $state(false);
-	const demo = $derived(demoState.on);
+	const demo = $derived(demoMode.on || demoState.on);
+	const waiting = $derived(ossuary.status === 'loading' || demoMode.preparing);
+
+	// The still first frame from app.html goes once the app can draw its own screen.
+	$effect(() => {
+		if (!waiting || failed) removeBootFrame();
+	});
 
 	onMount(() => {
+		demoMode.init();
 		demoState.init();
-		initOssuary().catch(() => (failed = true));
+		initOssuary()
+			.then(() => demoMode.prepare())
+			.catch(() => (failed = true));
+		// A frame that never goes would hide the real problem, so it leaves after a while.
+		const limit = setTimeout(removeBootFrame, BOOT_LIMIT_MS);
 		// Keeps the app working offline. The worker updates itself on the next visit.
 		// Absolute URL and root scope: the bundled registration uses "./sw.js", which
 		// resolves to /customers/sw.js on a deep link and gets the HTML fallback.
@@ -25,6 +37,7 @@
 		if (isNative()) registerNativeSaver();
 		else if (!import.meta.env.DEV && 'serviceWorker' in navigator)
 			navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
+		return () => clearTimeout(limit);
 	});
 </script>
 
@@ -51,7 +64,7 @@
 				this app and reload.
 			</p>
 		</main>
-	{:else if ossuary.status === 'loading'}
+	{:else if waiting}
 		<main class="mx-auto max-w-3xl p-3">
 			<p class="text-muted-foreground" aria-live="polite">Loading…</p>
 		</main>

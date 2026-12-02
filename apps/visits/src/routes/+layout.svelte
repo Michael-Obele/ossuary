@@ -3,9 +3,10 @@
 	import favicon from '#lib/assets/favicon.svg';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
-	import { DemoBanner, StatusBadge, isNative } from '@ossuary/kit';
+	import { BOOT_LIMIT_MS, DemoBanner, StatusBadge, isNative, removeBootFrame } from '@ossuary/kit';
 	import AppNav from '#lib/components/AppNav.svelte';
 	import PatientList from '#lib/components/PatientList.svelte';
+	import { demoMode } from '#lib/demo-mode.svelte.js';
 	import { demoState } from '#lib/demo-state.svelte.js';
 	import { patients } from '#lib/data.js';
 	import { initOssuary, ossuary } from '#lib/ossuary.js';
@@ -16,16 +17,31 @@
 	let { children }: LayoutProps = $props();
 
 	let failed = $state(false);
-	// On while demo mode is on, or while the device holds no real patient.
+	// On in demo mode, or while a circle holds no real patient. Not before there is a circle.
 	const demo = $derived(
-		demoState.on || patients.current.every((r) => demoState.patientKeys.has(r.key))
+		demoMode.on ||
+			demoState.on ||
+			(ossuary.status === 'ready' &&
+				patients.current.every((r) => demoState.patientKeys.has(r.key)))
 	);
+	const waiting = $derived(ossuary.status === 'loading' || demoMode.preparing);
+	const ready = $derived(ossuary.status === 'ready');
+
+	// The still first frame from app.html goes once the app can draw its own screen.
+	$effect(() => {
+		if (!waiting || failed) removeBootFrame();
+	});
 	// Phones show the list alone on "/" and the detail alone elsewhere. Wide screens show both.
 	const isList = $derived(page.route.id === '/');
 
 	onMount(() => {
+		demoMode.init();
 		demoState.init();
-		initOssuary().catch(() => (failed = true));
+		initOssuary()
+			.then(() => demoMode.prepare())
+			.catch(() => (failed = true));
+		// A frame that never goes would hide the real problem, so it leaves after a while.
+		const limit = setTimeout(removeBootFrame, BOOT_LIMIT_MS);
 		// Keeps the app working offline. The worker updates itself on the next visit.
 		// Absolute URL and root scope: the bundled registration uses "./sw.js", which
 		// resolves to /patients/sw.js on a deep link and gets the HTML fallback.
@@ -33,6 +49,7 @@
 		if (isNative()) registerNativeSaver();
 		else if (!import.meta.env.DEV && 'serviceWorker' in navigator)
 			navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
+		return () => clearTimeout(limit);
 	});
 </script>
 
@@ -59,22 +76,25 @@
 				this app and reload.
 			</p>
 		</main>
-	{:else if ossuary.status === 'loading'}
+	{:else if waiting}
 		<main class="mx-auto max-w-3xl p-3">
 			<p class="text-muted-foreground" aria-live="polite">Loading…</p>
 		</main>
 	{:else}
-		<div class="md:grid md:grid-cols-[16rem_minmax(0,1fr)] md:gap-4 md:px-3">
-			<aside
-				aria-label="Patients"
-				class={cn(
-					'p-3 md:sticky md:top-0 md:h-dvh md:overflow-y-auto md:border-r md:border-border md:pr-4',
-					!isList && 'hidden md:block'
-				)}
-			>
-				<PatientList />
-			</aside>
-			<main class={cn('mx-auto w-full max-w-3xl p-3', isList && 'hidden md:block')}>
+		<!-- One tree for both states, so a screen keeps its place when the circle starts. -->
+		<div class={cn(ready && 'md:grid md:grid-cols-[16rem_minmax(0,1fr)] md:gap-4 md:px-3')}>
+			{#if ready}
+				<aside
+					aria-label="Patients"
+					class={cn(
+						'p-3 md:sticky md:top-0 md:h-dvh md:overflow-y-auto md:border-r md:border-border md:pr-4',
+						!isList && 'hidden md:block'
+					)}
+				>
+					<PatientList />
+				</aside>
+			{/if}
+			<main class={cn('mx-auto w-full max-w-3xl p-3', ready && isList && 'hidden md:block')}>
 				{@render children()}
 			</main>
 		</div>

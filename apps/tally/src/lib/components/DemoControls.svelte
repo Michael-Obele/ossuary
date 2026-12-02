@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { Button } from '#lib/components/ui/button/index.js';
+	import { demoMode } from '#lib/demo-mode.svelte.js';
 	import { demoState } from '#lib/demo-state.svelte.js';
+	import { resolve } from '$app/paths';
 	import { loadAll } from '#lib/data.js';
 
 	let busy = $state(false);
@@ -24,7 +26,9 @@
 </script>
 
 <div class="flex flex-wrap items-center gap-2">
-	{#if demoState.on}
+	{#if demoMode.on}
+		<Button href={resolve('/circle')} class="min-h-11">Start or join a circle</Button>
+	{:else if demoState.on}
 		<Button variant="outline" class="min-h-11" disabled={busy} onclick={() => run('remove')}>
 			{busy ? 'Removing…' : 'Remove demo data'}
 		</Button>

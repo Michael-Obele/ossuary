@@ -4,7 +4,7 @@
 	import Empty from '#lib/components/Empty.svelte';
 	import EntryRow from '#lib/components/EntryRow.svelte';
 	import ListSkeleton from '#lib/components/ListSkeleton.svelte';
-	import NoCircle from '#lib/components/NoCircle.svelte';
+	import Welcome from '#lib/components/Welcome.svelte';
 	import TotalsCard from '#lib/components/TotalsCard.svelte';
 	import { currencyOf, customers, entries, circles, loadAll } from '#lib/data.js';
 	import { Load } from '#lib/delayed.svelte.js';
@@ -37,17 +37,18 @@
 	const noRecords = $derived(hasNoRecords(customers.current.length, entries.current.length));
 </script>
 
-<h1 class="sr-only">Today</h1>
-
 {#if ossuary.status === 'no-circle'}
-	<NoCircle />
+	<Welcome />
 {:else if load.failed}
+	<h1 class="sr-only">Today</h1>
 	<p role="alert" class="rounded-md border border-border p-3">
 		Could not read today's entries. Nothing was changed. Reload the page and try again.
 	</p>
 {:else if !load.loaded}
+	<h1 class="sr-only">Today</h1>
 	{#if load.slow}<ListSkeleton />{/if}
 {:else}
+	<h1 class="sr-only">Today</h1>
 	<div class="flex flex-col gap-4">
 		<TotalsCard {totals} {currency} />
 

@@ -12,9 +12,54 @@
 			if (matchMedia('(prefers-color-scheme: dark)').matches)
 				document.documentElement.classList.add('dark');
 		</script>
+		<style>
+			#boot {
+				position: fixed;
+				inset: 0;
+				z-index: 100;
+				background: oklch(0.985 0.006 85);
+				color: oklch(0.24 0.02 70);
+				font-family: ui-sans-serif, system-ui, sans-serif;
+			}
+			.dark #boot {
+				background: oklch(0.2 0.01 70);
+				color: oklch(0.95 0.008 85);
+			}
+			#boot .bar {
+				display: flex;
+				align-items: center;
+				gap: 0.75rem;
+				height: 3.5rem;
+				padding: 0 1rem;
+				border-bottom: 1px solid oklch(0.64 0.012 85);
+			}
+			.dark #boot .bar {
+				border-bottom-color: oklch(0.5 0.015 70);
+			}
+			#boot img {
+				width: 1.75rem;
+				height: 1.75rem;
+				border-radius: 0.4rem;
+			}
+			#boot strong {
+				font-size: 1.125rem;
+			}
+			#boot p {
+				margin: 1rem;
+				color: oklch(0.48 0.03 70);
+			}
+			.dark #boot p {
+				color: oklch(0.75 0.03 85);
+			}
+		</style>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">
+		<!-- A still first frame. The app removes it once it can draw its own screen. -->
+		<div id="boot">
+			<div class="bar"><img src="/icon.svg" alt="" /><strong>Tally</strong></div>
+			<noscript><p>Tally needs JavaScript. Turn it on and open this page again.</p></noscript>
+		</div>
 		<div style="display: contents">%sveltekit.body%</div>
 	</body>
 </html>

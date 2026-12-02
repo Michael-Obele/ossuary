@@ -1,14 +1,19 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import { PairScreen } from '@ossuary/kit';
-	import { ossuary } from '#lib/ossuary.js';
+	import { LeaveDemo, PairScreen, type LeaveIntent } from '@ossuary/kit';
+	import { demoMode } from '#lib/demo-mode.svelte.js';
+	import { APP, ossuary } from '#lib/ossuary.js';
 </script>
 
 <h1 class="sr-only">Circle</h1>
 
-<PairScreen
-	{ossuary}
-	defaultCircleName="My market"
-	onjoined={() => goto(resolve('/sync?joined=1'))}
-/>
+{#if demoMode.on}
+	<LeaveDemo {ossuary} app={APP} intent="start" onleft={(i: LeaveIntent) => demoMode.left(i)} />
+{:else}
+	<PairScreen
+		{ossuary}
+		defaultCircleName="My market"
+		onjoined={() => goto(resolve('/sync?joined=1'))}
+	/>
+{/if}
