@@ -20,3 +20,4 @@ android-secrets.txt
 *.jks
 *.keystore
 *.b64
+.kiro/reports/
