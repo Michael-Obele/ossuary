@@ -1,6 +1,13 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
 [build]
+# Runs at the repo root, because the site's package directory is apps/tally and the
+# base directory stays empty. The workspace has to resolve, or @ossuary/core is missing.
 command = "bun run --filter tally build"
 publish = "apps/tally/build"
+# Exit 0 stops the build, exit 1 continues. Shared packages are listed because a kit
+# or core change really does affect this app.
+ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- apps/tally packages"
 
 [build.environment]
 BUN_VERSION = "1.4.5"
