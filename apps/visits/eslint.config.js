@@ -10,8 +10,8 @@ const gitignorePath = path.resolve(import.meta.dirname, '.gitignore');
 
 export default defineConfig(
 	includeIgnoreFile(gitignorePath),
-	// The shadcn CLI writes this folder.
-	globalIgnores(['src/lib/components/ui/**']),
+	// The shadcn CLI writes the ui folder. Capacitor and Gradle write android.
+	globalIgnores(['src/lib/components/ui/**', 'android/**']),
 	js.configs.recommended,
 	ts.configs.recommendedTypeChecked,
 	svelte.configs.recommended,
